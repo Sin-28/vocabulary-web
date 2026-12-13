@@ -9,32 +9,9 @@ P01 필수 질문은 해소됐다. 아래는 P02 설계 담당자가 근거·대
 
 ## Dictionary Research & Evaluation · P02
 
-다음 방식을 비교한다.
+[D01 제품 명세](../requirements/PRODUCT_SPEC_KO.md)의 Free Dictionary API, 한국어 Wiktionary API, 영어 Wiktionary API가 검증 대상이다. 자체 DB와 혼합형 DB, 독립 사전 검색은 제외한다. 단어 추가 화면에서만 병렬 조회할 때의 CORS, 키·서버 없는 무료 호출, 부분 실패, 출처별 의미 정렬·중복 제거와 사용자 확인 후 Firebase 저장을 검토한다.
 
-1. 무료 외부 사전 API
-2. 공개 라이선스 사전 DB
-3. 브라우저 로컬 사전 DB
-4. 정적 분할 사전 데이터
-5. 복수 사전 데이터 공급원 조합
-6. API와 자체 DB를 결합한 Hybrid Dictionary System
-
-Hybrid 방식은 확정된 아키텍처가 아니라 비교 후보이다.
-
-다음 데이터 공급원을 초기 조사 후보로 등록한다.
-
-- Free Dictionary API
-- Wiktionary
-- Kaikki.org
-- Open English WordNet
-- CMU Pronouncing Dictionary
-- Tatoeba
-- 기타 적법한 영한 사전 데이터 및 API
-
-ECDICT 등 영한 사전이 아닌 데이터는 직접적인 한국어 뜻 공급원으로 간주하지 않는다.
-
-필요하다면 보조 데이터로서의 적합성만 검토한다.
-
-각 후보에 대해 다음 사항을 조사하도록 Phase 2 계획에 명시한다.
+표본별로 각 API와 통합 결과의 필드 충족률(유효값이 있는 건수 / 대상 건수)을 기록한다. 발음 음성의 재생·저장·공유 조건은 텍스트와 구분한다. 불확실하거나 부적합한 데이터는 수동 입력으로 남긴다. 아래 항목은 공급원별로 확인한다.
 
 - 실제 영한 사전 데이터 제공 여부
 - 한국어 뜻 정확도
@@ -56,8 +33,8 @@ ECDICT 등 영한 사전이 아닌 데이터는 직접적인 한국어 뜻 공�
 - 무료 사용 조건
 - 서비스 지속 가능성
 - CORS 및 브라우저 직접 호출 가능 여부
-- 비밀 API Key 필요 여부
-- 유료 백엔드 필요 여부
+- API Key 없이 호출 가능한지
+- 별도 서버 없이 사용 가능한지
 - 데이터 다운로드 크기
 - 브라우저 저장 용량
 - Firebase Hosting 전송량

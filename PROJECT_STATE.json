@@ -31,12 +31,12 @@
     "ADR-001",
     "Local demo only",
     "Manual CI gated by FREE_TIER_CONFIRMED",
-    "Private origin https://github.com/Sin-28/vocabulary-web · main tracks origin/main · initial push verified at 026f9ba with original history",
+    "Public origin https://github.com/Sin-28/vocabulary-web · originally private · user-approved visibility change",
     "ADR-002 pending P02, see docs/project/OPEN_QUESTIONS.md"
   ],
   "lastSuccessfulTest": "2026-12-14 KST npm run check (P00 regression + P01 documents)",
   "lastVerifiedCommit": "2b4abf681e48d4f226ace61fae632fb226b701ee",
   "requiredUserActions": [],
   "nextRecommendedAction": "Await explicit P02 request. See NEXT_TASKS_KO.md",
-  "lastUpdated": "2026-12-13T15:45:32.694Z"
+  "lastUpdated": "2026-12-13T16:11:57.355Z"
 }

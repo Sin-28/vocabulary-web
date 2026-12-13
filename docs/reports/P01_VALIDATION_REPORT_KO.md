@@ -29,3 +29,9 @@
 ## P01.12 Git 인계
 
 git diff --cached --check와 npm run validate PASS. 변경 36개 파일에 추가된 홈 경로·이메일 패턴 0건, 생성물 없음. 명세 커밋 2b4abf6을 git push -u origin codex/sinvocab-p01로 전송해 원격 브랜치 생성을 확인했다. main은 변경하지 않았다. lastVerifiedCommit은 이 명세 스냅샷이며 완료 상태와 본 기록은 후속 커밋에서 관리한다.
+
+## P01 후속 확인 · 2026-12-14
+
+기존 P01.01–12 완료 기록과 필수 산출물을 대조했다. 원격 main(b44dcfe)은 P00, 작업 브랜치(b4adb12)는 P01로 2커밋 앞섰고 양쪽 모두 로컬과 일치했다. 기존 미커밋 변경은 없었다. 위 PRIVATE는 최초 검증 당시 상태다. 후속 확인 시 GitHub는 Public이다. 공개 설정 변경 없이 현행 문서를 정정했다.
+
+D01 단어 추가 전용 자동 입력, P02 검증 범위와 TC-054~056을 추가했다. node scripts/validate-requirements.mjs 재검사에서 요구 25개, 시나리오 56개와 로컬 링크 PASS. npm run validate에서 원문·상태·스킬·비밀 패턴 PASS. main 대비 추가된 본문에서 홈 경로·이메일·휴대전화 패턴 0건. 기존 이력의 작성자 이메일과 P00 환경 보고서의 로컬 경로는 공개 이력에 남아 있다. 제품 테스트와 외부 API 검증은 NOT RUN이다.

@@ -53,7 +53,7 @@ for (const row of rows("TRACEABILITY")) {
 for (const [key, status] of requirements)
   if (["CONFIRMED", "PROVISIONAL"].includes(status))
     assert(covered.has(key), key);
-assert(seen.size >= 53);
+assert(seen.size >= 56);
 const files = execFileSync(
   "git",
   ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],

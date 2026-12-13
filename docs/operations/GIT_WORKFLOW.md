@@ -1,6 +1,6 @@
 # GIT WORKFLOW
 
-git status -sb와 git diff --cached --stat 확인, 원문은 최초 기준 커밋으로 분리한다. 이후 codex/ 브랜치에서 변경 범위만 stage하고 npm run validate와 git diff --cached --check를 수행한다. lock과 라이선스를 동반한다. 개인 파일·로그·캐시 제외. 강제 push 및 자동 push 금지. 회귀는 별도 revert 커밋을 사용한다. 현재 원격은 [Sin-28/vocabulary-web](https://github.com/Sin-28/vocabulary-web)이며 Private으로 유지한다.
+git status -sb와 git diff --cached --stat 확인, 원문은 최초 기준 커밋으로 분리한다. 이후 codex/ 브랜치에서 변경 범위만 stage하고 npm run validate와 git diff --cached --check를 수행한다. lock과 라이선스를 동반한다. 개인 파일·로그·캐시 제외. 강제 push 및 자동 push 금지. 회귀는 별도 revert 커밋을 사용한다. 현재 원격은 [Sin-28/vocabulary-web](https://github.com/Sin-28/vocabulary-web)이며 사용자 승인으로 Public 전환되었다. 아래 Private 표기는 최초 연결 당시 기록이다. 공개 범위는 별도 지시 없이 변경하지 않는다.
 
 ## 최초 원격 연결 준비 · 2026-12-13
 
