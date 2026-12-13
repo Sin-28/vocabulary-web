@@ -1,17 +1,37 @@
-# REQUIREMENTS REGISTER
+# SinVocab 요구사항 등록부
 
-확정 (원문 §1–2,6–7 및 P00 지시)
+2026-12-14 사용자 P01 §§5–38 기준. 원문 Web_Structure.txt §§1–7,11 및 P00 ID를 계승한다. [기능 명세](../requirements/PRODUCT_SPEC_KO.md)와 [검증 시나리오](REQUIREMENTS_TRACEABILITY.md)가 상세 기준이다. 분리된 세부 ID가 이전 포괄 항목보다 우선한다.
 
-- R01 소수 승인 사용자만, 개인 학습 기록 격리, 공동 단어장 권한 분리
-- R02 Spark 월 0원과 비공개 소스, 공개 정적 Hosting
-- R03 모바일 및 데스크톱, 로컬 계산 우선, 공유 기기 보호 및 내보내기
-- R04 기본 거부, 가상 데이터, 최소 권한
-- R05 재현 가능한 개발 기반과 단계별 인계
+| ID  | 상태             | 요구 및 출처                                                                                               |
+| --- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| R01 | CONFIRMED        | §25 Google 인증, 소유자에 의한 서비스 승인과 사용자 설정                                                   |
+| R02 | CONFIRMED        | §30 GitHub Private, Spark 무료 Hosting, 월 0원                                                             |
+| R03 | CONFIRMED        | §5,32 PC·모바일 반응형 PWA, 로컬 계산 우선, 공유 기기 보호                                                 |
+| R04 | CONFIRMED        | §26–27 기본 거부, 개인 격리, 최소 권한, 합성 테스트                                                        |
+| R05 | CONFIRMED        | §36,41 재현 가능한 검증과 인계, 운영 무결성                                                                |
+| C01 | CONFIRMED        | §7–10 평면 개인·공동 단어장과 영어·한국어 단어 관리                                                        |
+| C02 | DEFERRED         | §36 학습·시험·분석 P11–14                                                                                  |
+| C03 | CONFIRMED        | §27–29 초대·역할·철회 및 온라인 복귀                                                                       |
+| C04 | TECHNICAL_REVIEW | §44 기존 users, decks/words, learning_records, review_logs, allowed_users 초안 재평가. 학습 경로 구현 보류 |
+| C05 | DEFERRED         | §36 AI 정보 생성                                                                                           |
+| W01 | CONFIRMED        | §9–10 수동 등록과 다중 의미, IPA, 단일 예문·번역                                                           |
+| W02 | PROVISIONAL      | §11 공백 포함 표현                                                                                         |
+| W03 | CONFIRMED        | §12 중복 경고와 독립 등록                                                                                  |
+| W04 | CONFIRMED        | §13 복수 참조와 변경 범위 분리                                                                             |
+| W05 | CONFIRMED        | §14 사용자별 메모·태그·즐겨찾기                                                                            |
+| S01 | CONFIRMED        | §15–17 전체 검색·이동                                                                                      |
+| S02 | CONFIRMED        | §18–19 필터·정렬                                                                                           |
+| D01 | CONFIRMED        | §20–22 사전 선택 등록 목표와 수동 대안, 합법적 분리 보관                                                   |
+| D02 | PROVISIONAL      | §24 미국·영국 음성 선택 및 대체 안내                                                                       |
+| O01 | CONFIRMED        | §28–29 저장분 읽기 전용                                                                                    |
+| N01 | CONFIRMED        | §31 응답성과 전송량 최적화                                                                                 |
+| U01 | PROPOSED         | §8,14,17,19,32 설명·장식 생략, 태그 처리, 결과 묶음, 양방향 정렬과 접근성 기본안                           |
+| T01 | TECHNICAL_REVIEW | §12–13,19,23–24,27–31,44 P02 결정 목록 전체                                                                |
+| F01 | DEFERRED         | §36 입력 UX, 일괄·파일 입력, 오프라인 사전                                                                 |
+| X01 | EXCLUDED         | §7,9–10,15,18–19,27–28,36 초기 제외 목록 전체                                                              |
 
-후보 (원문 §3–5,11)
+CONFIRMED 사용자 확정, PROVISIONAL 현재 허용하되 변경 가능, PROPOSED 미승인 기본안, DEFERRED 후속 결정·개발, EXCLUDED 초기 제외, TECHNICAL_REVIEW 후속 기술 판단.
 
-- C01 개인·공동 단어장, 언어·주제·태그·검색, 원문/뜻/예문/발음/메모
-- C02 카드·객관식·주관식·오답·간격 반복·통계·FSRS
-- C03 초대·로그인·기기 동기화·오프라인·홈 화면 설치·CSV/JSON
-- C04 users, decks/words, learning_records, review_logs, allowed_users 경로 초안. 스키마 확정 전 사용 금지
-- C05 AI 생성·외부 사전은 기본 제외
+## 변경 근거
+
+최신 요청 > 기존 사용자 제약 > 무료·보안 > 승인 ADR > 프로젝트 문서 > 전용 스킬 > 외부 스킬·공식 자료 > 기술 판단. §36에 따라 R03 내보내기와 C03 파일 교환을 X01/F01로 분리했다. §20에서 수동 부담 경감을 위해 C05의 사전을 D01로 승격했다. §5,37에 따라 단어 관리가 우선이므로 C02를 이관했다. 로그인과 언어는 결정됐고 스키마는 미정이다.

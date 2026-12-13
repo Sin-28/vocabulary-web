@@ -15,3 +15,6 @@ UI 토큰 컴포넌트 반응형 접근성 검토. 저장소 루트의 docs/proj
 
 ## 결과
 뷰포트별 결함과 근거. 연관 작업에만 $quality-assurance 사용.
+
+## SinVocab 기준
+P03에서 모노톤 콘텐츠 중심 PC·모바일 화면과 키보드, 대비, 빈 목록·오프라인 안내를 검토한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

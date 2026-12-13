@@ -15,3 +15,6 @@ description: 회귀 테스트 설계와 실패 재현 시 사용한다.
 
 ## 결과
 명령 종료 코드와 잔여 위험. 연관 작업에만 $project-handoff 사용.
+
+## SinVocab 기준
+US·AC·TC 연결과 거부 경로를 검증한다. 명세 검토와 실제 테스트 통과를 분리한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

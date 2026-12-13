@@ -15,3 +15,6 @@ description: 요구사항 변경과 단계 범위 조정 시 사용한다.
 
 ## 결과
 변경 ID와 결정 주체. 연관 작업에만 $project-handoff 사용.
+
+## SinVocab 기준
+최신 사용자 결정을 우선하고 등록부 여섯 상태를 구별한다. 폴더와 하위 단어장을 되살리지 않는다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

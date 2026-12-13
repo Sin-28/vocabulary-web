@@ -1,7 +1,7 @@
 # TECH STACK
 
 2026-12-13 [React](https://react.dev/learn/build-a-react-app-from-scratch) + [Vite](https://vite.dev/guide/) + strict TS. TS latest 7은 typescript-eslint peer 밖이므로 6 계열 사용. Vite 기본 JSX 변환, hooks 미사용. Vitest 및 React 서버 렌더와 실제 Chromium으로 검증. jsdom 최신은 현 Node patch 미지원, RTL은 상호작용 시 재검토. Firebase SDK는 [Rules 테스트](https://firebase.google.com/docs/rules/unit-tests) 전용. [Emulator](https://firebase.google.com/docs/emulator-suite/install_and_configure) Java 21.
-[Tailwind](https://tailwindcss.com/docs/installation/using-vite) 플러그인과 Router, Lucide는 peer 범위 적합, 화면이 단일 상태라 P03–04까지 보류. Dexie와 PWA는 데이터 소유 및 캐시 정책 후, [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)는 P06 번들·고정 시각 검증 후 결정. 브라우저 기준은 P01에서 결정.
+[Tailwind](https://tailwindcss.com/docs/installation/using-vite) 플러그인과 Router, Lucide는 peer 범위 적합, 화면이 단일 상태라 P03–04까지 보류. Dexie와 PWA는 데이터 소유 및 캐시 정책 후, [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)는 P12 번들·고정 시각 검증 후 결정. PC·모바일 지원, 버전별 기준은 P02에서 검토.
 아래 npm 공식 registry latest 스냅샷은 이름, 버전, 라이선스, Node, peer, unpacked bytes 순이며 번들 크기와 다르다. 실제 채택 버전은 package-lock.json.
 
 ```text

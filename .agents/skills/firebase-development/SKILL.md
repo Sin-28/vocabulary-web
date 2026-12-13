@@ -15,3 +15,6 @@ test:security와 SPA 직접 접근을 재현한다. 실패하면 호출 수와 �
 
 ## 결과
 호출 수와 에뮬레이터 결과. 연관 작업에만 $firebase-security 사용.
+
+## SinVocab 기준
+Google 인증과 승인을 분리하고 전체 검색에 반복 읽기가 없는지 계측한다. 단절 중 쓰기 큐 금지. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

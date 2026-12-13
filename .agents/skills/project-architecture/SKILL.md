@@ -15,3 +15,6 @@ description: 모듈 경계 및 의존성 설계 시 사용한다.
 
 ## 결과
 ADR과 경계도. 연관 작업에만 $free-tier-management 사용.
+
+## SinVocab 기준
+ADR-002에서 다대다 참조와 공동 편집의 개인 원본 침범을 분석한다. 사전 원본·응답·캐시·사용자 데이터·개인 정보를 분리한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

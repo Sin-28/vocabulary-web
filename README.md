@@ -1,4 +1,6 @@
-# README
+# SinVocab
+
+영어 단어와 한국어 뜻을 관리하는 반응형 웹·PWA 프로젝트. [제품 명세](docs/requirements/PRODUCT_SPEC_KO.md) · [시나리오 및 인수 기준](docs/project/REQUIREMENTS_TRACEABILITY.md) · [P01 검증](docs/reports/P01_VALIDATION_REPORT_KO.md)
 
 비공개 언어 학습 웹앱의 개발 기반 v0.1.0. 현재 화면은 P00 실행 확인용이다. [시작 안내](START_HERE_KO.md) · [로컬 환경](docs/environment/LOCAL_DEVELOPMENT.md) · [로드맵](ROADMAP.md).
 

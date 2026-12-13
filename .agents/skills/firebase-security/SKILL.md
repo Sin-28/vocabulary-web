@@ -15,3 +15,6 @@ Rules와 멤버십 또는 관리자 권한 변경. 저장소 루트의 docs/proj
 
 ## 결과
 권한표와 실패한 경로. 연관 작업에만 $firestore-document-review 사용.
+
+## SinVocab 기준
+공동 역할과 서비스 승인을 구별한다. 개인 메모·태그·별표와 비인가 중복 후보가 노출되지 않도록 검증한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

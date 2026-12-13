@@ -8,3 +8,5 @@
 - Spark 월 0원, 결제·Blaze·유료 의존 금지. docs/operations/FREE_TIER_POLICY.md 준수. 공개 정적 파일에 비밀·개인 데이터 금지. 테스트는 합성 데이터와 demo-vocabulary만. 인증과 승인·역할을 분리하고 Rules 기본 거부 및 개인 기록 격리를 유지한다.
 - 요구 ID와 테스트를 연결하고 변경별 검사 후 npm run check를 실행한다. 실패를 재현하고 수정 후 재검사한다. 검사를 약화하지 않는다. 개발·운영 자격 증명 출력 금지.
 - 중단 및 종료 시 docs/project/HANDOFF_PROTOCOL.md에 따라 상태와 다음 작업, 변경 이력·검증 보고·관련 결정과 추적표를 갱신한다. DEFINITION_OF_DONE.md 충족 시만 COMPLETE. 다음 단계는 별도 요청 후 시작한다.
+
+SinVocab은 평면 단어장과 읽기 전용 오프라인을 지원한다. docs/requirements/PRODUCT_SPEC_KO.md와 docs/project/REQUIREMENTS_TRACEABILITY.md를 따른다. 스킬보다 승인된 ADR과 최신 사용자 결정이 우선한다.

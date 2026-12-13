@@ -15,3 +15,6 @@ description: 클라우드 기능이나 CI 사용량 변경 시 사용한다.
 
 ## 결과
 한도 대비 비율과 중단 절차. 연관 작업에만 $release-management 사용.
+
+## SinVocab 기준
+Spark 월 0원. 유료 사전·검색·음성·AI와 결제 등록 금지. P02와 배포 전에 정책을 다시 확인한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

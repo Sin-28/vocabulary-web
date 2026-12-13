@@ -15,3 +15,6 @@ validate와 새 세션 진입 경로를 확인한다. 실패하면 상태 파일
 
 ## 결과
 상태 파일과 NEXT_TASKS_KO. 연관 작업에만 $project-governance 사용.
+
+## SinVocab 기준
+현재 단계 완료 증거와 차기 설계 질문을 분리한다. P01 인계 시 ADR-002와 사전 조사표를 확인한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

@@ -15,3 +15,6 @@ iOS와 iPadOS에서 홈 화면 재실행·로그아웃·저장소 축출을 확�
 
 ## 결과
 기기별 지원 및 미검증 표. 연관 작업에만 $data-management 사용.
+
+## SinVocab 기준
+적법한 저장분만 읽고 편집·큐를 막는다. 재접속 시 철회를 재검증하고 계정 전환 시 잔존을 확인한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

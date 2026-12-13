@@ -9,7 +9,7 @@
 - 카드 시험 오답 복습 일정과 통계 변경 → $learning-system (연관 경계가 변할 때만 firebase-security)
 - 설치 manifest 오프라인 캐시 업데이트 변경 → $pwa-development (연관 경계가 변할 때만 data-management)
 - UI 토큰 컴포넌트 반응형 접근성 검토 → $design-system (연관 경계가 변할 때만 quality-assurance)
-- 백업 복원 삭제 이전 및 동기화 충돌 → $data-management (연관 경계가 변할 때만 firebase-security)
+- 참조 무결성 삭제 이전 및 동기화 충돌 → $data-management (연관 경계가 변할 때만 firebase-security)
 - 회귀 테스트 설계와 실패 재현 → $quality-assurance (연관 경계가 변할 때만 project-handoff)
 - 버전 CI 릴리스 및 롤백 준비 → $release-management (연관 경계가 변할 때만 free-tier-management)
 - 세션 중단 재개 및 단계 종료 → $project-handoff (연관 경계가 변할 때만 project-governance)
