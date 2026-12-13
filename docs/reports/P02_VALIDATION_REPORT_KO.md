@@ -25,7 +25,7 @@
 | 19  | PASS    | A–G 격리 PoC, 제품 통합이나 실기기 판정 제외                                                                                                                                           |
 | 20  | PASS    | 아래 다섯 관점 검토                                                                                                                                                                    |
 | 21  | PASS    | [결정](../decisions/P02_ADRS.md), [추적표](../project/REQUIREMENTS_TRACEABILITY.md), 스킬 15개                                                                                         |
-| 22  | 검증 중 | [인계 입력](../project/P03_HANDOFF_KO.md)과 Git 검증                                                                                                                                   |
+| 22  | BLOCKED | [인계 입력](../project/P03_HANDOFF_KO.md) 작성, 일반 푸시 승인 대기                                                                                                                    |
 
 ## 실제 API 구조 측정
 
@@ -65,3 +65,8 @@ Free는 라이선스 표기가 있는 HTTPS 링크, Wiki는 audio 요소를 센�
 - E 운영. 반복 전체 수신 대신 예산 분할과 제한 상태를 인계한다. 월 0원은 서비스 무중단을 뜻하지 않는다.
 
 P02의 판정은 설계와 격리 실현성 범위다. 실사용 장치, 배포, 전체 데이터 정답률, 실제 가입·출시 승인을 포함하지 않는다. 추가 위험은 [등록부](../architecture/TECHNICAL_RISKS.md)에 있다.
+
+## 최종 Git 인계
+
+d2eb319에 설계와 PoC를 저장했다. 추가 probe의 ESLint no-undef 실패(1)를 globalThis.performance로 수정한 826f57f 트리에서 npm run check를 재실행해 PASS했다. 원본과 검증 복제본의 Git 트리 34f84eb17562726a56c89fc1ee07ca46ba1a7d1c가 일치한다. 공개 diff에 실사용 자료·API 본문·음성 파일·비밀 키·빌드 산출물이 없는지 검토했다. 첫 git push origin main은 자동 승인 검토에서 기본 브랜치 명시 승인 부족으로 실행 전 거부됐다.
+P02.01–21 검증 완료. P02.22는 공개 main 푸시 재승인 대기다. 승인 후 git ls-remote origin refs/heads/main으로 분기 여부를 확인하고 git push origin main 및 원격 HEAD 대조 후 상태를 마감한다.
