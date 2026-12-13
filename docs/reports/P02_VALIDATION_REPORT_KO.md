@@ -2,30 +2,30 @@
 
 ## 단계별 증거
 
-| P02 | 상태    | 근거와 범위                                                                                                                                                                            |
-| --- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01  | PASS    | main과 origin b541c9e 일치, 시작 변경 없음. P00·01 기록, 등록부 25개와 시나리오 56개 기준선 PASS. 원문 해시 유지. 신규 4개 추가. GitHub 도구 노출, Firebase MCP 미노출로 로컬 CLI 사용 |
-| 02  | PASS    | [경계와 다이어그램 9개](../architecture/P02.md)                                                                                                                                        |
-| 03  | PASS    | 실제 Chromium 세 API CORS 및 영어 절 파싱                                                                                                                                              |
-| 04  | PASS    | [권리 행렬](../architecture/DICTIONARY.md). 미확인 필드 저장 제외                                                                                                                      |
-| 05  | PASS    | 200×3 구조 관측과 별도 경계 8×3, 아래 한계 포함                                                                                                                                        |
-| 06  | PASS    | 공급원 간 자동 병합 금지, 합성 7가지 실패 조합과 수동 대안                                                                                                                             |
-| 07  | PASS    | Free 링크 실패와 Commons 실제 종료 확인, 모바일 실기기는 미검증                                                                                                                        |
-| 08  | PASS    | [논리 관계와 생명주기](../architecture/MODEL.md)                                                                                                                                       |
-| 09  | PASS    | 물리 경로·필드·크기·Rules 예산 설계, 운영용 스키마 확정은 보류                                                                                                                         |
-| 10  | PASS    | [ADR-002](../decisions/ADR-002.md), 동일 영역 원자 이동 실패 및 별도 ID 수정 격리                                                                                                      |
-| 11  | PASS    | Google 로그인 및 콘솔 초기화 설계, 운영 관리자 생성 NOT APPLICABLE                                                                                                                     |
-| 12  | PASS    | 격리 Rules 허용·거부 및 REST 익명 403                                                                                                                                                  |
-| 13  | PASS    | 다중 뜻·공백·필터·정렬·허가된 소속 중복 제거                                                                                                                                           |
-| 14  | PASS    | IDB 분리, rev 경쟁, 변경 커서 설계                                                                                                                                                     |
-| 15  | PASS    | 오프라인 열람·제거·만료 경계. 실제 SW 설치 NOT RUN                                                                                                                                     |
-| 16  | PASS    | [A–F 시뮬레이션](../operations/CAPACITY.md), C부터 초기 수신 분할                                                                                                                      |
-| 17  | PASS    | 5개 크기 브라우저 측정 및 오류 분류                                                                                                                                                    |
-| 18  | PASS    | [위협·잔여 위험](../architecture/TECHNICAL_RISKS.md)                                                                                                                                   |
-| 19  | PASS    | A–G 격리 PoC, 제품 통합이나 실기기 판정 제외                                                                                                                                           |
-| 20  | PASS    | 아래 다섯 관점 검토                                                                                                                                                                    |
-| 21  | PASS    | [결정](../decisions/P02_ADRS.md), [추적표](../project/REQUIREMENTS_TRACEABILITY.md), 스킬 15개                                                                                         |
-| 22  | BLOCKED | [인계 입력](../project/P03_HANDOFF_KO.md) 작성, 일반 푸시 승인 대기                                                                                                                    |
+| P02 | 상태 | 근거와 범위                                                                                                                                                                            |
+| --- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | PASS | main과 origin b541c9e 일치, 시작 변경 없음. P00·01 기록, 등록부 25개와 시나리오 56개 기준선 PASS. 원문 해시 유지. 신규 4개 추가. GitHub 도구 노출, Firebase MCP 미노출로 로컬 CLI 사용 |
+| 02  | PASS | [경계와 다이어그램 9개](../architecture/P02.md)                                                                                                                                        |
+| 03  | PASS | 실제 Chromium 세 API CORS 및 영어 절 파싱                                                                                                                                              |
+| 04  | PASS | [권리 행렬](../architecture/DICTIONARY.md). 미확인 필드 저장 제외                                                                                                                      |
+| 05  | PASS | 200×3 구조 관측과 별도 경계 8×3, 아래 한계 포함                                                                                                                                        |
+| 06  | PASS | 공급원 간 자동 병합 금지, 합성 7가지 실패 조합과 수동 대안                                                                                                                             |
+| 07  | PASS | Free 링크 실패와 Commons 실제 종료 확인, 모바일 실기기는 미검증                                                                                                                        |
+| 08  | PASS | [논리 관계와 생명주기](../architecture/MODEL.md)                                                                                                                                       |
+| 09  | PASS | 물리 경로·필드·크기·Rules 예산 설계, 운영용 스키마 확정은 보류                                                                                                                         |
+| 10  | PASS | [ADR-002](../decisions/ADR-002.md), 동일 영역 원자 이동 실패 및 별도 ID 수정 격리                                                                                                      |
+| 11  | PASS | Google 로그인 및 콘솔 초기화 설계, 운영 관리자 생성 NOT APPLICABLE                                                                                                                     |
+| 12  | PASS | 격리 Rules 허용·거부 및 REST 익명 403                                                                                                                                                  |
+| 13  | PASS | 다중 뜻·공백·필터·정렬·허가된 소속 중복 제거                                                                                                                                           |
+| 14  | PASS | IDB 분리, rev 경쟁, 변경 커서 설계                                                                                                                                                     |
+| 15  | PASS | 오프라인 열람·제거·만료 경계. 실제 SW 설치 NOT RUN                                                                                                                                     |
+| 16  | PASS | [A–F 시뮬레이션](../operations/CAPACITY.md), C부터 초기 수신 분할                                                                                                                      |
+| 17  | PASS | 5개 크기 브라우저 측정 및 오류 분류                                                                                                                                                    |
+| 18  | PASS | [위협·잔여 위험](../architecture/TECHNICAL_RISKS.md)                                                                                                                                   |
+| 19  | PASS | A–G 격리 PoC, 제품 통합이나 실기기 판정 제외                                                                                                                                           |
+| 20  | PASS | 아래 다섯 관점 검토                                                                                                                                                                    |
+| 21  | PASS | [결정](../decisions/P02_ADRS.md), [추적표](../project/REQUIREMENTS_TRACEABILITY.md), 스킬 15개                                                                                         |
+| 22  | PASS | [인계 입력](../project/P03_HANDOFF_KO.md) 작성, 일반 푸시 및 원격 HEAD 대조 완료                                                                                                       |
 
 ## 실제 API 구조 측정
 
@@ -69,4 +69,4 @@ P02의 판정은 설계와 격리 실현성 범위다. 실사용 장치, 배포,
 ## 최종 Git 인계
 
 d2eb319에 설계와 PoC를 저장했다. 추가 probe의 ESLint no-undef 실패(1)를 globalThis.performance로 수정한 826f57f 트리에서 npm run check를 재실행해 PASS했다. 원본과 검증 복제본의 Git 트리 34f84eb17562726a56c89fc1ee07ca46ba1a7d1c가 일치한다. 공개 diff에 실사용 자료·API 본문·음성 파일·비밀 키·빌드 산출물이 없는지 검토했다. 첫 git push origin main은 자동 승인 검토에서 기본 브랜치 명시 승인 부족으로 실행 전 거부됐다.
-P02.01–21 검증 완료. P02.22는 공개 main 푸시 재승인 대기다. 승인 후 git ls-remote origin refs/heads/main으로 분기 여부를 확인하고 git push origin main 및 원격 HEAD 대조 후 상태를 마감한다.
+사용자 승인 후 main에 일반 푸시하고 원격 HEAD와 로컬 9c9c6be의 일치를 확인했다. P02.22 완료.

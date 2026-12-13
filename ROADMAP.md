@@ -21,4 +21,4 @@
 | P14 Examination System                         | 시험, 채점, 오답                                             | 초기 출시      | learning-system                                          | 요구 재승인 및 개인 기록 격리 |
 | P15 Learning Analytics                         | 학습 통계                                                    | 초기 출시      | learning-system                                          | 요구 재승인 및 개인 기록 격리 |
 
-P00·P01 COMPLETE. P04부터 인증·기본 거부와 로컬 저장 경계를 적용한다. P09 통과와 별도 승인 후 P10 공개. P12–15 미래 범위 미확정.
+P00·P01·P02 COMPLETE. P04부터 인증·기본 거부와 로컬 저장 경계를 적용한다. P09 통과와 별도 승인 후 P10 공개. P12–15 미래 범위 미확정.

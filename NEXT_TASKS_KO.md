@@ -6,4 +6,4 @@ git status -sb 및 npm run validate 후 [P02 검증 기록](docs/reports/P02_VAL
 
 ## P02.22
 
-P02.01–21 검증 완료. P02.22는 공개 main 푸시 재승인 대기다. 승인 후 git ls-remote origin refs/heads/main으로 분기 여부를 확인하고 git push origin main 및 원격 HEAD 대조 후 상태를 마감한다.
+사용자 승인 후 main에 일반 푸시하고 원격 HEAD와 로컬 9c9c6be의 일치를 확인했다. P02.22 완료.
