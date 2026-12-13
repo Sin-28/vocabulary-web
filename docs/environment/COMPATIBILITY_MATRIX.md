@@ -6,7 +6,7 @@
 | 지침/스킬    | 매뉴얼 31700–31820,32576–7 및 현재 카탈로그 | 파일 검증, 다음 세션 자동 선택 미관측 |
 | sandbox      | DNS와 보호 폴더 거부 관측                   | 필요한 작업만 개별 승인               |
 | 자동화/협업  | 호스트 도구 노출                            | 예약·외부 실행 미사용                 |
-| Git          | 로컬 main                                   | GitHub 인증 미검증                    |
+| Git          | 로컬 main                                   | Sin-28 인증 및 Private Push 확인      |
 | 타사 hook    | 호환 근거 없음                              | 제외                                  |
 
 CLI 0.177.1 codex debug prompt-input 집계에서 저장소 지침과 .agents/skills 루트 및 SKILL.md 경로 접미사 14개를 확인했다. 모델의 요청별 선택은 별도다.

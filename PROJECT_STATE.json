@@ -30,11 +30,12 @@
   "technicalDecisions": [
     "ADR-001",
     "Local demo only",
-    "Manual CI gated by FREE_TIER_CONFIRMED"
+    "Manual CI gated by FREE_TIER_CONFIRMED",
+    "Private origin https://github.com/Sin-28/vocabulary-web · main tracks origin/main · initial push verified at 026f9ba with original history"
   ],
-  "lastSuccessfulTest": "npm ci && npm run check (isolated clone, exit 0, 2026-12-13)",
-  "lastVerifiedCommit": "a916877523aa5ef34dcebb8755a2e5ed69c5596e",
+  "lastSuccessfulTest": "2026-12-13 GitHub preflight: npm run check (exit 0, audit 0)",
+  "lastVerifiedCommit": "026f9ba62702e545240c497a4a93eab40ca5eea2",
   "requiredUserActions": [],
-  "nextRecommendedAction": "Await explicit P01 request using prompts/P01_MASTER_PROMPT_KO.md",
-  "lastUpdated": "2026-12-13T13:55:33.309Z"
+  "nextRecommendedAction": "Await explicit P01 request. Keep Actions gated until billing safeguards are verified.",
+  "lastUpdated": "2026-12-13T14:37:31.017Z"
 }

@@ -21,3 +21,9 @@
 | git diff --cached --check                    | 예 0                          | PASS           | 개발 기반 커밋                                                        |
 | GitHub Actions / 선택 MCP 연결               | 아니요 —                      | NOT RUN        | 계정 비용·권한 불필요, 로컬 경로 검증                                 |
 | 운영 배포 / 실제 사용자 로그인               | 아니요 —                      | NOT APPLICABLE | P00 제외                                                              |
+
+## 2026-12-13 GitHub 연결 전 재검증
+
+main 026f9ba에서 npm run check 종료 0. Vitest 6건, Chromium 2건, 에뮬레이터 테스트 5건 통과, npm audit 취약점 0건. git fsck --full 및 원격 연결 전 검사 결과는 [Git 운영 기록](../operations/GIT_WORKFLOW.md)에 정리했다. 원격 작업은 P00 필수 통과 조건과 별도로 관리한다.
+
+GitHub 후속 작업에서 최초 Push와 원격 main SHA 일치를 확인했다. 원격 CI 실행 및 Firebase 배포는 요청하지 않았다.
