@@ -2,8 +2,8 @@
   "projectName": "Vocabulary Web",
   "projectVersion": "0.1.0",
   "currentPhase": "P00",
-  "currentSubphase": "P00.11",
-  "phaseStatus": "IN_PROGRESS",
+  "currentSubphase": "P00.12",
+  "phaseStatus": "COMPLETE",
   "completedTasks": [
     "P00.01",
     "P00.02",
@@ -14,17 +14,27 @@
     "P00.07",
     "P00.08",
     "P00.09",
-    "P00.10"
+    "P00.10",
+    "P00.11",
+    "P00.12"
   ],
-  "inProgressTasks": ["P00.11"],
-  "pendingTasks": ["P00.12"],
+  "inProgressTasks": [],
+  "pendingTasks": [],
   "blockedTasks": [],
-  "validationStatus": "NOT RUN",
-  "knownIssues": [],
-  "technicalDecisions": [],
-  "lastSuccessfulTest": null,
-  "lastVerifiedCommit": null,
+  "validationStatus": "PASS",
+  "knownIssues": [
+    "See docs/reports/P00_KNOWN_ISSUES.md",
+    "CI billing and real devices unverified",
+    "CLI overrides validated only for local emulators"
+  ],
+  "technicalDecisions": [
+    "ADR-001",
+    "Local demo only",
+    "Manual CI gated by FREE_TIER_CONFIRMED"
+  ],
+  "lastSuccessfulTest": "npm ci && npm run check (isolated clone, exit 0, 2026-12-13)",
+  "lastVerifiedCommit": "a916877523aa5ef34dcebb8755a2e5ed69c5596e",
   "requiredUserActions": [],
-  "nextRecommendedAction": "P00.11",
-  "lastUpdated": "2026-12-13T13:52:08.744Z"
+  "nextRecommendedAction": "Await explicit P01 request using prompts/P01_MASTER_PROMPT_KO.md",
+  "lastUpdated": "2026-12-13T13:55:33.309Z"
 }

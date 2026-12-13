@@ -8,3 +8,5 @@
 | 자동화/협업  | 호스트 도구 노출                            | 예약·외부 실행 미사용                 |
 | Git          | 로컬 main                                   | GitHub 인증 미검증                    |
 | 타사 hook    | 호환 근거 없음                              | 제외                                  |
+
+CLI 0.177.1 codex debug prompt-input 집계에서 저장소 지침과 .agents/skills 루트 및 SKILL.md 경로 접미사 14개를 확인했다. 모델의 요청별 선택은 별도다.

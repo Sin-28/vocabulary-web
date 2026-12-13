@@ -9,3 +9,8 @@
 - [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/dc798091282c826f85948d65968ac75492e62b9d) 163187 · 2026-12-13T13:04:24Z
 - [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0) 207627 · 2026-12-04T17:29:03Z
 - [openai/skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431) 29548 · 2026-10-28T17:31:41Z
+
+추가 원문 검토 결과 (배포판 미설치)
+
+- [anglesite/anglesite-skills](https://github.com/anglesite/anglesite-skills/tree/b650eaba039c86ef474561f76e20eb93f968739c) 22 · 2026-12-09. skills/pwa의 allowed-tools와 아이콘 생성 예시는 적용하지 않는다.
+- [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00) 3271 · 2026-08-24. skills 아래 web-quality-audit, performance, accessibility 확인. GoogleChrome 조직 공식판으로 취급하지 않는다.

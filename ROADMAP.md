@@ -15,3 +15,5 @@
 | P08 Integration, Security, Performance and Compatibility Validation | 기기·위험·예산 보고              | 배포                 | quality-assurance, free-tier-management                  | 회귀·복구·성능 기준           |
 | P09 Production Deployment and Device Verification                   | 승인된 Spark 배포·복구 기록      | 유료 전환            | release-management                                       | 실기기·롤백 확인              |
 | P10 Maintenance and Iteration                                       | 변경 이력·점검 보고              | 무승인 확장          | project-handoff, release-management                      | 회차별 감사 및 재검증         |
+
+P00 결과는 docs/reports/P00_VALIDATION_REPORT.md와 PROJECT_STATE.json을 기준으로 한다. 다음 단계 실행 전 NEXT_TASKS_KO.md를 확인한다.
