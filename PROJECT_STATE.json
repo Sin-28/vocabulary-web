@@ -1,0 +1,30 @@
+{
+  "projectName": "Vocabulary Web",
+  "projectVersion": "0.1.0",
+  "currentPhase": "P00",
+  "currentSubphase": "P00.11",
+  "phaseStatus": "IN_PROGRESS",
+  "completedTasks": [
+    "P00.01",
+    "P00.02",
+    "P00.03",
+    "P00.04",
+    "P00.05",
+    "P00.06",
+    "P00.07",
+    "P00.08",
+    "P00.09",
+    "P00.10"
+  ],
+  "inProgressTasks": ["P00.11"],
+  "pendingTasks": ["P00.12"],
+  "blockedTasks": [],
+  "validationStatus": "NOT RUN",
+  "knownIssues": [],
+  "technicalDecisions": [],
+  "lastSuccessfulTest": null,
+  "lastVerifiedCommit": null,
+  "requiredUserActions": [],
+  "nextRecommendedAction": "P00.11",
+  "lastUpdated": "2026-12-13T13:52:08.744Z"
+}

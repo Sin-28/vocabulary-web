@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+*.local
+*.log
+.firebase/
+.runtimeconfig.json
+*serviceAccount*.json
+*adminsdk*.json
+*.pem
+*.key
+playwright-report/
+test-results/
+.DS_Store

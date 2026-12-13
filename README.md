@@ -1,0 +1,16 @@
+# README
+
+비공개 언어 학습 웹앱의 개발 기반 v0.1.0. 현재 화면은 P00 실행 확인용이다. [시작 안내](START_HERE_KO.md) · [로컬 환경](docs/environment/LOCAL_DEVELOPMENT.md) · [로드맵](ROADMAP.md).
+
+Node 24.14.0, npm 11.9.0, Java 21에서 npm ci → npx --no-install playwright install chromium --only-shell → npm run check. npm run dev로 실행한다.
+
+| npm run 뒤 명령                          | 동작                                                    |
+| ---------------------------------------- | ------------------------------------------------------- |
+| dev / build / preview                    | 개발 / 타입 검사와 dist 빌드 / 빌드 미리보기            |
+| lint / typecheck / format / format:check | ESLint / strict TS / 포맷 쓰기 / 확인                   |
+| test / test:unit / test:integration      | Vitest 전체 / 단위 / React 렌더                         |
+| validate / check:local                   | 상태·스킬·시크릿 검사 / 위 검사와 정적 검사·Vitest·빌드 |
+| test:e2e / test:security                 | 빌드 후 Chromium+axe / demo Rules와 Auth·Hosting        |
+| emulators / audit / check                | 로컬 서비스 / 전체 npm 감사 / 통합 검증                 |
+
+배포 명령 없음. 루트 Web_Structure.txt도 체크아웃에 필요하다. [검증 기록](docs/reports/P00_VALIDATION_REPORT.md) 참조.

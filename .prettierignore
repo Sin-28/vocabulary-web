@@ -1,0 +1,6 @@
+.agents
+Web_Structure.txt
+package-lock.json
+dist
+test-results
+playwright-report

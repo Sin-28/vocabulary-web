@@ -1,0 +1,297 @@
+[
+  {
+    "id": "data-management",
+    "name": "data-management",
+    "description": "백업 복원 삭제 이전 및 동기화 충돌 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/data-management/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/data-management",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "백업 복원 삭제 이전 및 동기화 충돌 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "923670d3866227a979a5f4b4781a259ddad7aa627f204dc6c2decba7bbc5f50f"
+    }
+  },
+  {
+    "id": "design-system",
+    "name": "design-system",
+    "description": "UI 토큰 컴포넌트 반응형 접근성 검토 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/design-system/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/design-system",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "UI 토큰 컴포넌트 반응형 접근성 검토 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "7fdf92df8bfa4ea786d06557f9b0e83941fb2b52df1d8e6c6a165bceab1945f4"
+    }
+  },
+  {
+    "id": "firebase-development",
+    "name": "firebase-development",
+    "description": "Auth Firestore Hosting SDK 및 에뮬레이터 변경 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/firebase-development/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/firebase-development",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "Auth Firestore Hosting SDK 및 에뮬레이터 변경 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "2a28c40a306b416135da9514cf00dd076dded3b01d32371a5a1c04482bc0aa6b"
+    }
+  },
+  {
+    "id": "firebase-security",
+    "name": "firebase-security",
+    "description": "Rules와 멤버십 또는 관리자 권한 변경 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/firebase-security/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/firebase-security",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "Rules와 멤버십 또는 관리자 권한 변경 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "5efe6bc891098ebe762850c8ba290e2b85e3cadd22a5726d8f17d072b693d7e2"
+    }
+  },
+  {
+    "id": "firestore-document-review",
+    "name": "firestore-document-review",
+    "description": "Review Firestore documents for mixed private and shared fields when changing read boundaries.",
+    "sourceRepository": "https://github.com/firebase/agent-skills",
+    "sourcePath": "skills/firestore-rules-creation/SKILL.md",
+    "version": "2b37ae267308d9d608b61ee04de775442c6e6560",
+    "license": "Apache-2.0",
+    "location": ".agents/skills/firestore-document-review",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt with Adaptation",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "Review Firestore documents for mixed private and shared fields when changing read boundaries.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "Document separation only, rewritten without delegation",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "SKILL.md": "a18ab5936ca464be71fdf40b3aa6a02f26aaac352128f815f92e35a1207b78c6"
+    }
+  },
+  {
+    "id": "free-tier-management",
+    "name": "free-tier-management",
+    "description": "클라우드 기능이나 CI 사용량 변경 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/free-tier-management/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/free-tier-management",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "클라우드 기능이나 CI 사용량 변경 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "c3fc18934647af872b67d293c5b8395b5883fa654c4670b7434f8c53ae43f5d1"
+    }
+  },
+  {
+    "id": "learning-system",
+    "name": "learning-system",
+    "description": "카드 시험 오답 복습 일정과 통계 변경 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/learning-system/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/learning-system",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "카드 시험 오답 복습 일정과 통계 변경 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "7c2ad1c2b8ab8c74418fe3772c21defc98be5197374c9d847717d9e3c830b9ad"
+    }
+  },
+  {
+    "id": "project-architecture",
+    "name": "project-architecture",
+    "description": "모듈 경계 및 의존성 설계 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/project-architecture/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/project-architecture",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "모듈 경계 및 의존성 설계 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "2bd98007d699b6fbef00d8ee0baac2e27306de1ca6be01752f654eadb100e194"
+    }
+  },
+  {
+    "id": "project-governance",
+    "name": "project-governance",
+    "description": "요구사항 변경과 단계 범위 조정 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/project-governance/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/project-governance",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "요구사항 변경과 단계 범위 조정 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "86fb5ba2ff98dee0336a1156850d7af783bd3013f0bae241c5ed9e03db5e9d21"
+    }
+  },
+  {
+    "id": "project-handoff",
+    "name": "project-handoff",
+    "description": "세션 중단 재개 및 단계 종료 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/project-handoff/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/project-handoff",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "세션 중단 재개 및 단계 종료 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "d5720a9ab9467a3110d4a44d19714ef2ee984372f81cf7207c47682591bfe9d1"
+    }
+  },
+  {
+    "id": "pwa-development",
+    "name": "pwa-development",
+    "description": "설치 manifest 오프라인 캐시 업데이트 변경 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/pwa-development/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/pwa-development",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "설치 manifest 오프라인 캐시 업데이트 변경 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "8474ab91f0e5fe85609911749f1831bd69db0843f195a9012dbe48c043432515"
+    }
+  },
+  {
+    "id": "quality-assurance",
+    "name": "quality-assurance",
+    "description": "회귀 테스트 설계와 실패 재현 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/quality-assurance/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/quality-assurance",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "회귀 테스트 설계와 실패 재현 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "91905a71bfca4a8514babacb18432c1828318580867a94c80bd6a7a02f4ab0a3"
+    }
+  },
+  {
+    "id": "release-management",
+    "name": "release-management",
+    "description": "버전 CI 릴리스 및 롤백 준비 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/release-management/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/release-management",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "버전 CI 릴리스 및 롤백 준비 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "f12ade31996e1f95d37cb68b64360056894c2e6d53cb3155276bdefd4546aad3"
+    }
+  },
+  {
+    "id": "vocabulary-system",
+    "name": "vocabulary-system",
+    "description": "단어 필드 검색 분류 태그 중복 처리 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/vocabulary-system/SKILL.md",
+    "version": "0.1.0",
+    "license": "Private",
+    "location": ".agents/skills/vocabulary-system",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": [],
+    "securityReview": "static text reviewed",
+    "activation": "단어 필드 검색 분류 태그 중복 처리 시 사용한다.",
+    "lastVerified": "2026-12-13",
+    "localModifications": "original",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "127eed2073ef9d45270938c8632c67129d9affe4e59378517c8c1f01b20caae8"
+    }
+  }
+]

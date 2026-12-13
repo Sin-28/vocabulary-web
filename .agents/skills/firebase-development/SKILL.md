@@ -1,0 +1,17 @@
+---
+name: firebase-development
+description: Auth Firestore Hosting SDK 및 에뮬레이터 변경 시 사용한다.
+---
+
+## 적용 범위
+Auth Firestore Hosting SDK 및 에뮬레이터 변경. 저장소 루트의 docs/environment/LOCAL_DEVELOPMENT.md 및 대상 변경을 확인한다.
+
+## 실행과 판단
+1. 로컬 demo ID와 loopback을 먼저 확인하고 데이터 어댑터에 페이지 제한과 구독 해제를 둔다.
+2. 연결 실패 시 운영 폴백을 금지한다.
+
+## 검증과 실패 대응
+test:security와 SPA 직접 접근을 재현한다. 실패하면 호출 수와 에뮬레이터 결과에 재현 조건을 남기고 해당 변경의 완료 판정을 보류한다.
+
+## 결과
+호출 수와 에뮬레이터 결과. 연관 작업에만 $firebase-security 사용.
