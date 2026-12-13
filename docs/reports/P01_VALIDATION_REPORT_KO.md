@@ -25,3 +25,7 @@
 | 운영 배포                              | NOT APPLICABLE | P09 대상                                                                                                                      |
 
 필수 차단 없음. 기존 CLI override는 로컬만 검증했다. Java 21에서 현재 에뮬레이터는 통과했으나 CLI가 향후 Java 25 요구를 경고했다. 도구 갱신 전에 재검토한다. P02에서 무료 한도와 브라우저·사전 지원을 확인한다.
+
+## P01.12 Git 인계
+
+git diff --cached --check와 npm run validate PASS. 변경 36개 파일에 추가된 홈 경로·이메일 패턴 0건, 생성물 없음. 명세 커밋 2b4abf6을 git push -u origin codex/sinvocab-p01로 전송해 원격 브랜치 생성을 확인했다. main은 변경하지 않았다. lastVerifiedCommit은 이 명세 스냅샷이며 완료 상태와 본 기록은 후속 커밋에서 관리한다.

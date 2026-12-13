@@ -3,7 +3,7 @@
   "projectVersion": "0.1.0",
   "currentPhase": "P01",
   "currentSubphase": "P01.12",
-  "phaseStatus": "IN_PROGRESS",
+  "phaseStatus": "COMPLETE",
   "completedTasks": [
     "P01.01",
     "P01.02",
@@ -15,12 +15,13 @@
     "P01.08",
     "P01.09",
     "P01.10",
-    "P01.11"
+    "P01.11",
+    "P01.12"
   ],
-  "inProgressTasks": ["P01.12"],
+  "inProgressTasks": [],
   "pendingTasks": [],
   "blockedTasks": [],
-  "validationStatus": "NOT RUN",
+  "validationStatus": "PASS",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
     "CI billing and real devices unverified",
@@ -30,11 +31,12 @@
     "ADR-001",
     "Local demo only",
     "Manual CI gated by FREE_TIER_CONFIRMED",
-    "Private origin https://github.com/Sin-28/vocabulary-web · main tracks origin/main · initial push verified at 026f9ba with original history"
+    "Private origin https://github.com/Sin-28/vocabulary-web · main tracks origin/main · initial push verified at 026f9ba with original history",
+    "ADR-002 pending P02, see docs/project/OPEN_QUESTIONS.md"
   ],
-  "lastSuccessfulTest": "2026-12-13 GitHub preflight: npm run check (exit 0, audit 0)",
-  "lastVerifiedCommit": "026f9ba62702e545240c497a4a93eab40ca5eea2",
+  "lastSuccessfulTest": "2026-12-14 KST npm run check (P00 regression + P01 documents)",
+  "lastVerifiedCommit": "2b4abf681e48d4f226ace61fae632fb226b701ee",
   "requiredUserActions": [],
-  "nextRecommendedAction": "Resume P01.12",
-  "lastUpdated": "2026-12-13T15:45:07.131Z"
+  "nextRecommendedAction": "Await explicit P02 request. See NEXT_TASKS_KO.md",
+  "lastUpdated": "2026-12-13T15:45:32.694Z"
 }
