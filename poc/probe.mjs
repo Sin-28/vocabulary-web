@@ -50,7 +50,7 @@ try {
       redirects: 1,
     });
     await sleep();
-    const t = performance.now();
+    const t = globalThis.performance.now();
     const requests = await Promise.allSettled(
       ["ko", "en", "free"].map(async (provider) => {
         if (provider === "free") {
@@ -79,7 +79,7 @@ try {
         return { provider, term: parse.title, leadOnly: !!parse.text };
       }),
     );
-    const latency = Math.round(performance.now() - t);
+    const latency = Math.round(globalThis.performance.now() - t);
     if (requests.some((x) => x.status === "rejected"))
       throw Error("provider failure");
     await sleep();
