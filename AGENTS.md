@@ -10,3 +10,5 @@
 - 중단 및 종료 시 docs/project/HANDOFF_PROTOCOL.md에 따라 상태와 다음 작업, 변경 이력·검증 보고·관련 결정과 추적표를 갱신한다. DEFINITION_OF_DONE.md 충족 시만 COMPLETE. 다음 단계는 별도 요청 후 시작한다.
 
 SinVocab은 평면 단어장과 읽기 전용 오프라인을 지원한다. docs/requirements/PRODUCT_SPEC_KO.md와 docs/project/REQUIREMENTS_TRACEABILITY.md를 따른다. 스킬보다 승인된 ADR과 최신 사용자 결정이 우선한다.
+
+P02부터 docs/architecture/P02.md와 MODEL.md, DICTIONARY.md를 따른다. 권한 영역 간 검토 후 독립 복사, 신뢰 기기 7일 읽기 전용, TTS 금지. poc/는 격리 검증용이다. 공개 API 실호출은 일반 CI에서 제외한다.

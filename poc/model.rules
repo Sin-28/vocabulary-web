@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{db}/documents {
+  function approved(){
+   return request.auth!=null && get(/databases/$(db)/documents/approvals/$(request.auth.uid)).data.state=='approved';
+  }
+  match /approvals/{u} {
+   allow get: if request.auth!=null && request.auth.uid==u;
+  }
+  match /users/{u}/notes/{id} {
+   allow read,delete: if approved() && request.auth.uid==u;
+   allow create,update: if approved() && request.auth.uid==u &&
+     request.resource.data.keys().hasOnly(['memo','tag','star']) &&
+     request.resource.data.memo is string && request.resource.data.tag is string && request.resource.data.star is bool;
+  }
+  match /spaces/{s} {
+   function owner(){return get(/databases/$(db)/documents/spaces/$(s)).data.owner==request.auth.uid;}
+   function member(roles){
+    return approved() && (owner() || (get(/databases/$(db)/documents/spaces/$(s)).data.shared==true &&
+     get(/databases/$(db)/documents/spaces/$(s)/members/$(request.auth.uid)).data.role in roles));
+   }
+   function view(){return member(['editor','viewer']);}
+   function edit(){return member(['editor']);}
+   allow get: if view();
+   match /members/{u}{
+    allow get: if approved() && (owner() || request.auth.uid==u);
+    allow update: if approved() && owner() && u!=request.auth.uid &&
+     request.resource.data.keys().hasOnly(['role']) && request.resource.data.role in ['editor','viewer','revoked'];
+   }
+   match /decks/{d}{
+    allow read: if view();
+    match /refs/{w}{
+     allow read: if view();
+     allow create: if edit() && exists(/databases/$(db)/documents/spaces/$(s)/decks/$(d)) &&
+       exists(/databases/$(db)/documents/spaces/$(s)/words/$(w)) && request.resource.data.keys().hasOnly(['added']) && request.resource.data.added==request.time;
+     allow delete: if edit();
+    }
+   }
+   match /words/{w}{
+    function valid(x){
+     return x.keys().hasOnly(['term','first','second','rev']) && x.term is string && x.term.size()>0 &&
+      x.first is string && x.first.matches('.*[가-힣].*') && x.second is string && x.rev is int;
+    }
+    allow read: if view();
+    allow create: if edit() && valid(request.resource.data) && request.resource.data.rev==1;
+    allow update: if edit() && valid(request.resource.data) && request.resource.data.rev==resource.data.rev+1;
+   }
+  }
+ }
+}

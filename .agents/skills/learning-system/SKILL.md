@@ -17,4 +17,4 @@ description: 카드 시험 오답 복습 일정과 통계 변경 시 사용한�
 입력별 예상 일정과 차이. 연관 작업에만 $firebase-security 사용.
 
 ## SinVocab 기준
-P11–14 전용이다. 초기 제품에 학습 필드나 채점·통계를 추가하지 않는다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
+P12–15 전용이다. 초기 제품에 학습 필드나 채점·통계를 추가하지 않는다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

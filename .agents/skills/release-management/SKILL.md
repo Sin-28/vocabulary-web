@@ -17,4 +17,4 @@ check 및 이전 버전 복구 가능성을 확인한다. 실패하면 커밋과
 커밋과 롤백 대상. 연관 작업에만 $free-tier-management 사용.
 
 ## SinVocab 기준
-P09 전에 무료 전송량, 사전 이용 조건, 기본 주소, 승인·철회와 오프라인 격리를 재검증한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
+P09 검증과 P10 출시 전에 무료 전송량, 사전 이용 조건, 기본 주소, 승인·철회와 오프라인 격리를 재검증한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.

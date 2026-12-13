@@ -18,3 +18,5 @@ description: 회귀 테스트 설계와 실패 재현 시 사용한다.
 
 ## SinVocab 기준
 US·AC·TC 연결과 거부 경로를 검증한다. 명세 검토와 실제 테스트 통과를 분리한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
+
+오류 로그에 원문·UID를 남기지 않는다. 격리 PoC 및 기존 check를 구분하고 실호출은 CI에서 제외한다.

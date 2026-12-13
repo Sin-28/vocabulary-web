@@ -44,7 +44,7 @@ for (const row of rows("TRACEABILITY")) {
       !seen.has(id) &&
       ac === "AC-" + id &&
       test === "TC-" + id &&
-      /^P0[4-9]$/.test(phase),
+      /^P(0[4-9]|10)$/.test(phase),
     story,
   );
   seen.add(id);
@@ -53,7 +53,8 @@ for (const row of rows("TRACEABILITY")) {
 for (const [key, status] of requirements)
   if (["CONFIRMED", "PROVISIONAL"].includes(status))
     assert(covered.has(key), key);
-assert(seen.size >= 56);
+assert(seen.size >= 60);
+for (let i = 1; i <= 60; i++) assert(seen.has(String(i).padStart(3, "0")));
 const files = execFileSync(
   "git",
   ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],

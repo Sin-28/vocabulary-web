@@ -18,3 +18,5 @@ description: 단어 필드 검색 분류 태그 중복 처리 시 사용한다.
 
 ## SinVocab 기준
 평면 목록의 공유 참조와 동철자 별도 ID를 구분한다. 의미당 예문 하나까지, 사용자별 태그·메모·별표를 지킨다. 전체 허가 목록에서 영어·한국어를 검색한다. 사전 라이선스와 장애 시 수동 입력을 검증한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
+
+S01 전체 허가 목록의 NFC 키·다중 뜻을 검사하고 D01 변경은 $dictionary-automation으로 검증한다.

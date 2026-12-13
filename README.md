@@ -16,3 +16,5 @@ Node 24.14.0, npm 11.9.0, Java 21에서 npm ci → npx --no-install playwright i
 | emulators / audit / check                | 로컬 서비스 / 전체 npm 감사 / 통합 검증                 |
 
 배포 명령 없음. 루트 Web_Structure.txt도 체크아웃에 필요하다. [검증 기록](docs/reports/P00_VALIDATION_REPORT.md) 참조.
+
+[P02 설계](docs/architecture/P02.md) · [격리 검증 명령과 결과](docs/reports/P02_VALIDATION_REPORT_KO.md) · [P03 입력](docs/project/P03_HANDOFF_KO.md). 제품 화면은 변경하지 않았다.

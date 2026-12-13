@@ -5,7 +5,7 @@
     "description": "참조 무결성 삭제 이전 및 동기화 충돌 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/data-management/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/data-management",
     "compatibility": "Codex frontmatter validated",
@@ -14,10 +14,10 @@
     "securityReview": "static text reviewed",
     "activation": "참조 무결성 삭제 이전 및 동기화 충돌 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "a5f02f3890654e84857e777607a9e5793259c999b6e356e560702ffaa45d9349"
+      "SKILL.md": "ae004ba6881ce41ab7614a155b1ea0f1a34579cde0ecd869bcb7e7cdc0efc551"
     }
   },
   {
@@ -68,7 +68,7 @@
     "description": "Rules와 멤버십 또는 관리자 권한 변경 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/firebase-security/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/firebase-security",
     "compatibility": "Codex frontmatter validated",
@@ -77,10 +77,10 @@
     "securityReview": "static text reviewed",
     "activation": "Rules와 멤버십 또는 관리자 권한 변경 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "76a82c467f853a15fa6a7702228e654fd488058b5784fba767b33d9e06532e9b"
+      "SKILL.md": "f2e63debf192355f18bda54ec33f210eb4f14e9a0ee8b08b87ad2f2625c4fab7"
     }
   },
   {
@@ -111,7 +111,7 @@
     "description": "클라우드 기능이나 CI 사용량 변경 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/free-tier-management/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/free-tier-management",
     "compatibility": "Codex frontmatter validated",
@@ -120,10 +120,10 @@
     "securityReview": "static text reviewed",
     "activation": "클라우드 기능이나 CI 사용량 변경 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "322ba25754a4b14770646c8e3f92b0867c8dbd08dc858e566ea5845730fde747"
+      "SKILL.md": "104f06f233fad52d4bde02336956218b9f6423269448019b8c4449cfe8a175d8"
     }
   },
   {
@@ -132,7 +132,7 @@
     "description": "카드 시험 오답 복습 일정과 통계 변경 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/learning-system/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/learning-system",
     "compatibility": "Codex frontmatter validated",
@@ -141,10 +141,10 @@
     "securityReview": "static text reviewed",
     "activation": "카드 시험 오답 복습 일정과 통계 변경 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "72187d7a8060c43011e3ecfd027f0693f19cffc05e986e86281101b6acfe5bc6"
+      "SKILL.md": "9750ff56f9f0a80b0357380c812e98c08e8067a1e81ab975d98ae5b296fbcd1b"
     }
   },
   {
@@ -153,7 +153,7 @@
     "description": "모듈 경계 및 의존성 설계 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/project-architecture/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/project-architecture",
     "compatibility": "Codex frontmatter validated",
@@ -162,10 +162,10 @@
     "securityReview": "static text reviewed",
     "activation": "모듈 경계 및 의존성 설계 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "6887b74c4e87eda44029bf5da5981086417ca7d16eeebda86153a918ac6c5c62"
+      "SKILL.md": "62187c07511ca18a3b785627f4f36894b99732e5a780cb1085530a16db2c0f9f"
     }
   },
   {
@@ -216,7 +216,7 @@
     "description": "설치 manifest 오프라인 캐시 업데이트 변경 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/pwa-development/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/pwa-development",
     "compatibility": "Codex frontmatter validated",
@@ -225,10 +225,10 @@
     "securityReview": "static text reviewed",
     "activation": "설치 manifest 오프라인 캐시 업데이트 변경 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "0609b41b1914f9b9b7ce70bf131f2a05a70db5deb92cd12fce76f7e7053131b4"
+      "SKILL.md": "62d3ec3dba472c253788dfd4df4b359bdb20fc241a75ec9d7c4c76d980ea5251"
     }
   },
   {
@@ -237,7 +237,7 @@
     "description": "회귀 테스트 설계와 실패 재현 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/quality-assurance/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/quality-assurance",
     "compatibility": "Codex frontmatter validated",
@@ -246,10 +246,10 @@
     "securityReview": "static text reviewed",
     "activation": "회귀 테스트 설계와 실패 재현 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "0ceca3ecedf2f1b1ef0ce8716b686674db2bfabce5c331a4f6078ec5180e80bb"
+      "SKILL.md": "65c6a2b748d67039dd9f980a0cb620c87ec6dd8893f5b2600f00a862bd6c8f23"
     }
   },
   {
@@ -258,7 +258,7 @@
     "description": "버전 CI 릴리스 및 롤백 준비 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/release-management/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/release-management",
     "compatibility": "Codex frontmatter validated",
@@ -267,10 +267,10 @@
     "securityReview": "static text reviewed",
     "activation": "버전 CI 릴리스 및 롤백 준비 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "eb98e324b46924cba1de7b1c188caf0fc2b48babb2ed6507c69d7e8cbe26bb4c"
+      "SKILL.md": "9f9a6ff32ff98b2d08acebc548b651909d4faacd4fc6bc86095457bcaf690718"
     }
   },
   {
@@ -279,7 +279,7 @@
     "description": "단어 필드 검색 분류 태그 중복 처리 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/vocabulary-system/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/vocabulary-system",
     "compatibility": "Codex frontmatter validated",
@@ -288,10 +288,31 @@
     "securityReview": "static text reviewed",
     "activation": "단어 필드 검색 분류 태그 중복 처리 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P02",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "8d6b81465db9b75f6d506e9d40e6a15544f074e43ae3adcb3b67f0eda009140b"
+      "SKILL.md": "23b8bb959cd95c9d8cc7bd86a1fa1581121b36368f3ccd47bea6fccf39db827f"
+    }
+  },
+  {
+    "id": "dictionary-automation",
+    "name": "dictionary-automation",
+    "description": "단어 추가 공급원 파싱, 출처 권리, 재생 검증 시 사용한다.",
+    "sourceRepository": "local",
+    "sourcePath": ".agents/skills/dictionary-automation/SKILL.md",
+    "version": "0.3.0",
+    "license": "Private",
+    "location": ".agents/skills/dictionary-automation",
+    "compatibility": "Codex frontmatter validated",
+    "adoption": "Adopt",
+    "dependencies": ["vocabulary-system"],
+    "securityReview": "static text reviewed",
+    "activation": "단어 추가 공급원 파싱, 출처 권리, 재생 검증 시 사용한다.",
+    "lastVerified": "2026-12-14",
+    "localModifications": "SinVocab P02",
+    "updatePolicy": "manual review",
+    "sha256": {
+      "SKILL.md": "e8f195df550d64bf414ee98e6599184546201c050dd4c07fdc0033bd9f26ec51"
     }
   }
 ]

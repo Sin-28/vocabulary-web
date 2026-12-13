@@ -1,0 +1,624 @@
+{"word":"apple","lang":"free","ms":495,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":12,"examples":0}
+{"word":"equipment","lang":"free","ms":368,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":2,"examples":0}
+{"word":"manipulate","lang":"free","ms":381,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":0}
+{"word":"robust","lang":"free","ms":423,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":7,"examples":2}
+{"word":"subtle","lang":"free","ms":419,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":6,"examples":1}
+{"word":"run","lang":"free","ms":449,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":63,"examples":32}
+{"word":"set","lang":"free","ms":470,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":91,"examples":40}
+{"word":"get","lang":"free","ms":430,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":38,"examples":29}
+{"word":"make","lang":"free","ms":385,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":52,"examples":19}
+{"word":"lead","lang":"free","ms":364,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":48,"examples":17}
+{"word":"tear","lang":"free","ms":397,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":16,"examples":13}
+{"word":"bow","lang":"free","ms":429,"license":"CC BY-SA 3.0","clip":"BY 4.0","audio":false,"ipa":true,"pos":true,"defs":26,"examples":7}
+{"word":"read","lang":"free","ms":257,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","mime":"text/html","audio":false,"ipa":true,"pos":true,"defs":38,"examples":24}
+{"word":"record","lang":"free","ms":380,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":13,"examples":6}
+{"word":"actuator","lang":"free","ms":420,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":1}
+{"word":"kinematics","lang":"free","ms":418,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":1,"examples":0}
+{"word":"look after","lang":"free","ms":416,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","mime":"text/html","audio":false,"ipa":false,"pos":true,"defs":5,"examples":1}
+{"word":"carry out","lang":"free","ms":352,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":2}
+{"word":"take into account","lang":"free","status":404}
+{"word":"in terms of","lang":"free","ms":427,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":2,"examples":2}
+{"word":"quickly","lang":"free","ms":461,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"zzzqjxxy","lang":"free","status":404}
+{"word":"ApPlE","lang":"free","ms":369,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":12,"examples":0}
+{"word":"well-being","lang":"free","ms":363,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":1,"examples":0}
+{"word":"don't","lang":"free","ms":367,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":0}
+{"word":"café","lang":"free","ms":460,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"apples","lang":"free","ms":388,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":15,"examples":0}
+{"word":"running","lang":"free","ms":445,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":49,"examples":30}
+{"word":"colour","lang":"free","ms":420,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":23,"examples":13}
+{"word":"apple","lang":"ko","ms":529,"rev":4517886,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"apple","lang":"en","ms":1377,"rev":96344045,"ko":0,"defs":35,"ipa":true,"pos":true,"examples":2,"clips":4}
+{"word":"equipment","lang":"ko","ms":452,"rev":4568896,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"equipment","lang":"en","ms":845,"rev":96125989,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"manipulate","lang":"ko","ms":394,"rev":4609542,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"manipulate","lang":"en","ms":1084,"rev":95449576,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"robust","lang":"ko","ms":385,"rev":4642717,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"robust","lang":"en","ms":1126,"rev":93719659,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":8,"clips":2}
+{"word":"subtle","lang":"ko","ms":392,"rev":4654686,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"subtle","lang":"en","ms":1634,"rev":96316276,"ko":0,"defs":27,"ipa":true,"pos":true,"examples":3,"clips":2}
+{"word":"run","lang":"ko","ms":616,"rev":4643486,"ko":7,"defs":7,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"run","lang":"en","ms":1577,"rev":96314727,"ko":0,"defs":134,"ipa":true,"pos":true,"examples":118,"clips":3}
+{"word":"set","lang":"ko","ms":727,"rev":4647933,"ko":17,"defs":17,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"set","lang":"en","ms":1743,"rev":96322378,"ko":0,"defs":106,"ipa":true,"pos":true,"examples":48,"clips":1}
+{"word":"get","lang":"ko","ms":620,"rev":4580005,"ko":18,"defs":18,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"get","lang":"en","ms":1684,"rev":96358938,"ko":0,"defs":43,"ipa":true,"pos":true,"examples":52,"clips":2}
+{"word":"make","lang":"ko","ms":421,"rev":4608688,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"make","lang":"en","ms":1737,"rev":96330431,"ko":0,"defs":74,"ipa":true,"pos":true,"examples":57,"clips":2}
+{"word":"lead","lang":"ko","ms":493,"rev":4603862,"ko":10,"defs":10,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"lead","lang":"en","ms":1465,"rev":96360962,"ko":0,"defs":83,"ipa":true,"pos":true,"examples":38,"clips":4}
+{"word":"tear","lang":"ko","ms":445,"rev":4658815,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"tear","lang":"en","ms":1491,"rev":96360330,"ko":0,"defs":21,"ipa":true,"pos":true,"examples":19,"clips":4}
+{"word":"bow","lang":"ko","ms":588,"rev":4313336,"ko":8,"defs":8,"ipa":false,"pos":true,"examples":0,"clips":3}
+{"word":"bow","lang":"en","ms":1814,"rev":96026713,"ko":0,"defs":35,"ipa":true,"pos":true,"examples":7,"clips":7}
+{"word":"read","lang":"ko","ms":405,"rev":4639369,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"read","lang":"en","ms":1535,"rev":96198141,"ko":0,"defs":27,"ipa":true,"pos":true,"examples":22,"clips":4}
+{"word":"record","lang":"ko","ms":435,"rev":4639720,"ko":7,"defs":7,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"record","lang":"en","ms":1498,"rev":96354321,"ko":0,"defs":16,"ipa":true,"pos":true,"examples":13,"clips":2}
+{"word":"actuator","lang":"ko","ms":416,"rev":4759816,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"actuator","lang":"en","ms":660,"rev":90065695,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":1,"clips":0}
+{"word":"kinematics","lang":"ko","ms":428,"rev":4795735,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"kinematics","lang":"en","ms":628,"rev":96348347,"ko":0,"defs":1,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"look after","lang":"ko","ms":395,"rev":4606749,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"look after","lang":"en","ms":864,"rev":95938470,"ko":0,"defs":10,"ipa":false,"pos":true,"examples":1,"clips":1}
+{"word":"carry out","lang":"ko","status":"missingtitle","ms":354}
+{"word":"carry out","lang":"en","ms":858,"rev":95962902,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"take into account","lang":"ko","status":"missingtitle","ms":359}
+{"word":"take into account","lang":"en","ms":598,"rev":95838092,"ko":0,"defs":1,"ipa":false,"pos":true,"examples":1,"clips":1}
+{"word":"in terms of","lang":"ko","status":"missingtitle","ms":388}
+{"word":"in terms of","lang":"en","ms":616,"rev":93522138,"ko":0,"defs":3,"ipa":false,"pos":false,"examples":4,"clips":1}
+{"word":"quickly","lang":"ko","ms":396,"rev":4363977,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"quickly","lang":"en","ms":909,"rev":96186900,"ko":0,"defs":2,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"zzzqjxxy","lang":"ko","status":"missingtitle","ms":357}
+{"word":"zzzqjxxy","lang":"en","status":"missingtitle","ms":348}
+{"word":"ApPlE","lang":"ko","status":"missingtitle","ms":372}
+{"word":"ApPlE","lang":"en","status":"missingtitle","ms":389}
+{"word":"well-being","lang":"ko","ms":377,"rev":4675583,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"well-being","lang":"en","ms":857,"rev":94577778,"ko":0,"defs":1,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"don't","lang":"ko","ms":369,"rev":4559288,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"don't","lang":"en","ms":685,"rev":93690333,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":4,"clips":3}
+{"word":"café","lang":"ko","ms":399,"status":"no-English"}
+{"word":"café","lang":"en","ms":1411,"rev":96337123,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":0,"clips":2}
+{"word":"apples","lang":"ko","status":"missingtitle","ms":360}
+{"word":"apples","lang":"en","ms":583,"rev":89493913,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"running","lang":"ko","ms":352,"rev":4366823,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"running","lang":"en","ms":391,"rev":95994643,"ko":0,"defs":20,"ipa":true,"pos":true,"examples":13,"clips":2}
+{"word":"colour","lang":"ko","ms":426,"rev":3600435,"ko":0,"defs":0,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"colour","lang":"en","ms":884,"rev":96313009,"ko":0,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"table","lang":"ko","ms":540,"rev":4657657,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"table","lang":"free","ms":699,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":13,"examples":2}
+{"word":"table","lang":"en","ms":1748,"rev":96360275,"ko":0,"defs":53,"ipa":true,"pos":true,"examples":18,"clips":3}
+{"word":"window","lang":"ko","ms":371,"rev":4676142,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"window","lang":"free","ms":440,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":15,"examples":2}
+{"word":"bottle","lang":"free","ms":384,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":16,"examples":12}
+{"word":"bottle","lang":"ko","ms":607,"rev":4485897,"ko":2,"defs":2,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"window","lang":"en","ms":1518,"rev":96317370,"ko":0,"defs":16,"ipa":true,"pos":true,"examples":5,"clips":2}
+{"word":"forest","lang":"ko","ms":377,"rev":4574926,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"forest","lang":"free","ms":428,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":7,"examples":1}
+{"word":"bottle","lang":"en","ms":1448,"rev":96159497,"ko":0,"defs":17,"ipa":true,"pos":true,"examples":14,"clips":4}
+{"word":"river","lang":"ko","ms":429,"rev":4642604,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"river","lang":"free","ms":417,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":6,"examples":3}
+{"word":"mountain","lang":"free","ms":224,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":7,"examples":3}
+{"word":"mountain","lang":"ko","ms":362,"rev":4616241,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"forest","lang":"en","ms":1626,"rev":95641954,"ko":0,"defs":11,"ipa":true,"pos":true,"examples":1,"clips":4}
+{"word":"chair","lang":"free","ms":370,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":14,"examples":4}
+{"word":"chair","lang":"ko","ms":375,"rev":4540186,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"river","lang":"en","ms":1698,"rev":96322243,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":3,"clips":2}
+{"word":"book","lang":"free","ms":416,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":32,"examples":16}
+{"word":"book","lang":"ko","ms":386,"rev":4481716,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":3,"clips":2}
+{"word":"pencil","lang":"free","ms":365,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":1}
+{"word":"pencil","lang":"ko","ms":392,"rev":4626722,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"mountain","lang":"en","ms":1873,"rev":96314254,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":5,"clips":3}
+{"word":"cloud","lang":"free","ms":439,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":20,"examples":7}
+{"word":"cloud","lang":"ko","ms":394,"rev":4543845,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"chair","lang":"en","ms":910,"rev":96160282,"ko":0,"defs":30,"ipa":true,"pos":true,"examples":10,"clips":2}
+{"word":"tree","lang":"free","ms":425,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":20,"examples":10}
+{"word":"tree","lang":"ko","ms":398,"rev":4377719,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"shoe","lang":"free","ms":389,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":4}
+{"word":"shoe","lang":"ko","ms":411,"rev":4648484,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"book","lang":"en","ms":1386,"rev":96344836,"ko":0,"defs":36,"ipa":true,"pos":true,"examples":20,"clips":2}
+{"word":"train","lang":"free","ms":272,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":16,"examples":5}
+{"word":"train","lang":"ko","ms":402,"rev":4384487,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"pencil","lang":"en","ms":1168,"rev":96321793,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"computer","lang":"free","ms":412,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":3,"examples":0}
+{"word":"computer","lang":"ko","ms":678,"rev":4545926,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"student","lang":"free","ms":378,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"student","lang":"ko","ms":398,"rev":4372827,"ko":2,"defs":2,"ipa":false,"pos":false,"examples":0,"clips":2}
+{"word":"cloud","lang":"en","ms":1127,"rev":96085746,"ko":0,"defs":28,"ipa":true,"pos":true,"examples":9,"clips":4}
+{"word":"teacher","lang":"free","ms":407,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":4,"examples":0}
+{"word":"teacher","lang":"ko","ms":372,"rev":4658799,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"tree","lang":"en","ms":1281,"rev":96360529,"ko":0,"defs":22,"ipa":true,"pos":true,"examples":11,"clips":4}
+{"word":"paper","lang":"free","ms":437,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":28,"examples":9}
+{"word":"paper","lang":"ko","ms":427,"rev":4625121,"ko":5,"defs":7,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"garden","lang":"free","ms":372,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":4}
+{"word":"garden","lang":"ko","ms":353,"rev":4577160,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"shoe","lang":"en","ms":1429,"rev":96316867,"ko":0,"defs":22,"ipa":true,"pos":true,"examples":5,"clips":1}
+{"word":"flower","lang":"free","ms":395,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":18,"examples":6}
+{"word":"flower","lang":"ko","ms":367,"rev":4328842,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"train","lang":"en","ms":964,"rev":96322637,"ko":0,"defs":51,"ipa":true,"pos":true,"examples":12,"clips":3}
+{"word":"letter","lang":"free","ms":375,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":13,"examples":4}
+{"word":"letter","lang":"ko","ms":384,"rev":4604714,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"street","lang":"free","ms":418,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":16,"examples":5}
+{"word":"computer","lang":"en","ms":1511,"rev":96345645,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":4,"clips":2}
+{"word":"street","lang":"ko","ms":422,"rev":4372697,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"city","lang":"free","ms":435,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":3}
+{"word":"city","lang":"ko","ms":369,"rev":4543136,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"student","lang":"en","ms":1516,"rev":96331048,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":5,"clips":3}
+{"word":"planet","lang":"free","ms":413,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":0}
+{"word":"planet","lang":"ko","ms":641,"rev":4629290,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"teacher","lang":"en","ms":591,"rev":96322562,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":0,"clips":3}
+{"word":"school","lang":"free","ms":351,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":16,"examples":10}
+{"word":"school","lang":"ko","ms":425,"rev":4368235,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"village","lang":"free","ms":375,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":1}
+{"word":"paper","lang":"en","ms":1450,"rev":96209119,"ko":0,"defs":35,"ipa":true,"pos":true,"examples":18,"clips":2}
+{"word":"village","lang":"ko","ms":427,"rev":4673022,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"bridge","lang":"free","ms":362,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":13,"examples":3}
+{"word":"bridge","lang":"ko","ms":529,"rev":4804942,"ko":5,"defs":5,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"garden","lang":"en","ms":1508,"rev":96101898,"ko":0,"defs":13,"ipa":true,"pos":true,"examples":9,"clips":3}
+{"word":"library","lang":"free","ms":391,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":0}
+{"word":"library","lang":"ko","ms":426,"rev":4605131,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"umbrella","lang":"free","ms":393,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":4}
+{"word":"flower","lang":"en","ms":1397,"rev":96172997,"ko":0,"defs":25,"ipa":true,"pos":true,"examples":8,"clips":4}
+{"word":"umbrella","lang":"ko","ms":386,"rev":4666648,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"write","lang":"free","ms":354,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":12,"examples":9}
+{"word":"write","lang":"ko","ms":385,"rev":4676665,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"letter","lang":"en","ms":1458,"rev":96313952,"ko":0,"defs":17,"ipa":true,"pos":true,"examples":7,"clips":2}
+{"word":"speak","lang":"free","ms":356,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":14,"examples":8}
+{"word":"speak","lang":"ko","ms":416,"rev":4652004,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"walk","lang":"free","ms":407,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":32,"examples":12}
+{"word":"street","lang":"en","ms":1187,"rev":96333777,"ko":0,"defs":20,"ipa":true,"pos":true,"examples":12,"clips":3}
+{"word":"walk","lang":"ko","ms":353,"rev":4000595,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"listen","lang":"free","ms":228,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":4}
+{"word":"listen","lang":"ko","ms":433,"rev":4606011,"ko":2,"defs":2,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"city","lang":"en","ms":1564,"rev":96212240,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":4,"clips":3}
+{"word":"arrive","lang":"free","ms":423,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":6,"examples":3}
+{"word":"arrive","lang":"ko","ms":441,"rev":4519269,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"decide","lang":"free","ms":375,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":2}
+{"word":"planet","lang":"en","ms":1557,"rev":96314489,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":0,"clips":2}
+{"word":"decide","lang":"ko","ms":446,"status":"no-English"}
+{"word":"explain","lang":"free","ms":458,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":1}
+{"word":"explain","lang":"ko","ms":375,"rev":4327240,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"compare","lang":"free","ms":361,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":4}
+{"word":"compare","lang":"ko","ms":403,"rev":4545457,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"school","lang":"en","ms":2608,"rev":96341863,"ko":0,"defs":17,"ipa":true,"pos":true,"examples":13,"clips":2}
+{"word":"improve","lang":"free","ms":427,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":4}
+{"word":"improve","lang":"ko","ms":367,"rev":4589357,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"understand","lang":"free","ms":396,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":3,"examples":2}
+{"word":"village","lang":"en","ms":1208,"rev":96331424,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":2,"clips":3}
+{"word":"understand","lang":"ko","ms":354,"rev":4379910,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"learn","lang":"free","ms":386,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":4}
+{"word":"bridge","lang":"en","ms":1001,"rev":96317272,"ko":0,"defs":51,"ipa":true,"pos":true,"examples":15,"clips":1}
+{"word":"learn","lang":"ko","ms":377,"rev":4603903,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"create","lang":"free","ms":430,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":4}
+{"word":"create","lang":"ko","ms":373,"rev":4550277,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"library","lang":"en","ms":1117,"rev":96126907,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":3,"clips":2}
+{"word":"develop","lang":"free","ms":424,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":9,"examples":6}
+{"word":"develop","lang":"ko","ms":384,"rev":4555474,"ko":4,"defs":4,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"connect","lang":"free","ms":395,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":7}
+{"word":"umbrella","lang":"en","ms":1205,"rev":96332313,"ko":0,"defs":12,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"connect","lang":"ko","ms":443,"rev":4547104,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"describe","lang":"free","ms":425,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":4}
+{"word":"describe","lang":"ko","ms":361,"rev":4554801,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"write","lang":"en","ms":1466,"rev":96336574,"ko":0,"defs":15,"ipa":true,"pos":true,"examples":14,"clips":2}
+{"word":"choose","lang":"free","ms":352,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":3}
+{"word":"choose","lang":"ko","ms":370,"rev":4316700,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"build","lang":"free","ms":434,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":11,"examples":4}
+{"word":"speak","lang":"en","ms":1446,"rev":95937579,"ko":0,"defs":16,"ipa":true,"pos":true,"examples":13,"clips":2}
+{"word":"build","lang":"ko","ms":355,"rev":4313984,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"calculate","lang":"free","ms":373,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":3}
+{"word":"calculate","lang":"ko","ms":351,"rev":4315159,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"walk","lang":"en","ms":1593,"rev":96315443,"ko":0,"defs":41,"ipa":true,"pos":true,"examples":20,"clips":3}
+{"word":"remember","lang":"free","ms":365,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":10,"examples":7}
+{"word":"remember","lang":"ko","ms":351,"rev":4640723,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"imagine","lang":"free","ms":344,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":5}
+{"word":"listen","lang":"en","ms":1390,"rev":96348518,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":8,"clips":3}
+{"word":"imagine","lang":"ko","ms":420,"rev":4588425,"ko":3,"defs":3,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"discover","lang":"free","ms":390,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":4}
+{"word":"discover","lang":"ko","ms":382,"rev":4557369,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"arrive","lang":"en","ms":868,"rev":94592309,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"discuss","lang":"free","ms":442,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":6,"examples":1}
+{"word":"discuss","lang":"ko","ms":393,"rev":4557434,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"decide","lang":"en","ms":1207,"rev":96163033,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":7,"clips":1}
+{"word":"measure","lang":"free","ms":403,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":12,"examples":3}
+{"word":"measure","lang":"ko","ms":384,"rev":4349133,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"prepare","lang":"free","ms":348,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":4}
+{"word":"prepare","lang":"ko","ms":365,"rev":4633640,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"explain","lang":"en","ms":1637,"rev":96313329,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"reduce","lang":"free","ms":420,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":17,"examples":6}
+{"word":"reduce","lang":"ko","ms":346,"rev":4639927,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"compare","lang":"en","ms":1100,"rev":96186455,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":5,"clips":1}
+{"word":"increase","lang":"free","ms":428,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":8,"examples":2}
+{"word":"increase","lang":"ko","ms":398,"rev":4336860,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":3}
+{"word":"travel","lang":"free","ms":248,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":12,"examples":5}
+{"word":"improve","lang":"en","ms":1117,"rev":95854586,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":5,"clips":1}
+{"word":"travel","lang":"ko","ms":400,"rev":4377681,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"cook","lang":"free","ms":444,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":18,"examples":8}
+{"word":"cook","lang":"ko","ms":418,"rev":4318568,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"understand","lang":"en","ms":1134,"rev":95611325,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":8,"clips":2}
+{"word":"swim","lang":"free","ms":247,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":17,"examples":7}
+{"word":"swim","lang":"ko","ms":381,"rev":4656142,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"learn","lang":"en","ms":650,"rev":95826354,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":5,"clips":2}
+{"word":"bright","lang":"free","ms":368,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":12,"examples":5}
+{"word":"bright","lang":"ko","ms":350,"rev":4533834,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"small","lang":"free","ms":424,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":13,"examples":3}
+{"word":"create","lang":"en","ms":1110,"rev":96310127,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":6,"clips":1}
+{"word":"small","lang":"ko","ms":381,"rev":4370952,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"large","lang":"free","ms":417,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":11,"examples":3}
+{"word":"large","lang":"ko","ms":417,"rev":4603237,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"develop","lang":"en","ms":853,"rev":96320542,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":8,"clips":1}
+{"word":"beautiful","lang":"free","ms":261,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":4,"examples":4}
+{"word":"beautiful","lang":"ko","ms":350,"rev":4527381,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"connect","lang":"en","ms":1085,"rev":94550835,"ko":0,"defs":11,"ipa":true,"pos":true,"examples":8,"clips":1}
+{"word":"careful","lang":"free","ms":367,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":2}
+{"word":"careful","lang":"ko","ms":366,"rev":4538110,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"quick","lang":"free","ms":374,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":19,"examples":6}
+{"word":"describe","lang":"en","ms":845,"rev":95937912,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":6,"clips":1}
+{"word":"quick","lang":"ko","ms":409,"rev":4637944,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"quiet","lang":"free","ms":349,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":11,"examples":10}
+{"word":"quiet","lang":"ko","ms":388,"rev":4363986,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"choose","lang":"en","ms":1123,"rev":95466265,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"old","lang":"free","ms":396,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":12,"examples":8}
+{"word":"old","lang":"ko","ms":455,"rev":4622474,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"build","lang":"en","ms":1118,"rev":96313229,"ko":0,"defs":15,"ipa":true,"pos":true,"examples":10,"clips":2}
+{"word":"young","lang":"free","ms":370,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":14,"examples":7}
+{"word":"young","lang":"ko","ms":393,"rev":4677892,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"happy","lang":"free","ms":406,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":10,"examples":4}
+{"word":"calculate","lang":"en","ms":1240,"rev":94635132,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"happy","lang":"ko","ms":375,"rev":4584030,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"complex","lang":"free","ms":275,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":15,"examples":1}
+{"word":"complex","lang":"ko","ms":426,"rev":4317934,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"accurate","lang":"free","ms":372,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":2}
+{"word":"remember","lang":"en","ms":1584,"rev":96314666,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":8,"clips":2}
+{"word":"accurate","lang":"ko","ms":366,"rev":4509399,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"simple","lang":"free","ms":387,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":16,"examples":0}
+{"word":"imagine","lang":"en","ms":856,"rev":95938323,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":10,"clips":1}
+{"word":"simple","lang":"ko","ms":452,"rev":4649212,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"new","lang":"free","ms":441,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":19,"examples":15}
+{"word":"discover","lang":"en","ms":1164,"rev":95586268,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"new","lang":"ko","ms":395,"rev":4619263,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"possible","lang":"free","ms":368,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":7,"examples":4}
+{"word":"discuss","lang":"en","ms":501,"rev":93689772,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"possible","lang":"ko","ms":598,"rev":4632538,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"efficient","lang":"free","ms":245,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":3}
+{"word":"efficient","lang":"ko","ms":353,"rev":4565098,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"stable","lang":"free","ms":381,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":11,"examples":3}
+{"word":"measure","lang":"en","ms":1393,"rev":96255377,"ko":0,"defs":34,"ipa":true,"pos":true,"examples":10,"clips":2}
+{"word":"stable","lang":"ko","ms":375,"rev":4372214,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"important","lang":"free","ms":360,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"prepare","lang":"en","ms":1104,"rev":95938276,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"important","lang":"ko","ms":460,"rev":4589200,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"slowly","lang":"free","ms":376,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":1,"examples":0}
+{"word":"slowly","lang":"ko","ms":398,"rev":4650381,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"reduce","lang":"en","ms":945,"rev":93770863,"ko":0,"defs":22,"ipa":true,"pos":true,"examples":9,"clips":1}
+{"word":"carefully","lang":"free","ms":380,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"carefully","lang":"ko","ms":375,"rev":4538111,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"often","lang":"free","ms":352,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"increase","lang":"en","ms":1103,"rev":95937388,"ko":0,"defs":9,"ipa":true,"pos":true,"examples":3,"clips":4}
+{"word":"often","lang":"ko","ms":398,"rev":4622255,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"always","lang":"free","ms":343,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":3,"examples":3}
+{"word":"always","lang":"ko","ms":351,"rev":4513990,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"never","lang":"free","ms":359,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":3,"examples":2}
+{"word":"travel","lang":"en","ms":1674,"rev":95982845,"ko":0,"defs":13,"ipa":true,"pos":true,"examples":14,"clips":1}
+{"word":"never","lang":"ko","ms":465,"rev":4619244,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"rarely","lang":"free","ms":362,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":1}
+{"word":"cook","lang":"en","ms":1488,"rev":96345793,"ko":0,"defs":32,"ipa":true,"pos":true,"examples":20,"clips":4}
+{"word":"rarely","lang":"ko","ms":354,"rev":4639047,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"usually","lang":"free","ms":430,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"swim","lang":"en","ms":884,"rev":96185681,"ko":0,"defs":19,"ipa":true,"pos":true,"examples":13,"clips":1}
+{"word":"usually","lang":"ko","ms":392,"rev":4670243,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"almost","lang":"free","ms":417,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":2}
+{"word":"almost","lang":"ko","ms":395,"rev":4513656,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"already","lang":"free","ms":374,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":2}
+{"word":"bright","lang":"en","ms":1862,"rev":96160024,"ko":0,"defs":46,"ipa":true,"pos":true,"examples":7,"clips":1}
+{"word":"already","lang":"ko","ms":373,"rev":4513782,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"bank","lang":"free","ms":445,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":39,"examples":10}
+{"word":"bank","lang":"ko","ms":349,"rev":4526032,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"small","lang":"en","ms":1193,"rev":96198365,"ko":0,"defs":20,"ipa":true,"pos":true,"examples":9,"clips":3}
+{"word":"bark","lang":"free","ms":404,"license":"CC BY-SA 3.0","clip":"BY 4.0","audio":false,"ipa":true,"pos":true,"defs":17,"examples":4}
+{"word":"bark","lang":"ko","ms":413,"rev":4526441,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"light","lang":"free","ms":462,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":48,"examples":32}
+{"word":"large","lang":"en","ms":1157,"rev":96209860,"ko":0,"defs":15,"ipa":true,"pos":true,"examples":3,"clips":2}
+{"word":"light","lang":"ko","ms":387,"rev":4605381,"ko":9,"defs":9,"ipa":false,"pos":true,"examples":1,"clips":2}
+{"word":"play","lang":"free","ms":392,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":26,"examples":15}
+{"word":"beautiful","lang":"en","ms":1120,"rev":95564244,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":11,"clips":2}
+{"word":"play","lang":"ko","ms":628,"rev":4386871,"ko":11,"defs":12,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"stand","lang":"free","ms":429,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":26,"examples":9}
+{"word":"careful","lang":"en","ms":391,"rev":93633219,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"turn","lang":"free","ms":433,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":32,"examples":12}
+{"word":"stand","lang":"ko","ms":626,"rev":4652923,"ko":14,"defs":14,"ipa":false,"pos":true,"examples":9,"clips":1}
+{"word":"break","lang":"free","ms":247,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":61,"examples":35}
+{"word":"quick","lang":"en","ms":1386,"rev":96174639,"ko":0,"defs":25,"ipa":true,"pos":true,"examples":10,"clips":3}
+{"word":"turn","lang":"ko","ms":684,"rev":4664772,"ko":19,"defs":19,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"point","lang":"free","ms":363,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":33,"examples":9}
+{"word":"break","lang":"ko","ms":394,"rev":4533555,"ko":5,"defs":6,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"quiet","lang":"en","ms":1368,"rev":96314609,"ko":0,"defs":12,"ipa":true,"pos":true,"examples":17,"clips":1}
+{"word":"head","lang":"free","ms":437,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":30,"examples":18}
+{"word":"point","lang":"ko","ms":860,"rev":4630034,"ko":13,"defs":13,"ipa":true,"pos":true,"examples":5,"clips":1}
+{"word":"hand","lang":"free","ms":379,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":27,"examples":11}
+{"word":"old","lang":"en","ms":1665,"rev":96316309,"ko":0,"defs":23,"ipa":true,"pos":true,"examples":25,"clips":3}
+{"word":"head","lang":"ko","ms":402,"rev":4333751,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"face","lang":"free","ms":354,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":40,"examples":26}
+{"word":"young","lang":"en","ms":892,"rev":95589558,"ko":0,"defs":12,"ipa":true,"pos":true,"examples":11,"clips":2}
+{"word":"hand","lang":"ko","ms":612,"rev":4392890,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"foot","lang":"free","ms":412,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":false,"pos":true,"defs":32,"examples":12}
+{"word":"face","lang":"ko","ms":363,"rev":4572000,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"spring","lang":"free","ms":436,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":51,"examples":13}
+{"word":"happy","lang":"en","ms":1521,"rev":96328819,"ko":0,"defs":11,"ipa":true,"pos":true,"examples":9,"clips":4}
+{"word":"foot","lang":"ko","ms":416,"rev":4574803,"ko":6,"defs":6,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"match","lang":"free","ms":365,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":18,"examples":9}
+{"word":"spring","lang":"ko","ms":408,"rev":4652516,"ko":5,"defs":6,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"complex","lang":"en","ms":1885,"rev":95995047,"ko":0,"defs":20,"ipa":true,"pos":true,"examples":10,"clips":4}
+{"word":"ring","lang":"free","ms":515,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":35,"examples":20}
+{"word":"match","lang":"ko","ms":358,"rev":4348887,"ko":6,"defs":6,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"watch","lang":"free","ms":404,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":19,"examples":9}
+{"word":"accurate","lang":"en","ms":876,"rev":95460095,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":8,"clips":1}
+{"word":"ring","lang":"ko","ms":409,"rev":4642365,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"fly","lang":"free","ms":452,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":43,"examples":10}
+{"word":"watch","lang":"ko","ms":400,"rev":3955584,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"simple","lang":"en","ms":1492,"rev":96123607,"ko":0,"defs":33,"ipa":true,"pos":true,"examples":1,"clips":2}
+{"word":"change","lang":"free","ms":395,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":18,"examples":11}
+{"word":"fly","lang":"ko","ms":355,"rev":4480826,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"draw","lang":"free","ms":406,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":26,"examples":4}
+{"word":"new","lang":"en","ms":1485,"rev":96321617,"ko":0,"defs":20,"ipa":true,"pos":true,"examples":16,"clips":4}
+{"word":"change","lang":"ko","ms":399,"rev":4316250,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"charge","lang":"free","ms":376,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":29,"examples":14}
+{"word":"draw","lang":"ko","ms":389,"rev":4559978,"ko":8,"defs":8,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"possible","lang":"en","ms":1136,"rev":95667464,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":5,"clips":2}
+{"word":"plant","lang":"free","ms":369,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":24,"examples":7}
+{"word":"charge","lang":"ko","ms":423,"rev":4540526,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"efficient","lang":"en","ms":419,"rev":95859732,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"rock","lang":"free","ms":388,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":32,"examples":13}
+{"word":"plant","lang":"ko","ms":514,"rev":4629328,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"field","lang":"free","ms":440,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":11,"examples":8}
+{"word":"stable","lang":"en","ms":1423,"rev":95374431,"ko":0,"defs":16,"ipa":true,"pos":true,"examples":5,"clips":1}
+{"word":"rock","lang":"ko","ms":450,"rev":4642740,"ko":6,"defs":6,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"case","lang":"free","ms":357,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":28,"examples":10}
+{"word":"important","lang":"en","ms":1110,"rev":96215558,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"field","lang":"ko","ms":376,"rev":4328351,"ko":8,"defs":8,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"scale","lang":"free","ms":410,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":31,"examples":13}
+{"word":"slowly","lang":"en","ms":634,"rev":95852296,"ko":0,"defs":1,"ipa":true,"pos":true,"examples":0,"clips":2}
+{"word":"case","lang":"ko","ms":399,"rev":4315678,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"board","lang":"free","ms":348,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":23,"examples":7}
+{"word":"scale","lang":"ko","ms":421,"rev":4645835,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"carefully","lang":"en","ms":595,"rev":94549381,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"wind","lang":"free","ms":431,"license":"CC BY-SA 3.0","clip":"BY 3.0 US","audio":false,"ipa":true,"pos":true,"defs":32,"examples":11}
+{"word":"board","lang":"ko","ms":905,"rev":4051397,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"bass","lang":"free","ms":255,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":11,"examples":6}
+{"word":"often","lang":"en","ms":1148,"rev":96016228,"ko":0,"defs":16,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"wind","lang":"ko","ms":406,"rev":4676126,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"close","lang":"free","ms":370,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":34,"examples":11}
+{"word":"always","lang":"en","ms":1206,"rev":96159352,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":5,"clips":2}
+{"word":"bass","lang":"ko","ms":390,"rev":4768851,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"object","lang":"free","ms":354,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":10,"examples":2}
+{"word":"never","lang":"en","ms":1149,"rev":96321616,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":8,"clips":2}
+{"word":"refuse","lang":"free","ms":367,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":3}
+{"word":"close","lang":"ko","ms":378,"rev":4317489,"ko":12,"defs":12,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"robotics","lang":"free","ms":407,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":1,"examples":0}
+{"word":"object","lang":"ko","ms":433,"rev":4621560,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"rarely","lang":"en","ms":868,"rev":94569037,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"torque","lang":"free","ms":353,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":0}
+{"word":"refuse","lang":"ko","ms":349,"rev":4365068,"ko":4,"defs":4,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"usually","lang":"en","ms":863,"rev":96169066,"ko":0,"defs":2,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"servo","lang":"free","ms":369,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":0}
+{"word":"robotics","lang":"ko","ms":347,"rev":4800047,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"almost","lang":"en","ms":1148,"rev":96336579,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":10,"clips":3}
+{"word":"torque","lang":"ko","ms":412,"rev":4662160,"ko":0,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"sensor","lang":"free","ms":431,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":1,"examples":0}
+{"word":"encoder","lang":"free","status":404,"ms":373}
+{"word":"servo","lang":"ko","ms":437,"status":"no-English"}
+{"word":"already","lang":"en","ms":1088,"rev":96219513,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":13,"clips":1}
+{"word":"mechanism","lang":"free","ms":399,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":6,"examples":1}
+{"word":"sensor","lang":"ko","ms":365,"status":"no-English"}
+{"word":"friction","lang":"free","ms":337,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":5,"examples":0}
+{"word":"encoder","lang":"ko","ms":421,"status":"no-English"}
+{"word":"bank","lang":"en","ms":2198,"rev":96344534,"ko":0,"defs":55,"ipa":true,"pos":true,"examples":13,"clips":1}
+{"word":"velocity","lang":"free","ms":434,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":0}
+{"word":"mechanism","lang":"ko","ms":368,"rev":4796518,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"bark","lang":"en","ms":1689,"rev":96312733,"ko":0,"defs":26,"ipa":true,"pos":true,"examples":5,"clips":3}
+{"word":"friction","lang":"ko","ms":382,"rev":4575816,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"acceleration","lang":"free","ms":419,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":2}
+{"word":"velocity","lang":"ko","ms":351,"rev":4671514,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"trajectory","lang":"free","ms":357,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":0}
+{"word":"algorithm","lang":"free","ms":365,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":0}
+{"word":"acceleration","lang":"ko","ms":396,"rev":4508982,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"light","lang":"en","ms":3043,"rev":96321354,"ko":0,"defs":76,"ipa":true,"pos":true,"examples":39,"clips":2}
+{"word":"compiler","lang":"free","ms":376,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":2,"examples":1}
+{"word":"trajectory","lang":"ko","ms":365,"rev":4484608,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"recursion","lang":"free","ms":362,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":2}
+{"word":"play","lang":"en","ms":2060,"rev":96212335,"ko":0,"defs":56,"ipa":true,"pos":true,"examples":75,"clips":1}
+{"word":"algorithm","lang":"ko","ms":555,"rev":4513040,"ko":4,"defs":4,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"thread","lang":"free","ms":231,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":12,"examples":3}
+{"word":"compiler","lang":"ko","ms":370,"rev":4545606,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"stand","lang":"en","ms":1877,"rev":96311841,"ko":0,"defs":58,"ipa":true,"pos":true,"examples":27,"clips":3}
+{"word":"mutex","lang":"free","status":404,"ms":366}
+{"word":"recursion","lang":"ko","ms":404,"rev":4799610,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"latency","lang":"free","ms":353,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":0}
+{"word":"thread","lang":"ko","ms":357,"rev":4376278,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"turn","lang":"en","ms":2585,"rev":96360556,"ko":0,"defs":64,"ipa":true,"pos":true,"examples":37,"clips":3}
+{"word":"bandwidth","lang":"free","ms":414,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":1}
+{"word":"mutex","lang":"ko","status":"missingtitle","ms":358}
+{"word":"cache","lang":"free","ms":348,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":1}
+{"word":"latency","lang":"ko","ms":417,"rev":4795864,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"break","lang":"en","ms":1386,"rev":96320122,"ko":0,"defs":116,"ipa":true,"pos":true,"examples":100,"clips":2}
+{"word":"entropy","lang":"free","ms":364,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":6,"examples":1}
+{"word":"bandwidth","lang":"ko","ms":352,"rev":4768442,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"gradient","lang":"free","ms":413,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":9,"examples":2}
+{"word":"point","lang":"en","ms":1725,"rev":96146916,"ko":0,"defs":92,"ipa":true,"pos":true,"examples":34,"clips":3}
+{"word":"cache","lang":"ko","ms":437,"rev":4536267,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":3}
+{"word":"matrix","lang":"free","ms":393,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":17,"examples":0}
+{"word":"entropy","lang":"ko","ms":359,"rev":4568340,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"head","lang":"en","ms":1522,"rev":96347598,"ko":0,"defs":111,"ipa":true,"pos":true,"examples":55,"clips":3}
+{"word":"vector","lang":"free","ms":384,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":14,"examples":2}
+{"word":"gradient","lang":"ko","ms":346,"rev":4793529,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"hypothesis","lang":"free","ms":377,"license":"CC BY-SA 3.0","clip":"BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":0}
+{"word":"matrix","lang":"ko","ms":372,"rev":4796481,"ko":5,"defs":5,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"hand","lang":"en","ms":1515,"rev":96313572,"ko":0,"defs":43,"ipa":true,"pos":true,"examples":19,"clips":4}
+{"word":"methodology","lang":"free","ms":353,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":2}
+{"word":"vector","lang":"ko","ms":364,"rev":4805552,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"correlation","lang":"free","ms":236,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":0}
+{"word":"face","lang":"en","ms":1674,"rev":96027165,"ko":0,"defs":51,"ipa":true,"pos":true,"examples":42,"clips":2}
+{"word":"hypothesis","lang":"ko","ms":362,"rev":4586877,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"variance","lang":"free","ms":447,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":9,"examples":1}
+{"word":"methodology","lang":"ko","ms":370,"rev":4612387,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"foot","lang":"en","ms":1547,"rev":96347169,"ko":0,"defs":38,"ipa":true,"pos":true,"examples":14,"clips":4}
+{"word":"regression","lang":"free","ms":380,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":0}
+{"word":"correlation","lang":"ko","ms":365,"rev":4549221,"ko":0,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"parameter","lang":"free","ms":367,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":2}
+{"word":"variance","lang":"ko","ms":372,"rev":4671132,"ko":0,"defs":0,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"spring","lang":"en","ms":1798,"rev":96354058,"ko":0,"defs":72,"ipa":true,"pos":true,"examples":22,"clips":4}
+{"word":"give up","lang":"free","ms":389,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":7,"examples":6}
+{"word":"regression","lang":"ko","ms":417,"rev":4640277,"ko":0,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"turn on","lang":"free","ms":403,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":8,"examples":6}
+{"word":"match","lang":"en","ms":1957,"rev":96204571,"ko":0,"defs":23,"ipa":true,"pos":true,"examples":12,"clips":2}
+{"word":"parameter","lang":"ko","ms":380,"rev":4625357,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"turn off","lang":"free","ms":419,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":5,"examples":4}
+{"word":"give up","lang":"ko","ms":350,"rev":4331330,"ko":2,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":2}
+{"word":"ring","lang":"en","ms":1956,"rev":96220204,"ko":0,"defs":64,"ipa":true,"pos":true,"examples":26,"clips":1}
+{"word":"take off","lang":"free","ms":358,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":15,"examples":9}
+{"word":"turn on","lang":"ko","ms":398,"rev":4664775,"ko":5,"defs":5,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"look up","lang":"free","ms":393,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":2}
+{"word":"turn off","lang":"ko","status":"missingtitle","ms":401}
+{"word":"put off","lang":"free","ms":251,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":7,"examples":7}
+{"word":"take off","lang":"ko","ms":353,"rev":4657929,"ko":4,"defs":4,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"watch","lang":"en","ms":2933,"rev":96315435,"ko":0,"defs":22,"ipa":true,"pos":true,"examples":15,"clips":2}
+{"word":"find out","lang":"free","ms":402,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":3}
+{"word":"look up","lang":"ko","status":"missingtitle","ms":355}
+{"word":"fly","lang":"en","ms":1640,"rev":96090305,"ko":0,"defs":73,"ipa":true,"pos":true,"examples":44,"clips":1}
+{"word":"come across","lang":"free","ms":352,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":4,"examples":3}
+{"word":"put off","lang":"ko","status":"missingtitle","ms":373}
+{"word":"go on","lang":"free","ms":385,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":9,"examples":8}
+{"word":"find out","lang":"ko","status":"missingtitle","ms":350}
+{"word":"change","lang":"en","ms":1755,"rev":96313012,"ko":0,"defs":21,"ipa":true,"pos":true,"examples":19,"clips":2}
+{"word":"bring up","lang":"free","ms":449,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":6,"examples":5}
+{"word":"come across","lang":"ko","status":"missingtitle","ms":367}
+{"word":"get along","lang":"free","ms":415,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":3}
+{"word":"go on","lang":"ko","status":"missingtitle","ms":354}
+{"word":"draw","lang":"en","ms":1562,"rev":96179025,"ko":0,"defs":186,"ipa":true,"pos":true,"examples":44,"clips":3}
+{"word":"run into","lang":"free","ms":359,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":8,"examples":6}
+{"word":"bring up","lang":"ko","status":"missingtitle","ms":361}
+{"word":"charge","lang":"en","ms":1660,"rev":95938183,"ko":0,"defs":46,"ipa":true,"pos":true,"examples":29,"clips":3}
+{"word":"pick up","lang":"free","ms":415,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":32,"examples":19}
+{"word":"get along","lang":"ko","status":"missingtitle","ms":356}
+{"word":"break down","lang":"free","ms":366,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":6,"examples":6}
+{"word":"run into","lang":"ko","status":"missingtitle","ms":354}
+{"word":"plant","lang":"en","ms":1671,"rev":95857995,"ko":0,"defs":31,"ipa":true,"pos":true,"examples":14,"clips":2}
+{"word":"work out","lang":"free","ms":407,"license":"CC BY-SA 3.0","audio":false,"ipa":true,"pos":true,"defs":8,"examples":7}
+{"word":"pick up","lang":"ko","ms":392,"rev":4628320,"ko":3,"defs":3,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"show up","lang":"free","ms":392,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":3,"examples":2}
+{"word":"break down","lang":"ko","ms":379,"rev":4533556,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"rock","lang":"en","ms":1984,"rev":96322251,"ko":0,"defs":49,"ipa":true,"pos":true,"examples":22,"clips":1}
+{"word":"call off","lang":"free","ms":411,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":2,"examples":1}
+{"word":"work out","lang":"ko","ms":375,"rev":4676516,"ko":0,"defs":0,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"field","lang":"en","ms":1697,"rev":95995914,"ko":0,"defs":48,"ipa":true,"pos":true,"examples":21,"clips":2}
+{"word":"stand up","lang":"free","ms":430,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":9,"examples":3}
+{"word":"show up","lang":"ko","status":"missingtitle","ms":361}
+{"word":"by the way","lang":"free","ms":369,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":1,"examples":0}
+{"word":"call off","lang":"ko","status":"missingtitle","ms":393}
+{"word":"case","lang":"en","ms":1700,"rev":96360612,"ko":0,"defs":35,"ipa":true,"pos":true,"examples":17,"clips":2}
+{"word":"on the other hand","lang":"free","status":404,"ms":335}
+{"word":"stand up","lang":"ko","status":"missingtitle","ms":399}
+{"word":"once in a while","lang":"free","ms":403,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":1,"examples":1}
+{"word":"by the way","lang":"ko","ms":367,"rev":4535501,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"scale","lang":"en","ms":1415,"rev":96314781,"ko":0,"defs":47,"ipa":true,"pos":true,"examples":14,"clips":3}
+{"word":"as a result","lang":"free","status":404,"ms":393}
+{"word":"on the other hand","lang":"ko","status":"missingtitle","ms":383}
+{"word":"board","lang":"en","ms":1533,"rev":96344794,"ko":0,"defs":41,"ipa":true,"pos":true,"examples":11,"clips":1}
+{"word":"in fact","lang":"free","status":404,"ms":359}
+{"word":"once in a while","lang":"ko","status":"missingtitle","ms":381}
+{"word":"at least","lang":"free","status":404,"ms":400}
+{"word":"as a result","lang":"ko","status":"missingtitle","ms":364}
+{"word":"wind","lang":"en","ms":1367,"rev":96315468,"ko":0,"defs":41,"ipa":true,"pos":true,"examples":23,"clips":3}
+{"word":"for example","lang":"free","status":404,"ms":376}
+{"word":"in fact","lang":"ko","ms":431,"rev":4336714,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"bass","lang":"en","ms":553,"rev":96319995,"ko":0,"defs":12,"ipa":true,"pos":true,"examples":6,"clips":4}
+{"word":"of course","lang":"free","ms":240,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":4,"examples":2}
+{"word":"at least","lang":"ko","ms":348,"rev":4308791,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"under the weather","lang":"free","ms":354,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":0}
+{"word":"for example","lang":"ko","ms":427,"rev":4574835,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"close","lang":"en","ms":1818,"rev":96188300,"ko":0,"defs":76,"ipa":true,"pos":true,"examples":60,"clips":3}
+{"word":"break the ice","lang":"free","ms":383,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":3,"examples":1}
+{"word":"of course","lang":"ko","status":"missingtitle","ms":354}
+{"word":"object","lang":"en","ms":1232,"rev":96205150,"ko":0,"defs":14,"ipa":true,"pos":true,"examples":8,"clips":2}
+{"word":"a piece of cake","lang":"free","status":404,"ms":364}
+{"word":"under the weather","lang":"ko","status":"missingtitle","ms":364}
+{"word":"hit the road","lang":"free","ms":243,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":false,"pos":true,"defs":2,"examples":2}
+{"word":"break the ice","lang":"ko","status":"missingtitle","ms":352}
+{"word":"refuse","lang":"en","ms":2050,"rev":96202744,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":5,"clips":3}
+{"word":"spill the beans","lang":"free","ms":368,"license":"CC BY-SA 3.0","clip":"BY-SA 4.0","audio":false,"ipa":true,"pos":true,"defs":1,"examples":1}
+{"word":"a piece of cake","lang":"ko","status":"missingtitle","ms":371}
+{"word":"robotics","lang":"en","ms":869,"rev":94570198,"ko":0,"defs":1,"ipa":true,"pos":true,"examples":0,"clips":2}
+{"word":"out of the blue","lang":"free","status":404,"ms":412}
+{"word":"hit the road","lang":"ko","status":"missingtitle","ms":410}
+{"word":"in the long run","lang":"free","status":404,"ms":408}
+{"word":"torque","lang":"en","ms":1102,"rev":95906031,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"spill the beans","lang":"ko","status":"missingtitle","ms":353}
+{"word":"on time","lang":"free","ms":413,"license":"CC BY-SA 3.0","audio":false,"ipa":false,"pos":true,"defs":4,"examples":3}
+{"word":"out of the blue","lang":"ko","ms":403,"rev":4623939,"ko":1,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":0}
+{"word":"servo","lang":"en","ms":1442,"rev":95922050,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"at first","lang":"free","status":404,"ms":375}
+{"word":"in the long run","lang":"ko","status":"missingtitle","ms":383}
+{"word":"in advance","lang":"free","status":404,"ms":239}
+{"word":"sensor","lang":"en","ms":1138,"rev":96027814,"ko":0,"defs":1,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"on time","lang":"ko","status":"missingtitle","ms":402}
+{"word":"at first","lang":"ko","status":"missingtitle","ms":371}
+{"word":"encoder","lang":"en","ms":841,"rev":96346694,"ko":0,"defs":2,"ipa":false,"pos":true,"examples":0,"clips":1}
+{"word":"in advance","lang":"ko","ms":367,"rev":4589503,"ko":1,"defs":1,"ipa":false,"pos":true,"examples":0,"clips":0}
+{"word":"mechanism","lang":"en","ms":607,"rev":96314027,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"friction","lang":"en","ms":931,"rev":96215915,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"velocity","lang":"en","ms":839,"rev":94577146,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"acceleration","lang":"en","ms":423,"rev":95590885,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"trajectory","lang":"en","ms":837,"rev":93595491,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"algorithm","lang":"en","ms":1092,"rev":96343601,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"compiler","lang":"en","ms":1558,"rev":95862320,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":2,"clips":1}
+{"word":"recursion","lang":"en","ms":637,"rev":92639978,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":2,"clips":2}
+{"word":"thread","lang":"en","ms":1473,"rev":95708828,"ko":0,"defs":29,"ipa":true,"pos":true,"examples":10,"clips":1}
+{"word":"mutex","lang":"en","ms":613,"rev":88231891,"ko":0,"defs":2,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"latency","lang":"en","ms":603,"rev":92289013,"ko":0,"defs":7,"ipa":true,"pos":true,"examples":3,"clips":1}
+{"word":"bandwidth","lang":"en","ms":856,"rev":93519375,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"cache","lang":"en","ms":1311,"rev":95825694,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":1,"clips":5}
+{"word":"entropy","lang":"en","ms":838,"rev":96202338,"ko":0,"defs":11,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"gradient","lang":"en","ms":1097,"rev":95538535,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"matrix","lang":"en","ms":1596,"rev":96314047,"ko":0,"defs":21,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"vector","lang":"en","ms":1146,"rev":94592191,"ko":0,"defs":17,"ipa":true,"pos":true,"examples":5,"clips":2}
+{"word":"hypothesis","lang":"en","ms":1140,"rev":95985077,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"methodology","lang":"en","ms":864,"rev":92684945,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":2,"clips":2}
+{"word":"correlation","lang":"en","ms":837,"rev":94551163,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"variance","lang":"en","ms":851,"rev":95993956,"ko":0,"defs":10,"ipa":true,"pos":true,"examples":1,"clips":2}
+{"word":"regression","lang":"en","ms":643,"rev":93597758,"ko":0,"defs":8,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"parameter","lang":"en","ms":1122,"rev":96314361,"ko":0,"defs":11,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"give up","lang":"en","ms":1090,"rev":93697114,"ko":0,"defs":12,"ipa":false,"pos":true,"examples":13,"clips":1}
+{"word":"turn on","lang":"en","ms":1087,"rev":95903958,"ko":0,"defs":14,"ipa":false,"pos":true,"examples":13,"clips":1}
+{"word":"turn off","lang":"en","ms":844,"rev":95864523,"ko":0,"defs":12,"ipa":false,"pos":true,"examples":14,"clips":1}
+{"word":"take off","lang":"en","ms":877,"rev":93814279,"ko":0,"defs":14,"ipa":false,"pos":true,"examples":15,"clips":1}
+{"word":"look up","lang":"en","ms":648,"rev":93705570,"ko":0,"defs":6,"ipa":true,"pos":true,"examples":4,"clips":1}
+{"word":"put off","lang":"en","ms":600,"rev":95808954,"ko":0,"defs":9,"ipa":false,"pos":true,"examples":10,"clips":1}
+{"word":"find out","lang":"en","ms":843,"rev":91820475,"ko":0,"defs":5,"ipa":false,"pos":true,"examples":6,"clips":1}
+{"word":"come across","lang":"en","ms":596,"rev":93685649,"ko":0,"defs":10,"ipa":false,"pos":true,"examples":8,"clips":1}
+{"word":"go on","lang":"en","ms":855,"rev":95799742,"ko":0,"defs":11,"ipa":true,"pos":true,"examples":22,"clips":1}
+{"word":"bring up","lang":"en","ms":837,"rev":95871746,"ko":0,"defs":13,"ipa":false,"pos":true,"examples":8,"clips":1}
+{"word":"get along","lang":"en","ms":378,"rev":90926143,"ko":0,"defs":3,"ipa":false,"pos":true,"examples":4,"clips":1}
+{"word":"run into","lang":"en","ms":851,"rev":91828407,"ko":0,"defs":9,"ipa":false,"pos":true,"examples":9,"clips":1}
+{"word":"pick up","lang":"en","ms":1127,"rev":95823574,"ko":0,"defs":26,"ipa":false,"pos":true,"examples":20,"clips":1}
+{"word":"break down","lang":"en","ms":1125,"rev":95585940,"ko":0,"defs":24,"ipa":false,"pos":true,"examples":10,"clips":2}
+{"word":"work out","lang":"en","ms":846,"rev":95963948,"ko":0,"defs":15,"ipa":true,"pos":true,"examples":17,"clips":1}
+{"word":"show up","lang":"en","ms":633,"rev":94571704,"ko":0,"defs":5,"ipa":false,"pos":true,"examples":7,"clips":1}
+{"word":"call off","lang":"en","ms":599,"rev":90437557,"ko":0,"defs":2,"ipa":false,"pos":true,"examples":2,"clips":1}
+{"word":"stand up","lang":"en","ms":844,"rev":95587953,"ko":0,"defs":11,"ipa":false,"pos":true,"examples":5,"clips":1}
+{"word":"by the way","lang":"en","ms":838,"rev":95816092,"ko":0,"defs":2,"ipa":false,"pos":false,"examples":1,"clips":1}
+{"word":"on the other hand","lang":"en","ms":834,"rev":95680979,"ko":0,"defs":1,"ipa":false,"pos":false,"examples":1,"clips":2}
+{"word":"once in a while","lang":"en","ms":601,"rev":92538899,"ko":0,"defs":1,"ipa":false,"pos":true,"examples":1,"clips":1}
+{"word":"as a result","lang":"en","ms":593,"rev":89596343,"ko":0,"defs":1,"ipa":false,"pos":false,"examples":1,"clips":1}
+{"word":"in fact","lang":"en","ms":377,"rev":90333893,"ko":0,"defs":3,"ipa":true,"pos":false,"examples":2,"clips":1}
+{"word":"at least","lang":"en","ms":935,"rev":91788684,"ko":0,"defs":2,"ipa":false,"pos":false,"examples":1,"clips":1}
+{"word":"for example","lang":"en","ms":869,"rev":91101247,"ko":0,"defs":4,"ipa":true,"pos":false,"examples":1,"clips":2}
+{"word":"of course","lang":"en","ms":923,"rev":95977731,"ko":0,"defs":5,"ipa":true,"pos":true,"examples":4,"clips":2}
+{"word":"under the weather","lang":"en","ms":660,"rev":95448159,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":0,"clips":1}
+{"word":"break the ice","lang":"en","ms":650,"rev":88288214,"ko":0,"defs":4,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"a piece of cake","lang":"en","ms":839,"rev":96310232,"ko":0,"defs":3,"ipa":true,"pos":true,"examples":1,"clips":2}
+{"word":"hit the road","lang":"en","ms":607,"rev":87418447,"ko":0,"defs":2,"ipa":false,"pos":true,"examples":2,"clips":1}
+{"word":"spill the beans","lang":"en","ms":589,"rev":93537205,"ko":0,"defs":2,"ipa":true,"pos":true,"examples":1,"clips":1}
+{"word":"out of the blue","lang":"en","ms":603,"rev":93517550,"ko":0,"defs":1,"ipa":true,"pos":false,"examples":2,"clips":1}
+{"word":"in the long run","lang":"en","ms":608,"rev":93701317,"ko":0,"defs":1,"ipa":false,"pos":false,"examples":0,"clips":1}
+{"word":"on time","lang":"en","ms":636,"rev":95706142,"ko":0,"defs":4,"ipa":false,"pos":true,"examples":4,"clips":1}
+{"word":"at first","lang":"en","ms":605,"rev":91645084,"ko":0,"defs":1,"ipa":false,"pos":false,"examples":2,"clips":2}
+{"word":"in advance","lang":"en","ms":381,"rev":95707485,"ko":0,"defs":1,"ipa":false,"pos":false,"examples":1,"clips":0}

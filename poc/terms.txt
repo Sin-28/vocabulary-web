@@ -1,0 +1,9 @@
+apple,equipment,table,window,bottle,forest,river,mountain,chair,book,pencil,cloud,tree,shoe,train,computer,student,teacher,paper,garden,flower,letter,street,city,planet,school,village,bridge,library,umbrella
+manipulate,write,speak,walk,listen,arrive,decide,explain,compare,improve,understand,learn,create,develop,connect,describe,choose,build,calculate,remember,imagine,discover,discuss,measure,prepare,reduce,increase,travel,cook,swim
+robust,subtle,bright,small,large,beautiful,careful,quick,quiet,old,young,happy,complex,accurate,simple,new,possible,efficient,stable,important
+quickly,slowly,carefully,often,always,never,rarely,usually,almost,already
+run,set,get,make,bank,bark,light,play,stand,turn,break,point,head,hand,face,foot,spring,match,ring,watch,fly,change,draw,charge,plant,rock,field,case,scale,board
+lead,tear,bow,read,record,wind,bass,close,object,refuse
+actuator,kinematics,robotics,torque,servo,sensor,encoder,mechanism,friction,velocity,acceleration,trajectory,algorithm,compiler,recursion,thread,mutex,latency,bandwidth,cache,entropy,gradient,matrix,vector,hypothesis,methodology,correlation,variance,regression,parameter
+look after,carry out,give up,turn on,turn off,take off,look up,put off,find out,come across,go on,bring up,get along,run into,pick up,break down,work out,show up,call off,stand up
+take into account,in terms of,by the way,on the other hand,once in a while,as a result,in fact,at least,for example,of course,under the weather,break the ice,a piece of cake,hit the road,spill the beans,out of the blue,in the long run,on time,at first,in advance
