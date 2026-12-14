@@ -96,17 +96,36 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
     const trusted = !!user && sessionStorage.getItem("sin-tab") === "yes";
     reset(trusted && (!cache || cacheOwner === user?.uid));
     cacheOwner = user?.uid ?? "";
-    if (!navigator.onLine) {
+    const { signal } = controller;
+    let online = navigator.onLine;
+    if (online && import.meta.env.PROD) {
+      show("initializing", { connection: "checking" });
+      // A cached shell can start with navigator.onLine true and no network.
+      // HEAD bypasses the GET-only service worker without touching user data.
+      try {
+        const probe = await fetch("/icon.svg", {
+          method: "HEAD",
+          cache: "no-store",
+          credentials: "omit",
+          redirect: "error",
+          signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+        });
+        online = probe.ok;
+      } catch {
+        online = false;
+      }
+      if (signal.aborted) return;
+    }
+    if (!online) {
       show("offline");
       if (!trusted || !user) return;
-      const signal = controller.signal;
       try {
         const saved = await shelf(
           user.uid,
           (cache ??= accountCache(user.uid, true)),
           signal,
         ).read();
-        if (signal.aborted || !saved || navigator.onLine) return;
+        if (signal.aborted || !saved) return;
         const remaining = saved.at + 604800000 - Date.now();
         if (remaining <= 0) return;
         const started = performance.now();
@@ -135,7 +154,6 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
     sessionStorage.removeItem("sin-offline-ready");
     if (!user) return show("signedOut");
     show("initializing", { connection: "checking" });
-    const { signal } = controller;
     const repo = repository(db, signal);
     let timer = window.setTimeout(() => lock("timeout"), 15000);
     signal.addEventListener("abort", () => clearTimeout(timer));

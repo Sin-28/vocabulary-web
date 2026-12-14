@@ -73,6 +73,9 @@ try {
     null,
     { timeout: 6000 },
   );
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "onLine", { get: () => true }),
+  );
   await context.setOffline(true);
   await page.reload();
   await page
