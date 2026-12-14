@@ -100,6 +100,14 @@ for name in files:
 
 # Reviewed relations, separate from AST-derived imports and calls.
 relations = [
+    ("src/main.tsx", "loads", "src/Foundation.tsx"),
+    ("src/main.tsx", "registers", "public/sw.js"),
+    ("index.html", "links", "public/manifest.webmanifest"),
+    ("public/manifest.webmanifest", "uses", "public/icon.svg"),
+    ("tests/contracts.mjs", "tests", "firestore.rules"),
+    ("tests/session.browser.ts", "tests", "src/Foundation.tsx"),
+    ("docs/architecture/MODEL.md", "constrains", "src/model.ts"),
+    ("src/repository.ts", "governed_by", "firestore.rules"),
     ("index.html", "loads", "src/main.tsx"),
     ("firebase.json", "configures", "firestore.rules"),
     ("tests/security.mjs", "tests_default_deny", "firestore.rules"),
@@ -123,8 +131,8 @@ for a, relation, b in relations:
 # Preserve the product maturity of each topic in the searchable label.
 for topic, label, sources in [
     ("shell", "React 실행 확인 화면 (P00)", ["src/App.tsx", "tests/render.test.tsx"]),
-    ("auth", "Google 인증과 승인·역할 분리 (설계 R01 C03)",
-     ["docs/decisions/P02_ADRS.md", "docs/architecture/MODEL.md", "poc/security.mjs"]),
+    ("auth", "Google 인증과 승인·역할 분리 (P04 기반 R01 C03)",
+     ["docs/decisions/P02_ADRS.md", "docs/architecture/MODEL.md", "poc/security.mjs", "src/firebase.ts", "firestore.rules"]),
     ("words", "단어장과 영역별 단어 참조 (제안 ADR-004)",
      ["docs/architecture/MODEL.md", "docs/decisions/ADR-002.md", "poc/domain.mjs"]),
     ("study", "학습·복습과 개인 기록 (보류 C02 C04)",

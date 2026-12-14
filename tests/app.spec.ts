@@ -17,3 +17,17 @@ for (const width of [320, 1280])
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     expect(errors).toEqual([]);
   });
+test("R03 production shell locks without config and caches static files only", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("alert")).toContainText("Firebase");
+  await expect(page.getByRole("button")).toHaveCount(0);
+  const paths = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    return (await (await caches.open("sin-shell-1")).keys()).map(
+      (r) => new URL(r.url).pathname,
+    );
+  });
+  expect(paths.sort()).toEqual(["/icon.svg", "/manifest.webmanifest"]);
+});

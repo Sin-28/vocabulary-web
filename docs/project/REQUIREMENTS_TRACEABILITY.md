@@ -78,3 +78,7 @@ R05 개발 지원 · [Graphify 검증](../reports/GRAPHIFY.md)에서 입력 제�
 ## P03 모의 검증 범위
 
 [브라우저](../../tests/prototype.spec.ts)와 [도메인](../../tests/domain.test.ts)에서 R01·R03·R04 계정 및 화면 경계, C01·W01–05 생성·편집·참조·개인 기록, S01 검색, D01–02 후보 및 IPA, C03 역할, O01 열람을 검증한다. US/AC/TC-014–019, 023–025, 034, 056, 058의 UI 경로와 후속 실제 저장·통신 검증을 구분한다. P02 검증 범위의 D02는 당시 기준이다.
+
+## P04 기반 검사
+
+상단 NOT RUN은 최초 등록 당시 기록이다. TC-001·004는 tests/session.browser.ts의 합성 Google 로그인, 승인 대기, 승인 셸과 설정 복원·계정 전환으로 확인했다. 실제 목록 표시는 P05에 연결한다. TC-050은 tests/app.spec.ts의 설치 자산·SW 및 prototype.spec.ts의 폭 회귀까지 확인하고 실기기는 남겼다. R04 C03 W04 W05의 서버 경계는 tests/contracts.mjs와 security.mjs, C01 W01–03 D02의 입력 및 R02 격리는 model.test.ts, O01은 session.browser.ts의 IDB, N01은 페이지 커서, R05는 validate와 check에 연결했다. [결과와 범위](../reports/P04_VALIDATION_REPORT_KO.md)

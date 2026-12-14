@@ -1,8 +1,74 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+ match /databases/{db}/documents {
+  function self(uid) { return request.auth != null && request.auth.uid == uid; }
+  function approved() {
+    return request.auth != null &&
+      get(/databases/$(db)/documents/approvals/$(request.auth.uid)).data.state == 'approved';
+  }
+  function space(s) { return get(/databases/$(db)/documents/spaces/$(s)).data; }
+  function role(s) { return get(/databases/$(db)/documents/spaces/$(s)/members/$(request.auth.uid)).data.role; }
+  function access(s, roles) {
+    return approved() && space(s).deleted == false &&
+      (self(space(s).owner) || (space(s).shared == true && role(s) in roles));
+  }
+  function readable(s) { return access(s,['viewer','editor']); }
+  function page() { return request.query.limit <= 200; }
+  function fresh(d) {
+    return d.rev is int && d.rev == 1 && d.createdAt == request.time &&
+      d.updatedAt == request.time && d.deleted == false;
+  }
+  function next(d, fields) {
+    return resource.data.deleted == false && d.rev is int && d.rev == resource.data.rev + 1 &&
+      d.updatedAt == request.time && d.diff(resource.data).affectedKeys().hasOnly(fields);
+  }
+  match /approvals/{uid} { allow get: if self(uid); }
+  match /admins/{uid} { allow get: if self(uid) && approved(); }
+  match /requests/{uid} {
+    allow get: if self(uid);
+    allow create: if self(uid) && !exists(/databases/$(db)/documents/approvals/$(uid)) &&
+      request.resource.data == {'state':'pending'};
+  }
+  match /users/{uid} {
+    function settings(d) {
+      return d.keys().hasOnly(['locale','theme','rev','updatedAt','createdAt','deleted']) &&
+        d.locale in ['ko','en'] && d.theme in ['light','dark'];
+    }
+    allow get: if self(uid) && approved();
+    allow create: if self(uid) && approved() && fresh(request.resource.data) && settings(request.resource.data);
+    allow update: if self(uid) && approved() && settings(request.resource.data) &&
+      next(request.resource.data,['locale','theme','rev','updatedAt']);
+    match /tags/{tid} {
+      allow get: if self(uid) && approved();
+      allow list: if self(uid) && approved() && page();
+    }
+    match /spaces/{s}/notes/{w} {
+      allow get: if self(uid) && readable(s) && get(/databases/$(db)/documents/spaces/$(s)/words/$(w)).data.deleted == false;
     }
   }
+  match /spaces/{s} {
+    allow get: if readable(s);
+    match /members/{uid} { allow get: if self(uid) && readable(s); }
+    match /decks/{d} {
+      allow get: if readable(s);
+      allow list: if readable(s) && page();
+      allow update: if access(s,[]) && next(request.resource.data,['name','rev','updatedAt']) &&
+        request.resource.data.name is string && request.resource.data.name.size() <= 80 &&
+        request.resource.data.name.matches('.*[^\\s].*');
+      match /refs/{w} {
+        allow get: if readable(s) &&
+          get(/databases/$(db)/documents/spaces/$(s)/decks/$(d)).data.deleted == false &&
+          get(/databases/$(db)/documents/spaces/$(s)/words/$(w)).data.deleted == false;
+      }
+    }
+    match /words/{w} {
+      allow get: if readable(s);
+      allow list: if readable(s) && page();
+      allow update: if access(s,['editor']) && next(request.resource.data,['term','rev','updatedAt']) &&
+        request.resource.data.term is string && request.resource.data.term.size() <= 120 &&
+        request.resource.data.term.matches('.*[a-zA-Z].*') &&
+        !('sources' in resource.data);
+    }
+  }
+ }
 }

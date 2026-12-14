@@ -23,4 +23,6 @@
 
 P00·P01·P02 COMPLETE. P04부터 인증·기본 거부와 로컬 저장 경계를 적용한다. P09 통과와 별도 승인 후 P10 공개. P12–15 미래 범위 미확정.
 
-P03 기술 검증 COMPLETE · 디자인 검토 대기. P04 실행은 별도 승인 후 진행한다.
+P03 기술 검증 COMPLETE · 디자인 검토 대기. P04는 소유자 Master Prompt에 따라 진행한다.
+
+P04 Firebase 기반의 [검사 범위](docs/reports/P04_VALIDATION_REPORT_KO.md)와 [P05 인계](docs/project/P05_HANDOFF_KO.md)를 따른다. P05는 별도 승인 대기다.

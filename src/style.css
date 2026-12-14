@@ -462,3 +462,14 @@ label {
     flex-basis: 150px;
   }
 }
+.session-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  margin-bottom: 1rem;
+}
+.session-option input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}

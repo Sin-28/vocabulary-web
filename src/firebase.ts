@@ -1,0 +1,264 @@
+import { initializeApp, setLogLevel } from "firebase/app";
+import {
+  initializeAuth,
+  setPersistence,
+  browserPopupRedirectResolver,
+  browserSessionPersistence,
+  inMemoryPersistence,
+  GoogleAuthProvider,
+  connectAuthEmulator,
+  onIdTokenChanged,
+  signInWithPopup,
+  signOut,
+} from "firebase/auth";
+import {
+  initializeFirestore,
+  connectFirestoreEmulator,
+  onSnapshot,
+  doc,
+  memoryLocalCache,
+} from "firebase/firestore";
+import type { config } from "./config";
+import { repository, converter } from "./repository";
+import { id, type RecordOf } from "./model";
+import { accountCache } from "./cache";
+import { failure, type Status } from "./messages";
+type Settings = NonNullable<ReturnType<typeof config>>;
+function init({ options, emulator }: Settings) {
+  setLogLevel("silent");
+  const app = initializeApp(options, "foundation");
+  const auth = initializeAuth(app, {
+    persistence:
+      sessionStorage.getItem("sin-tab") === "yes"
+        ? browserSessionPersistence
+        : inMemoryPersistence,
+    popupRedirectResolver: browserPopupRedirectResolver,
+  });
+  const db = initializeFirestore(app, { localCache: memoryLocalCache() });
+  if (emulator) {
+    connectAuthEmulator(auth, "http://127.0.0.1:9099", {
+      disableWarnings: true,
+    });
+    connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  }
+  return { auth, db };
+}
+const globalClient = globalThis as typeof globalThis & {
+  sinClient?: ReturnType<typeof init>;
+};
+export type Session = {
+  status: Status;
+  signed: boolean;
+  admin?: boolean;
+  profile?: RecordOf<"users">;
+  connection?: Status;
+};
+export function connect(settings: Settings, emit: (s: Session) => void) {
+  const { auth, db } = (globalClient.sinClient ??= init(settings));
+  const channel = new BroadcastChannel("sinvocab-lock");
+  let controller = new AbortController(),
+    cache: ReturnType<typeof accountCache> | undefined;
+  let busy = false,
+    loggingOut = false,
+    disposed = false;
+  let profile: RecordOf<"users"> | undefined;
+  let clearing = Promise.resolve();
+  function reset() {
+    controller.abort();
+    controller = new AbortController();
+    profile = undefined;
+    if (cache) {
+      const previous = cache;
+      clearing = clearing.then(() => previous.clear());
+      void clearing.catch(() => {});
+      cache = undefined;
+    }
+  }
+  function show(status: Status, extra: Partial<Session> = {}) {
+    if (!disposed) emit({ status, signed: !!auth.currentUser, ...extra });
+  }
+  function lock(status: Status) {
+    reset();
+    show(status);
+  }
+  async function refresh() {
+    if (disposed || loggingOut) return;
+    const user = auth.currentUser;
+    reset();
+    if (!navigator.onLine) return show("offline");
+    if (!user) return show("signedOut");
+    show("initializing", { connection: "checking" });
+    const { signal } = controller;
+    const repo = repository(db, signal);
+    let timer = window.setTimeout(() => lock("timeout"), 15000);
+    signal.addEventListener("abort", () => clearTimeout(timer));
+    try {
+      await clearing;
+      if (signal.aborted) return;
+      const uid = id.parse(user.uid);
+      cache = accountCache(uid);
+      let registering = false,
+        revision = 0;
+      const watch = <K extends "approvals" | "admins">(
+        kind: K,
+        fn: (value: RecordOf<K> | null) => void,
+      ) => {
+        let verified = false;
+        const stop = onSnapshot(
+          doc(db, kind, uid),
+          { includeMetadataChanges: true },
+          (snap) => {
+            if (signal.aborted) return;
+            if (snap.metadata.fromCache || snap.metadata.hasPendingWrites) {
+              if (verified || !navigator.onLine) lock("offline");
+              return;
+            }
+            verified = true;
+            try {
+              fn(converter(kind).fromFirestore(snap));
+            } catch (e) {
+              lock(failure(e));
+            }
+          },
+          (e) => {
+            if (!signal.aborted) lock(failure(e));
+          },
+        );
+        signal.addEventListener("abort", stop);
+      };
+      watch("approvals", (approval) => {
+        if (approval?.state === "approved" && profile) return;
+        const current = ++revision;
+        if (!approval) {
+          if (profile) return lock("revoked");
+          show("unregistered");
+          if (!registering) {
+            registering = true;
+            repo
+              .register(uid)
+              .then(() => {
+                if (!signal.aborted && revision === current) {
+                  clearTimeout(timer);
+                  show("pending", { connection: "online" });
+                }
+              })
+              .catch((e) => {
+                if (!signal.aborted && revision === current) lock(failure(e));
+              });
+          }
+          return;
+        }
+        if (approval.state !== "approved") return lock(approval.state);
+        clearTimeout(timer);
+        timer = window.setTimeout(() => lock("timeout"), 15000);
+        show("sync");
+        void (async () => {
+          let value = await repo.read({ kind: "users", key: uid });
+          if (!value) {
+            await repo.settings(uid, 0, "ko", "light");
+            value = await repo.read({ kind: "users", key: uid });
+          }
+          if (signal.aborted || current !== revision) return;
+          if (!value || value.deleted) return lock("invalid");
+          profile = value;
+          watch("admins", (admin) => {
+            if (current !== revision || !profile) return;
+            clearTimeout(timer);
+            show("approved", {
+              profile,
+              admin: admin?.enabled === true,
+              connection: "online",
+            });
+          });
+        })().catch((e) => {
+          if (!signal.aborted) lock(failure(e));
+        });
+      });
+    } catch (e) {
+      if (!signal.aborted) lock(failure(e));
+    }
+  }
+  const stop = onIdTokenChanged(
+    auth,
+    (user) => {
+      if (!user && cache && !loggingOut) return lock("expired");
+      void refresh();
+    },
+    () => lock("auth"),
+  );
+  async function logout(broadcast = true) {
+    if (loggingOut) return;
+    loggingOut = true;
+    lock("signingOut");
+    if (broadcast) channel.postMessage("logout");
+    try {
+      await signOut(auth);
+      sessionStorage.removeItem("sin-tab");
+      await clearing;
+      show("signedOut");
+    } catch (e) {
+      show(failure(e));
+    } finally {
+      loggingOut = false;
+    }
+  }
+  channel.onmessage = () => void logout(false);
+  const offline = () => lock("offline");
+  window.addEventListener("online", refresh);
+  window.addEventListener("offline", offline);
+  return {
+    refresh,
+    logout,
+    async login(remember: boolean) {
+      if (busy) return;
+      if (!navigator.onLine) return lock("offline");
+      busy = true;
+      show("authenticating");
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      try {
+        if (remember) sessionStorage.setItem("sin-tab", "yes");
+        else sessionStorage.removeItem("sin-tab");
+        await setPersistence(
+          auth,
+          remember ? browserSessionPersistence : inMemoryPersistence,
+        );
+        if (!disposed && !loggingOut) await signInWithPopup(auth, provider);
+      } catch (e) {
+        show(failure(e));
+      } finally {
+        busy = false;
+      }
+    },
+    async save(en: boolean, dark: boolean) {
+      if (!profile || busy || !auth.currentUser) return;
+      busy = true;
+      const { signal } = controller;
+      const timeout = window.setTimeout(() => {
+        if (!signal.aborted) lock("timeout");
+      }, 15000);
+      try {
+        await repository(db, signal).settings(
+          auth.currentUser.uid,
+          profile.rev,
+          en ? "en" : "ko",
+          dark ? "dark" : "light",
+        );
+        if (!signal.aborted) await refresh();
+      } catch (e) {
+        if (!signal.aborted) lock(failure(e));
+      } finally {
+        clearTimeout(timeout);
+        busy = false;
+      }
+    },
+    dispose() {
+      disposed = true;
+      stop();
+      reset();
+      channel.close();
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("offline", offline);
+    },
+  };
+}

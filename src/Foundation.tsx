@@ -1,0 +1,140 @@
+import { useState, useEffect, useRef } from "react";
+import { connect, type Session } from "./firebase";
+import { permitted } from "./model";
+import { translate, type Status } from "./messages";
+
+export function Foundation({
+  settings,
+}: {
+  settings: Parameters<typeof connect>[0];
+}) {
+  const client = useRef<ReturnType<typeof connect> | null>(null);
+  const [state, set] = useState<Session>({
+    status: "initializing",
+    signed: false,
+  });
+  const [route, navigate] = useState(
+    location.hash.slice(1) || location.pathname.slice(1),
+  );
+  const [english, language] = useState(false);
+  const [remember, rememberTab] = useState(false);
+  const [night, theme] = useState(false);
+  useEffect(() => {
+    const change = () =>
+      navigate(location.hash.slice(1) || location.pathname.slice(1));
+    window.addEventListener("hashchange", change);
+    client.current = connect(settings, (s) => {
+      if (s.signed) rememberTab(false);
+      if (s.signed || s.status === "signedOut") {
+        language(false);
+        theme(false);
+      }
+      set(s);
+    });
+    return () => {
+      client.current?.dispose();
+      window.removeEventListener("hashchange", change);
+    };
+  }, [settings]);
+  const { status, signed, profile, admin, connection } = state;
+  const en = profile ? profile.locale === "en" : english;
+  const dark = profile ? profile.theme === "dark" : night;
+  useEffect(() => {
+    document.documentElement.lang = en ? "en" : "ko";
+  }, [en]);
+  const t = (key: Status) => translate(key, en);
+  const allowed = permitted(
+    status === "approved",
+    !!admin,
+    null,
+    route,
+    connection === "online",
+  );
+  const waiting = [
+    "initializing",
+    "signingOut",
+    "authenticating",
+    "sync",
+    "unregistered",
+  ].includes(status);
+  return (
+    <div className={"app" + (dark ? " dark" : "")}>
+      <main className="login">
+        <header>
+          <strong>SinVocab</strong>
+          <button
+            disabled={waiting}
+            onClick={() =>
+              profile ? client.current?.save(!en, dark) : language(!en)
+            }
+          >
+            {en ? "한국어" : "English"}
+          </button>
+          <button
+            disabled={waiting}
+            onClick={() =>
+              profile ? client.current?.save(en, !dark) : theme(!dark)
+            }
+          >
+            {t("theme")}
+          </button>
+        </header>
+        <p role="status">
+          {t(status)}
+          {connection && " · " + t(connection)}
+        </p>
+        {allowed ? (
+          <>
+            <nav>
+              <a href="#home">{t("home")}</a>
+              {admin && <a href="#admin">{t("admin")}</a>}
+            </nav>
+            <h1>{t(route === "admin" ? "admin" : "home")}</h1>
+            <button disabled>{t("soon")}</button>
+          </>
+        ) : (
+          status === "approved" && (
+            <>
+              <h1>{t("denied")}</h1>
+              <a href="#home">{t("home")}</a>
+            </>
+          )
+        )}
+        {!waiting && !signed && (
+          <>
+            <label className="session-option">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => rememberTab(e.target.checked)}
+              />
+              {en
+                ? "Restore in this tab on a trusted device"
+                : "신뢰 기기에서 이 탭의 로그인 유지"}
+            </label>
+            <button
+              className="primary"
+              disabled={status === "offline"}
+              onClick={() => client.current?.login(remember)}
+            >
+              {t("login")}
+            </button>
+          </>
+        )}
+        {!waiting && signed && (
+          <details>
+            <summary>{en ? "Account" : "계정"}</summary>
+            <button onClick={() => client.current?.logout()}>
+              {t("logout")}
+            </button>
+          </details>
+        )}
+        {!waiting && !["approved", "pending", "signedOut"].includes(status) && (
+          <button onClick={() => client.current?.refresh()}>
+            {t("retry")}
+          </button>
+        )}
+      </main>
+    </div>
+  );
+}

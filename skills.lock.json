@@ -47,7 +47,7 @@
     "description": "Auth Firestore Hosting SDK 및 에뮬레이터 변경 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/firebase-development/SKILL.md",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "license": "Private",
     "location": ".agents/skills/firebase-development",
     "compatibility": "Codex frontmatter validated",
@@ -56,10 +56,10 @@
     "securityReview": "static text reviewed",
     "activation": "Auth Firestore Hosting SDK 및 에뮬레이터 변경 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P01 scope",
+    "localModifications": "SinVocab P04 Emulator contract and browser checks",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "c5daed0b264d577fb4d62512dbb81a4fe01bc1b7a57fbfee52d3a65ac1944f67"
+      "SKILL.md": "ba7796bee34ff41d742dd94a9eb16a47e871a5ef3d4d43855079632aa5002c90"
     }
   },
   {

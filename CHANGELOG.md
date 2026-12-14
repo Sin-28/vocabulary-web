@@ -33,3 +33,9 @@ Graphify 로컬 탐색, 검토 입력 목록, 세션별 최신성 검사 및 복
 ## P03 · 2026-12-14
 
 개발 모드 전용 React 단어장, 공통 토큰, 검색·편집·권한·오프라인 모의 화면과 Chromium 회귀를 추가했다. D02는 ADR-008에 따라 IPA만 유지한다. 운영 인증, 데이터 연동 및 배포는 하지 않았다.
+
+## 2026-12-14 · P04
+
+- 개발 Preview와 Firebase 실행 분리, 합성 Google 로그인·승인·세션·설정 및 역할 경계 연결
+- 문서 검증, 서버 시각과 버전 충돌, 제한 쿼리, 기본 거부 Rules, UID별 IDB와 정적 PWA 셸 추가
+- [Emulator 계약과 Chromium 회귀](docs/reports/P04_VALIDATION_REPORT_KO.md) 추가. 운영 배포 없음

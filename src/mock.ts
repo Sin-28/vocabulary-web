@@ -181,3 +181,15 @@ export const dictionary: Provider = {
     };
   },
 };
+
+export function previewReader(
+  records: Map<string, unknown>,
+): import("./model").Reader {
+  return {
+    async read(at) {
+      const { decode } = await import("./model");
+      const value = records.get(JSON.stringify(at));
+      return value === undefined ? null : decode(at.kind, value);
+    },
+  };
+}

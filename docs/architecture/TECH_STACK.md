@@ -36,3 +36,5 @@ vite 8.4.2 MIT ^20.19.0 || >=22.12.0 {'tsx': '^4.8.1', 'jiti': '>=1.21.0', 'less
 vite-plugin-pwa 2.0.0 MIT >=20.19.0 {'vite': '^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0', 'workbox-build': '^7.4.1', 'workbox-window': '^7.4.1', '@vite-pwa/assets-generator': '^1.0.0 || ^2.0.0'} 241827
 vitest 5.1.2 MIT ^22.12.0 || ^24.0.0 || >=26.0.0 {'vite': '^6.4.0 || ^7.0.0 || ^8.0.0', 'jsdom': '*', 'happy-dom': '*', '@vitest/ui': '5.1.2', '@types/node': '^22.0.0 || >=24.0.0', '@edge-runtime/vm': '*', '@opentelemetry/api': '^1.9.0', '@vitest/coverage-v8': '5.1.2', '@vitest/browser-preview': '5.1.2', '@vitest/coverage-istanbul': '5.1.2', '@vitest/browser-playwright': '5.1.2', '@vitest/browser-webdriverio': '^5.0.0-beta.5 || >=5.0.0'} 2903430
 ```
+
+P04 현재 React hooks와 hash 탐색, Firebase 13.5.0 모듈, Zod 4.6.7 strict 검증, 브라우저 기본 IndexedDB·SW를 사용한다. 위 P00 스냅샷의 SDK 테스트 전용·hooks 미사용은 종료했다. 기존 잠금 버전 두 개를 직접 런타임 의존성으로 지정했다. 추가 UI·상태관리·오프라인 패키지는 없다.
