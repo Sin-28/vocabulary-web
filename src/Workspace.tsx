@@ -104,7 +104,13 @@ export function Workspace({
 }) {
   const [saveOffline, enable] = useState(() => shelf?.enabled() ?? false);
   const [saved, record] = useState<number>();
+  const [savedWord, notify] = useState(false);
   const [dictionary, visit] = useState(false);
+  useEffect(() => {
+    if (!savedWord) return;
+    const timer = window.setTimeout(() => notify(false), 3000);
+    return () => clearTimeout(timer);
+  }, [savedWord]);
   const [term, setTerm] = useState("");
   const [books, list] = useState<Deck[]>();
   const [selected, choose] = useState("");
@@ -301,6 +307,9 @@ export function Workspace({
         </>
       ) : (
         <>
+          {savedWord && (
+            <p aria-live="polite">{t("단어를 저장했습니다.", "Word saved.")}</p>
+          )}
           <div className="overview">
             <div>
               <h1>{book?.name ?? all}</h1>
@@ -580,6 +589,7 @@ export function Workspace({
           }}
           done={() => {
             visit(false);
+            notify(edit.type === "save");
             open(undefined);
             if (edit.type === "drop") select("");
             if (edit.type === "save" && edit.word) refresh(version + 1);

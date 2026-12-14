@@ -38,7 +38,7 @@ P04 이후 실제 기반은 `npm run dev:firebase`와 demo Emulator에서만 검
 
 1. 검증 시 $web-design-guidelines로 접근성·반응형·폼을 점검하고 $vercel-react-best-practices로 React 렌더링·번들을 점검한다. Next.js 서버 규칙과 배포 권고는 제외한다.
 2. 제품의 목록·설정·입력 상태 설계는 $interface-design, 기존 화면의 가독성·위계 진단과 다듬기는 $impeccable, 색·서체·UX 후보 검색은 $ui-ux-pro-max를 쓴다.
-3. 신규 화면이나 승인된 전면 개편의 구현 계획은 $frontend-app-builder, 시각 콘셉트 탐색은 $frontend-design, 홍보 화면의 표현 검토는 $design-taste-frontend를 쓴다. Awesome DESIGN.md는 비교 요청에만 [색인](.agents/references/awesome-design-md/README.md)과 로컬 Notion·Vercel 예시를 참고한다. 브랜드 자산과 토큰을 그대로 가져오지 않는다.
+3. 신규 화면이나 승인된 전면 개편의 구현 계획은 $frontend-app-builder, 시각 콘셉트 탐색은 $frontend-design, 홍보 화면의 표현 검토는 $design-taste-frontend를 쓴다. Awesome DESIGN.md는 비교 요청에만 로컬 색인 `.agents/references/awesome-design-md/README.md`과 로컬 Notion·Vercel 예시를 참고한다. 브랜드 자산과 토큰을 그대로 가져오지 않는다.
 4. Emil Kowalski 스킬은 세부 상호작용에만 쓴다. 선택 안내 $ask-emil, 컴포넌트 마감 $emil-design-eng, 용어 $animation-vocabulary, 모션 후보 $find-animation-opportunities, 새 효과 $animate, 순서 $choreograph, 중단·반전 $interrupt-ui, 제스처 $gestures, 모바일 웹 $mobile-native, 배치 흔들림 $fix-layout-shift, 프레임 성능 $animation-performance, 개별 평가 $review-animations, 전체 개선 $improve-animations, 불필요한 효과 제거 $remove-animations, 극단 상태 시험 $break-ui, 대안 비교 $prototype, 선호 정리 $learn-taste를 해당 요청에만 호출한다. $pick-ui-library는 비교, $ask-sonner는 알림 참고용이다. $apple-design, $animate-expo, $write-swift는 각각 Apple UI, Expo 모션, Swift 비교 요청에만 한정한다.
 5. $find-skills는 기존 목록에 없는 기능의 후보 탐색용이다. 설치·갱신과 외부 전송은 별도 지시를 따른다.
 

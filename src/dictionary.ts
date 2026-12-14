@@ -190,7 +190,9 @@ export async function lookup(
     }
     if (res.status === 404) return fail("empty");
     if (!res.ok) return fail("server");
-    const items = extract(source, await res.json(), term);
+    const raw = await res.text();
+    if (raw.length > 4_000_000) return fail("structure");
+    const items = extract(source, JSON.parse(raw), term);
     return items.length ? { source, items } : fail("empty");
   } catch (e) {
     return fail(

@@ -69,8 +69,11 @@ export function Dictionary({
       show(
         data.map((row) =>
           row.error && row.error !== "offline"
-            ? (results.find((x) => x.source === row.source && x.items.length) ??
-              row)
+            ? {
+                ...row,
+                items:
+                  results.find((x) => x.source === row.source)?.items ?? [],
+              }
             : row,
         ),
       );

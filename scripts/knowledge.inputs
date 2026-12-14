@@ -145,3 +145,5 @@ docs/reports/P07_VALIDATION_REPORT_KO.md
 src/offline.ts
 docs/reports/P08_VALIDATION_REPORT_KO.md
 docs/project/P09_HANDOFF_KO.md
+scripts/release-build.mjs
+scripts/verify-release.mjs

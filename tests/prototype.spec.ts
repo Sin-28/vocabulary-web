@@ -293,3 +293,50 @@ test("O01 incremental cache, revision invalidation and bounded sync", async ({
     console.log("O01", JSON.stringify(value));
   }
 });
+
+test("D01 D02 explicit retry, selection, save and preserved attribution", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  let calls = 0;
+  await page.route(
+    /https:\/\/(api\.dictionaryapi\.dev|en\.wiktionary\.org|ko\.wiktionary\.org)\//,
+    async (route) => {
+      calls++;
+      if (calls <= 3) return route.abort();
+      if (!route.request().url().includes("ko.wiktionary"))
+        return route.fulfill({ status: 404 });
+      await route.fulfill({
+        json: {
+          parse: {
+            title: "pear",
+            revid: 456,
+            text: '<h2>영어</h2><h3>명사</h3><ol><li>배<img src="https://example.invalid/" onerror="alert(1)"></li></ol>',
+          },
+        },
+      });
+    },
+  );
+  await page.goto(url);
+  await page.getByRole("button", { name: "사전 검색" }).click();
+  const term = page.getByLabel("영어 단어 또는 표현");
+  await term.fill("pear");
+  await page.getByText("사전 조회").click();
+  await expect(page.getByText("네트워크 연결 실패")).toHaveCount(3);
+  await expect(term).toHaveValue("pear");
+  await page.clock.setFixedTime(new Date(Date.now() + 5000));
+  await page.getByText("다시 시도").click();
+  await page.getByText("뜻 선택").click();
+  await page.getByLabel("저장 단어장").selectOption({ label: "Everyday" });
+  await page.getByLabel("한국어 뜻 1").fill("배 열매");
+  await page.getByText("저장", { exact: true }).click();
+  await expect(page.getByText("단어를 저장했습니다.")).toBeVisible();
+  await page.locator(".entry").filter({ hasText: "pear" }).click();
+  await expect(page.locator(".detail")).toContainText("배 열매");
+  await expect(page.locator(".detail a").first()).toHaveAttribute(
+    "href",
+    /oldid=456/,
+  );
+  await expect(page.locator(".detail img")).toHaveCount(0);
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
+});

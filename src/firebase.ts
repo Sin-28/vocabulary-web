@@ -38,7 +38,7 @@ function init({ options, emulator }: Settings) {
     popupRedirectResolver: browserPopupRedirectResolver,
   });
   const db = initializeFirestore(app, { localCache: memoryLocalCache() });
-  if (emulator) {
+  if (import.meta.env.DEV && emulator) {
     connectAuthEmulator(auth, "http://127.0.0.1:9099", {
       disableWarnings: true,
     });

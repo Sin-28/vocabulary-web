@@ -32,3 +32,11 @@ Node 24.14.0, npm 11.9.0, Java 21에서 npm ci → npx --no-install playwright i
 [검증 보고](docs/reports/P04_VALIDATION_REPORT_KO.md) · [데이터 및 권한](docs/architecture/MODEL.md) · [P05 입력](docs/project/P05_HANDOFF_KO.md)
 
 승인 후 전체 단어로 시작한다. 이름을 지정해 단어장을 만들고 단어 추가에서 저장 대상을 선택한다. 행을 펼쳐 수정·삭제·이동·독립 복사를 실행한다. 삭제 중 중단된 단어장은 목록에서 선택해 삭제 재개를 누른다. [P05 검증](docs/reports/P05_VALIDATION_REPORT_KO.md) · [P06 인계](docs/project/P06_HANDOFF_KO.md)
+
+## P06–P10 실행
+
+[통합 기준](docs/project/RELEASE_P05_P10_KO.txt) · [현재 단계](NEXT_TASKS_KO.md). 사전 검색은 검색 버튼 또는 Enter로 실행하고 후보를 골라 단어장과 내용을 검토한 뒤 저장한다. 저장 단어 검색은 열람한 범위와 전체 수를 표시한다. 공동 단어장은 소유자가 이메일로 초대하고 상대방이 서비스 승인 후 전체 목록의 받은 초대에서 수락한다. 초대 메일을 보내지 않는다.
+
+신뢰하는 개인 기기에서 이 탭의 로그인 유지와 기기 저장을 선택하면 열람한 단어 중 최대 2천 개를 7일 미만 읽을 수 있다. 오프라인에서는 권한 철회를 즉시 확인할 수 없다. 공용 기기에서는 로그인 유지를 선택하지 않는다. 업데이트 알림이 나오면 작업을 저장하고 앱 탭을 모두 닫은 뒤 다시 연다.
+
+로컬 전체 검사는 demo-vocabulary 전용이다. 운영 후보는 검사가 끝난 뒤에만 `node scripts/release-build.mjs`와 `node scripts/verify-release.mjs`로 별도 생성·확인한다. 일반 빌드와 전체 검사는 dist를 덮어쓴다. 두 스크립트는 배포하지 않는다.

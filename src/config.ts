@@ -6,6 +6,7 @@ export function config(
   const target = env.VITE_APP_MODE;
   if (prod && mode !== "production") throw Error("config");
   if (
+    import.meta.env.DEV &&
     !prod &&
     (mode === "test" || target === "emulator" || mode === "emulator")
   )
