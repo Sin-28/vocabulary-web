@@ -14,7 +14,6 @@ for (const lang of ["free", "ko", "en", "union"]) {
     ipa: 0,
     pos: 0,
     examples: 0,
-    clips: 0,
     core: 0,
     multi: 0,
     expression: 0,
@@ -32,9 +31,8 @@ for (const lang of ["free", "ko", "en", "union"]) {
     totals.found++;
     if (word.includes(" ")) totals.expression++;
     if (good.some((x) => x.defs > 1)) totals.multi++;
-    for (const k of ["ko", "ipa", "pos", "examples", "clips"])
-      if (good.some((x) => (k === "clips" ? x.clip || x.clips : x[k])))
-        totals[k]++;
+    for (const k of ["ko", "ipa", "pos", "examples"])
+      if (good.some((x) => x[k])) totals[k]++;
     if (["ko", "ipa", "pos", "examples"].every((k) => good.some((x) => x[k])))
       totals.core++;
     totals.defs += good.reduce((s, x) => s + x.defs, 0);

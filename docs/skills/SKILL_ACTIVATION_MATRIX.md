@@ -14,4 +14,4 @@
 - 버전 CI 릴리스 및 롤백 준비 → $release-management (연관 경계가 변할 때만 free-tier-management)
 - 세션 중단 재개 및 단계 종료 → $project-handoff (연관 경계가 변할 때만 project-governance)
 - 공유 필드 독자 변경 → $firestore-document-review
-- 단어 추가 자동 입력·출처·음성 → $dictionary-automation
+- 단어 추가 자동 입력·출처 → $dictionary-automation

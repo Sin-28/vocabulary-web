@@ -1,4 +1,4 @@
-/* global performance, AbortSignal, URLSearchParams, Audio, URL */
+/* global performance, AbortSignal, URLSearchParams, URL */
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 const browser = await chromium.launch();
@@ -78,50 +78,9 @@ try {
                   defs = data.flatMap((x) =>
                     x.meanings.flatMap((y) => y.definitions),
                   );
-                const clip = ph.find(
-                  (x) =>
-                    x.audio?.startsWith("https://api.dictionaryapi.dev/") &&
-                    x.license,
-                );
-                let audio = false,
-                  mime;
-                if (
-                  clip &&
-                  [
-                    "apple",
-                    "lead",
-                    "robust",
-                    "look after",
-                    "run",
-                    "equipment",
-                    "read",
-                    "set",
-                  ].includes(word)
-                ) {
-                  try {
-                    const a = await fetch(clip.audio, {
-                      redirect: "error",
-                      signal: AbortSignal.timeout(6000),
-                    });
-                    mime = a.headers.get("content-type");
-                    if (a.ok && mime.startsWith("audio/")) {
-                      const player = new Audio(
-                        URL.createObjectURL(await a.blob()),
-                      );
-                      player.muted = true;
-                      await player.play();
-                      audio = true;
-                    }
-                  } catch {
-                    audio = false;
-                  }
-                }
                 return {
                   ms,
                   license: data[0].license?.name,
-                  clip: clip?.license?.name,
-                  mime,
-                  audio,
                   ipa: ph.some((x) => /^\/.+\/$/.test(x.text)),
                   pos: data.some((x) => x.meanings.some((y) => y.partOfSpeech)),
                   defs: defs.length,
@@ -168,7 +127,6 @@ try {
                 examples: section.querySelectorAll(
                   '.h-usage-example [lang="en"],.e-example[lang="en"]',
                 ).length,
-                clips: section.querySelectorAll("audio").length,
               };
             } catch (e) {
               return { status: e.name };

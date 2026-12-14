@@ -5,3 +5,5 @@ AGENTS.md → PROJECT_STATE.json → NEXT_TASKS_KO.md 순서로 읽는다. git s
 SinVocab P01의 [명세](docs/requirements/PRODUCT_SPEC_KO.md)와 [결정 목록](docs/project/OPEN_QUESTIONS.md)을 확인한다. P00 화면과 제품 구현 상태를 구분한다.
 
 P02 이후 [검증 보고](docs/reports/P02_VALIDATION_REPORT_KO.md)와 [P03 입력](docs/project/P03_HANDOFF_KO.md)을 확인한다. 기존 P02 프롬프트의 기기 음성은 폐기했다.
+
+P03은 [실행 및 검토 안내](docs/design/P03.md), [검증](docs/reports/P03_VALIDATION_REPORT_KO.md), [P04 입력](docs/project/P04_HANDOFF_KO.md) 순으로 확인한다.

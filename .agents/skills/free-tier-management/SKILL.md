@@ -19,4 +19,4 @@ description: 클라우드 기능이나 CI 사용량 변경 시 사용한다.
 ## SinVocab 기준
 Spark 월 0원. 유료 사전·검색·음성·AI와 결제 등록 금지. P02와 배포 전에 정책을 다시 확인한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
 
-node poc/capacity.mjs로 최초·재접속·Rules 읽기를 합산하고 외부 음성 전송량을 분리한다.
+node poc/capacity.mjs로 최초·재접속·Rules 읽기를 합산한다.

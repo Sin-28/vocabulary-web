@@ -14,7 +14,6 @@ erDiagram
  Word ||--|{ Sense : contains
  Sense ||--o| Example : illustrates
  Word ||--o{ Pronunciation : sounds
- Pronunciation ||--o{ Audio : links
  Word ||--o{ Provenance : credits
  User ||--o{ Personal : annotates
  Word ||--o{ Personal : marked
@@ -59,7 +58,7 @@ S는 spaces/{sid}, U는 users/{uid}. 무작위 불변 ID, 참조 ID는 같은 S�
 | 단어장         | name string trim 1–80 제안, 단어 수는 활성 refs 로컬 집계                                                                          | 100–350     |
 | 단어           | term string 1–120 제안, senses list 1+, pronunciations? list, sources? list, refCount int ≥0                                       | 300–4000    |
 | 뜻             | id string 불변, ko string 한글 뜻 필수, pos? string, example? map(en 필수 string, translation? string)                             | 50–900      |
-| 발음           | id string, ipa? string, audio? list(url HTTPS, accent US/UK/unknown, sourceId 필수), 하나 이상                                     | 50–500      |
+| 발음           | id string, ipa string, region? string, sourceId? string                                                                            | 50–500      |
 | 출처           | id·fieldPath·provider·url·license·licenseUrl·credit string, revision? string, changed bool 기본 false, fetchedAt timestamp         | 150–700     |
 | 연결           | addedAt timestamp 매 추가 시 서버 기록, 대상은 경로로만 결정                                                                       | 80–140      |
 | 개인           | memo? string, tags? list 고유 tid, star bool 기본 false                                                                            | 50–1000     |

@@ -1,9 +1,7 @@
 # SinVocab 다음 작업
 
-git status -sb 및 npm run validate 후 [P02 검증 기록](docs/reports/P02_VALIDATION_REPORT_KO.md)과 [현재 결정](docs/project/OPEN_QUESTIONS.md)을 확인한다. P00·P01 완료 기록은 유지된다. [P03 설계 입력](docs/project/P03_HANDOFF_KO.md)을 준비했다. 별도 승인된 P03 Master Prompt 전에는 다음 단계에 착수하지 않는다.
+[검증 보고](docs/reports/P03_VALIDATION_REPORT_KO.md)와 [실행 가이드](docs/design/P03.md)를 확인한다. `npm run dev`로 사용자 디자인 검토를 진행한다. 새로고침은 합성 데이터를 초기화한다. DESIGN_REVIEW_PENDING이며 P04는 별도 지시를 기다린다. [인계](docs/project/P04_HANDOFF_KO.md)
 
-로컬 iCloud dataless로 Git pack 및 semver 읽기 실패가 있었다. Git pack 다운로드 후 git fsck --connectivity-only로 확인했다. 도구 의존성 읽기가 불안정하면 동일 커밋의 비동기화 임시 복제에서 npm ci --ignore-scripts와 npm run check를 실행한다. 실제 사전 호출은 기본 회귀에서 제외한다. 공개 배포는 P09 검증 후 P10 별도 승인 대상이다.
+세션 시작 시 `git status -sb`, `scripts/knowledge.sh --check`, `npm run validate`와 `node scripts/validate-requirements.mjs`를 확인한다. [그래프 운영](docs/reports/GRAPHIFY.md)을 따른다. iCloud 오프로드 시 npm ci --ignore-scripts로 의존성을 복구한 뒤 npm run check를 실행한다. P03의 초기 대비·포맷·Hosting 검사 실패는 수정 후 통과했다. 실제 사전 호출과 운영 배포는 실행하지 않는다.
 
-## P02.22
-
-사용자 승인 후 main에 일반 푸시하고 원격 HEAD와 로컬 9c9c6be의 일치를 확인했다. P02.22 완료.
+P02.22는 사용자 승인 후 main에 일반 푸시하고 원격 HEAD와 로컬 9c9c6be 일치를 확인했다. P03은 3aa697d에서 분기했다.

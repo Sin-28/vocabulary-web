@@ -3,7 +3,7 @@
 P02에서 [Firestore 캐시](https://firebase.google.com/docs/firestore/manage-data/enable-offline) 단독 또는 메모리 캐시 + [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)/Dexie 소유 방식 비교. 이중 쓰기 금지. 삭제 표시, 버전 충돌, 멱등 키, 재시도와 권한 철회 순서를 두 기기에서 검증한다. 공유 기기는 기본 비영속, 오프라인 쓰기 큐 금지, 로그아웃 시 다중 탭 종료·잔존 검사. 축출에 대비해 권한 재확인 후 재수신 검증.
 초대 방식은 관리자 수동 승인과 대안 비교, 클라이언트 자체 승격 금지. 변경분 페이지와 리스너 해제, Rules 조회 증폭 계측. P13에서 FSRS 버전·시간대·로그 보존과 재계산 비용 비교.
 PWA는 localhost 및 HTTPS에서 manifest와 수동 SW 또는 [Vite PWA](https://vite-pwa-org.netlify.app/guide/) 비교. 해시된 정적 자원만 캐시하고 HTML/SW 갱신, 온라인 저장 중 새 버전 보류. iOS/iPadOS 설치·독립 창·축출·백그라운드 중단은 실기기 검증. 현재 등록 없음.
-가져오기 채택 시 CSV 수식 주입과 JSON 크기·스키마·오염 키 차단, 원문 보존 후 NFC와 Intl.Collator의 언어별 차이 시험. Web Speech API 검토는 폐기했다. API 음성 실패 시 텍스트로 열람한다.
+가져오기 채택 시 CSV 수식 주입과 JSON 크기·스키마·오염 키 차단, 원문 보존 후 NFC와 Intl.Collator의 언어별 차이 시험. Web Speech API 검토는 폐기했다.
 
 ## P02 위협 모델과 위험 등록부 · 2026-12-14
 
@@ -13,9 +13,9 @@ PWA는 localhost 및 HTTPS에서 manifest와 수동 SW 또는 [Vite PWA](https:/
 | 공동 원본과 개인 자료 누출              | 영역 분리, 독립 복사 허용 목록, 개인 경로, 서비스 관리자 예외 없음               | 중 P05/07 내장 출처 검증과 삭제 계수                                                                      |
 | 단절·다계정 유출                        | 공유 기기 비영속, 신뢰 기기 7일, 세대 잠금과 일괄 제거                           | 중 P08 단절 중 철회 지연·다중 탭 차단                                                                     |
 | XSS·악성 HTML·wikitext                  | 응답 크기·타입 검증, 비활성 파서, 텍스트 추출과 React 이스케이프, 원문 삽입 금지 | 중 P06 공급원 구조 변경 시 중단                                                                           |
-| 악성 음성·외부 링크                     | HTTPS 호스트 명단, 리디렉션 거부, MIME·재생 확인, noopener noreferrer            | 중 P06 링크 교체·추적, 요청 전 외부 전송 안내                                                             |
+| 악성 외부 링크                          | HTTPS 호스트 명단, 리디렉션 거부, noopener noreferrer                            | 중 P06 링크 교체·추적, 요청 전 외부 전송 안내                                                             |
 | 의존 패키지 변조·비밀 노출              | 고정 lock, npm ci 무스크립트, audit와 diff 스캔, 운영 키 금지                    | 중 P09 감사가 모든 악성 동작을 탐지하지 않음. 공개 Git 과거 작성자 정보·개인정보 가능성, 이력 재작성 금지 |
 | API 남용·쿼터 소진                      | 조회 최소화, 429 정지, 페이지 예산, 외부 검색어 로그 금지                        | 중 P06/P09 클라이언트 제한 우회와 공개 Hosting 소진 가능                                                  |
 | 동시 편집·데이터 소실                   | rev 비교와 원자 이동, 삭제 표시, 사용자 재검토                                   | 중 P05 연결 정리 중단·재개와 이전 복구 실증 필요                                                          |
 
-P04 CSP 초안은 default-src 'self', object-src 'none', base-uri 'none', frame-ancestors 'none', script-src 'self', media-src 'self' blob:, connect-src는 self와 실제 Auth·Firestore·사전·허용 음성 HTTPS 호스트만 허용한다. 로그인 iframe과 리디렉션에 필요한 출처는 확인 후 개별 추가한다. 외부 사전 HTML이 포함하는 링크·이미지·스크립트는 렌더링하지 않는다. 로그는 [오류 분류](P02.md)만 허용한다. 운영 헤더 적용은 이번 단계 밖이다.
+P04 CSP 초안은 default-src 'self', object-src 'none', base-uri 'none', frame-ancestors 'none', script-src 'self', media-src 'none', connect-src는 self와 실제 Auth·Firestore·사전 HTTPS 호스트만 허용한다. 로그인 iframe과 리디렉션에 필요한 출처는 확인 후 개별 추가한다. 외부 사전 HTML이 포함하는 링크·이미지·스크립트는 렌더링하지 않는다. 로그는 [오류 분류](P02.md)만 허용한다. 운영 헤더 적용은 이번 단계 밖이다.

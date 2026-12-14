@@ -7,7 +7,7 @@
 | P00 Development Foundation                     | 개발 환경, Skills, MCP, 검증 체계                            | 제품 구현      | project-governance, quality-assurance                    | 재설치와 check                |
 | P01 Product Specification                      | 제품 및 기능 요구사항                                        | 스키마 확정    | project-governance, vocabulary-system                    | 모순·무주체 결정 없음         |
 | P02 System Architecture & Technical Validation | 데이터 모델, 자동 입력 API 3종 검증, 보안, 무료 운영, 동기화 | 디자인         | project-architecture, firebase-security, data-management | 철회·동시 수정·비용 모델 검토 |
-| P03 UI/UX & Design System                      | 화면 설계 및 디자인 시스템                                   | 운영 데이터    | design-system                                            | 키보드·대비·다국어 검증       |
+| P03 UI/UX & Design System                      | React 합성 프로토타입과 디자인 시스템                        | 운영 데이터    | design-system                                            | 키보드·대비·다국어 검증       |
 | P04 Application Foundation                     | React, Firebase, 인증, PWA 기반                              | 학습 알고리즘  | firebase-development, pwa-development                    | 격리와 세션 전환              |
 | P05 Vocabulary & Data Management               | 단어장·단어·개인 정보 관리                                   | 사전 자동 입력 | vocabulary-system                                        | 목록·단어 CRUD와 소유권       |
 | P06 Dictionary Automation & Search             | 추가 시 자동 입력, 검색, 필터, 정렬                          | 학습           | dictionary-automation, vocabulary-system                 | 검색·참조·라이선스·수동 대안  |
