@@ -98,3 +98,7 @@ S01–02 TC-022–028은 tests/prototype.spec.ts의 저장 단어 검색·이동
 ## P07 검증 연결
 
 R01·R04·C03·W04의 관리자·구성원 경계는 tests/contracts.mjs, 별도 두 계정의 역할 전환과 철회는 tests/session.browser.ts에서 검증한다. [검증 보고](../reports/P07_VALIDATION_REPORT_KO.md)
+
+## P08 검증 연결
+
+O01 R02–04 N01 → tests/session.browser.ts의 저장 동의·미동의·재접속·만료·로그아웃, tests/prototype.spec.ts의 증분 반영, tests/app.spec.ts의 정적 캐시·설치 검사. [결과](../reports/P08_VALIDATION_REPORT_KO.md)

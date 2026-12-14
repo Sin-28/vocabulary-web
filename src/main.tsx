@@ -50,7 +50,33 @@ async function start() {
   return <Foundation settings={settings} />;
 }
 if (import.meta.env.PROD && "serviceWorker" in navigator)
-  void navigator.serviceWorker.register("/sw.js").catch(() => {});
+  void navigator.serviceWorker
+    .register("/sw.js", { updateViaCache: "none" })
+    .then((reg) => {
+      const notify = () => {
+        if (
+          !navigator.serviceWorker.controller ||
+          document.getElementById("update-notice")
+        )
+          return;
+        const note = document.createElement("p");
+        note.id = "update-notice";
+        note.setAttribute("role", "status");
+        note.textContent =
+          document.documentElement.lang === "en"
+            ? "Update ready. Save changes and close all app tabs to update."
+            : "새 버전이 있습니다. 작업을 저장하고 모든 앱 탭을 닫은 뒤 다시 여세요.";
+        document.body.append(note);
+      };
+      if (reg.waiting) notify();
+      reg.addEventListener("updatefound", () => {
+        const worker = reg.installing;
+        worker?.addEventListener("statechange", () => {
+          if (worker.state === "installed") notify();
+        });
+      });
+    })
+    .catch(() => {});
 const root = createRoot(document.getElementById("root")!);
 start()
   .then((view) => root.render(<Boundary>{view}</Boundary>))

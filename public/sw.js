@@ -1,9 +1,37 @@
 /* global self,caches,URL,fetch */
-const version = "sin-shell-2";
-const files = ["/icon.svg", "/manifest.webmanifest"];
+// Vite replaces these only for a complete production build.
+const version = "sin-shell-BUILD_ID";
+const files = ["BUILD_FILES"];
 self.addEventListener("install", (event) =>
-  event.waitUntil(caches.open(version).then((cache) => cache.addAll(files))),
+  event.waitUntil(
+    caches.open(version).then(async (cache) => {
+      await Promise.all(
+        files.map(async (path) => {
+          const response = await fetch(path, {
+            cache: "reload",
+            credentials: "omit",
+            redirect: "error",
+          });
+          const type = response.headers.get("content-type") ?? "";
+          const expected =
+            path === "/"
+              ? /text\/html/
+              : path.endsWith(".css")
+                ? /text\/css/
+                : path.endsWith(".js")
+                  ? /javascript/
+                  : path.endsWith(".svg")
+                    ? /image\/svg/
+                    : /json/;
+          if (!response.ok || !expected.test(type))
+            throw Error("Invalid static asset");
+          await cache.put(path, response);
+        }),
+      );
+    }),
+  ),
 );
+// Wait for the last tab using the previous build to close.
 self.addEventListener("activate", (event) =>
   event.waitUntil(
     caches
@@ -14,7 +42,8 @@ self.addEventListener("activate", (event) =>
             .filter((k) => k.startsWith("sin-shell-") && k !== version)
             .map((k) => caches.delete(k)),
         ),
-      ),
+      )
+      .then(() => self.clients.claim()),
   ),
 );
 self.addEventListener("fetch", (event) => {
@@ -25,26 +54,12 @@ self.addEventListener("fetch", (event) => {
     url.origin !== self.location.origin ||
     url.search ||
     req.headers.has("Authorization") ||
-    req.mode === "navigate"
-  )
-    return;
-  if (
-    !files.includes(url.pathname) &&
-    !/^\/assets\/[\w-]+\.(js|css)$/.test(url.pathname)
+    !files.includes(url.pathname)
   )
     return;
   event.respondWith(
-    caches.open(version).then(async (cache) => {
-      const cached = await cache.match(req);
-      if (cached) return cached;
-      const res = await fetch(req);
-      if (
-        res.ok &&
-        !res.redirected &&
-        /javascript|text\/css/.test(res.headers.get("Content-Type"))
-      )
-        await cache.put(req, res.clone());
-      return res;
-    }),
+    caches
+      .open(version)
+      .then(async (cache) => (await cache.match(url.pathname)) ?? fetch(req)),
   );
 });

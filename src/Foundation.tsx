@@ -1,6 +1,6 @@
 import { Administration } from "./Community";
 import { Brand, Icon } from "./ui";
-import { Workspace } from "./Workspace";
+import { Workspace, OfflineList } from "./Workspace";
 import { useState, useEffect, useRef } from "react";
 import { connect, type Session } from "./firebase";
 import { permitted } from "./model";
@@ -41,8 +41,9 @@ export function Foundation({
     };
   }, [settings]);
   const { status, signed, profile, admin, connection } = state;
-  const en = profile ? profile.locale === "en" : english;
-  const dark = profile ? profile.theme === "dark" : night;
+  const en = state.offline?.en ?? (profile ? profile.locale === "en" : english);
+  const dark =
+    state.offline?.dark ?? (profile ? profile.theme === "dark" : night);
   useEffect(() => {
     document.documentElement.lang = en ? "en" : "ko";
   }, [en]);
@@ -63,7 +64,7 @@ export function Foundation({
   ].includes(status);
   return (
     <div lang={en ? "en" : "ko"} className={"app" + (dark ? " dark" : "")}>
-      <main className={allowed ? "workspace" : "login"}>
+      <main className={allowed || state.offline ? "workspace" : "login"}>
         <header>
           {allowed ? (
             <a
@@ -78,7 +79,7 @@ export function Foundation({
             <Brand />
           )}
           <button
-            disabled={waiting}
+            disabled={waiting || !!state.offline}
             onClick={() =>
               profile ? client.current?.save(!en, dark) : language(!en)
             }
@@ -88,7 +89,7 @@ export function Foundation({
           <button
             className="theme"
             title={t("theme")}
-            disabled={waiting}
+            disabled={waiting || !!state.offline}
             onClick={() =>
               profile ? client.current?.save(en, !dark) : theme(!dark)
             }
@@ -109,7 +110,9 @@ export function Foundation({
           {t(status)}
           {connection && " · " + t(connection)}
         </p>
-        {allowed ? (
+        {state.offline ? (
+          <OfflineList data={state.offline} />
+        ) : allowed ? (
           <>
             {admin && (
               <nav>
@@ -137,6 +140,8 @@ export function Foundation({
                 <Workspace
                   api={state.library}
                   sharing={state.sharing}
+                  shelf={state.shelf}
+                  dark={dark}
                   en={en}
                   key={state.library.uid + ":" + home}
                 />

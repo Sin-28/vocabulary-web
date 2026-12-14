@@ -112,7 +112,9 @@ service cloud.firestore {
       let p=/databases/$(db)/documents/words/$(d.last);
       return next(d,['last','lastRev','count','rev','updatedAt']) &&
        d.last.matches('[a-zA-Z0-9_-]{1,128}') && d.count is int && d.count>=0 &&
-       ((writer(b) && d.count==b.count+1 &&
+       ((writer(b) && d.count==b.count && get(p).data.deck==k && getAfter(p).data.deck==k &&
+          d.lastRev==get(p).data.rev+1 && getAfter(p).data.rev==d.lastRev) ||
+        (writer(b) && d.count==b.count+1 &&
           (!exists(p) || get(p).data.deck!=k) && getAfter(p).data.deck==k && d.lastRev==getAfter(p).data.rev) ||
          ((writer(b) || b.owner==uid()) && d.count==b.count-1 &&
            get(p).data.deck==k && d.lastRev==get(p).data.rev &&

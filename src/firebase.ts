@@ -1,3 +1,4 @@
+import { shelf, forget, type Offline, type Shelf } from "./offline";
 import { sharing, type Sharing } from "./sharing";
 import { library } from "./library";
 import { initializeApp, setLogLevel } from "firebase/app";
@@ -49,6 +50,8 @@ const globalClient = globalThis as typeof globalThis & {
   sinClient?: ReturnType<typeof init>;
 };
 export type Session = {
+  offline?: Offline;
+  shelf?: Shelf | undefined;
   library?: ReturnType<typeof library>;
   status: Status;
   signed: boolean;
@@ -66,12 +69,14 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
     loggingOut = false,
     disposed = false;
   let profile: RecordOf<"users"> | undefined;
+  let cacheOwner = "";
   let clearing = Promise.resolve();
-  function reset() {
+  function reset(preserve = false) {
     controller.abort();
     controller = new AbortController();
     profile = undefined;
-    if (cache) {
+    if (!preserve) forget();
+    if (cache && !preserve) {
       const previous = cache;
       clearing = clearing.then(() => previous.clear());
       void clearing.catch(() => {});
@@ -88,8 +93,46 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
   async function refresh() {
     if (disposed || loggingOut) return;
     const user = auth.currentUser;
-    reset();
-    if (!navigator.onLine) return show("offline");
+    const trusted = !!user && sessionStorage.getItem("sin-tab") === "yes";
+    reset(trusted && (!cache || cacheOwner === user?.uid));
+    cacheOwner = user?.uid ?? "";
+    if (!navigator.onLine) {
+      show("offline");
+      if (!trusted || !user) return;
+      const signal = controller.signal;
+      try {
+        const saved = await shelf(
+          user.uid,
+          (cache ??= accountCache(user.uid, true)),
+          signal,
+        ).read();
+        if (signal.aborted || !saved || navigator.onLine) return;
+        const remaining = saved.at + 604800000 - Date.now();
+        if (remaining <= 0) return;
+        const started = performance.now();
+        const expire = () => {
+          if (
+            Date.now() < saved.at ||
+            Date.now() - saved.at >= 604800000 ||
+            performance.now() - started >= remaining
+          )
+            lock("expired");
+        };
+        const timer = window.setInterval(expire, 1000);
+        const end = window.setTimeout(() => lock("expired"), remaining);
+        document.addEventListener("visibilitychange", expire);
+        signal.addEventListener("abort", () => {
+          clearInterval(timer);
+          clearTimeout(end);
+          document.removeEventListener("visibilitychange", expire);
+        });
+        show("offline", { offline: saved });
+      } catch {
+        if (!signal.aborted) show("storage");
+      }
+      return;
+    }
+    sessionStorage.removeItem("sin-offline-ready");
     if (!user) return show("signedOut");
     show("initializing", { connection: "checking" });
     const { signal } = controller;
@@ -101,7 +144,8 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
       if (signal.aborted) return;
       const uid = id.parse(user.uid);
       const email = user.emailVerified ? (user.email?.toLowerCase() ?? "") : "";
-      cache = accountCache(uid);
+      cache ??= accountCache(uid, trusted);
+      const storage = trusted ? shelf(uid, cache, signal) : undefined;
       let registering = false,
         revision = 0;
       const watch = <K extends "approvals" | "admins">(
@@ -171,6 +215,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
             clearTimeout(timer);
             show("approved", {
               library: library(db, uid, signal),
+              shelf: storage,
               sharing: sharing(db, uid, email, signal),
               profile,
               admin: admin?.enabled === true,
@@ -210,7 +255,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
     }
   }
   channel.onmessage = () => void logout(false);
-  const offline = () => lock("offline");
+  const offline = () => void refresh();
   window.addEventListener("online", refresh);
   window.addEventListener("offline", offline);
   return {
@@ -262,7 +307,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
     dispose() {
       disposed = true;
       stop();
-      reset();
+      reset(true);
       channel.close();
       window.removeEventListener("online", refresh);
       window.removeEventListener("offline", offline);

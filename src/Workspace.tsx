@@ -1,6 +1,7 @@
+import type { Offline, Shelf } from "./offline";
 import { Community } from "./Community";
 import { Dictionary, Credit } from "./LookupPanel";
-import { browse, matches, type Sort } from "./search";
+import { compare, browse, matches, type Sort } from "./search";
 import { searchKey } from "./model";
 import { Icon } from "./ui";
 import { useState, useEffect } from "react";
@@ -18,13 +19,13 @@ function Row({
   navigate: (id: string) => void;
   word: Word;
   book: Deck;
-  api: Library;
+  api?: Library;
   en: boolean;
-  open: (s: Selection) => void;
+  open?: (s: Selection) => void;
 }) {
   const [expanded, toggle] = useState(false);
   const date = formats(en).date;
-  const select = (type: Selection["type"]) => open({ type, book, word: w });
+  const select = (type: Selection["type"]) => open?.({ type, book, word: w });
   return (
     <article>
       <button
@@ -65,7 +66,7 @@ function Row({
               {en ? "Updated" : "수정"} {date.format(w.updatedAt)}
             </small>
           </p>
-          {writable(book, api.uid) && (
+          {api && writable(book, api.uid) && (
             <>
               <button onClick={() => select("save")}>
                 {en ? "Edit" : "수정"}
@@ -78,9 +79,11 @@ function Row({
               </button>
             </>
           )}
-          <button onClick={() => select("copy")}>
-            {en ? "Independent copy" : "독립 복사"}
-          </button>
+          {api && (
+            <button onClick={() => select("copy")}>
+              {en ? "Independent copy" : "독립 복사"}
+            </button>
+          )}
         </div>
       )}
     </article>
@@ -90,11 +93,17 @@ export function Workspace({
   api,
   en,
   sharing,
+  shelf,
+  dark,
 }: {
+  shelf?: Shelf | undefined;
+  dark?: boolean;
   sharing?: import("./sharing").Sharing | undefined;
   api: Library;
   en: boolean;
 }) {
+  const [saveOffline, enable] = useState(() => shelf?.enabled() ?? false);
+  const [saved, record] = useState<number>();
   const [dictionary, visit] = useState(false);
   const [term, setTerm] = useState("");
   const [books, list] = useState<Deck[]>();
@@ -111,6 +120,21 @@ export function Workspace({
   const [fetchMore, setFetch] = useState<() => void>();
   const [loading, load] = useState(true);
   const t = (ko: string, eng: string) => (en ? eng : ko);
+  useEffect(() => {
+    if (!shelf || !saveOffline || !available || loading || error) return;
+    let live = true;
+    shelf.sync(available, rows, en, !!dark).then(
+      (n) => {
+        if (live && n !== undefined) record(n);
+      },
+      () => {
+        if (live) record(-1);
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [shelf, saveOffline, available, rows, en, dark, loading, error]);
   const book = books?.find((b) => b.id === selected);
   useEffect(() => {
     let live = true;
@@ -118,6 +142,7 @@ export function Workspace({
     const stop = api.watch(
       (data) => {
         if (!live) return;
+        if (shelf?.enabled()) shelf.invalidate();
         list(data);
         const visible = JSON.stringify(data.filter((b) => !b.closing));
         if (visible === previous) {
@@ -152,6 +177,7 @@ export function Workspace({
       },
       (e) => {
         if (live) {
+          shelf?.invalidate();
           list(undefined);
           open(undefined);
           show([]);
@@ -163,7 +189,7 @@ export function Workspace({
       live = false;
       stop();
     };
-  }, [api, reload]);
+  }, [api, reload, shelf]);
   useEffect(() => {
     if (!available) return;
     const control = new AbortController();
@@ -219,6 +245,7 @@ export function Workspace({
           onClick={() => {
             fail(undefined);
             updateAvailable(undefined);
+            shelf?.invalidate();
             list(undefined);
             retry(reload + 1);
           }}
@@ -307,6 +334,38 @@ export function Workspace({
               )}
             </div>
           </div>
+          {shelf && (
+            <div>
+              {!saveOffline ? (
+                <button
+                  onClick={() => {
+                    shelf.enable();
+                    enable(true);
+                  }}
+                >
+                  {t(
+                    "이 기기에 열람한 단어 저장",
+                    "Keep viewed words on this device",
+                  )}
+                </button>
+              ) : (
+                <p aria-live="polite">
+                  {saved === -1
+                    ? t(
+                        "저장 실패 · 기기 용량을 확인하세요.",
+                        "Storage unavailable. Check free space.",
+                      )
+                    : t("오프라인 저장", "Offline saved") +
+                      " · " +
+                      (saved ?? "…") +
+                      "/" +
+                      total +
+                      " " +
+                      t("(최대 2,000개)", "(up to 2,000)")}
+                </p>
+              )}
+            </div>
+          )}
           <div className="toolbar">
             <div
               className="shortcuts"
@@ -531,6 +590,80 @@ export function Workspace({
             fail("denied");
           }}
         />
+      )}
+    </>
+  );
+}
+
+export function OfflineList({ data }: { data: Offline }) {
+  const { en, words, decks } = data;
+  const [query, search] = useState("");
+  const [deck, select] = useState("");
+  const [sort, order] = useState<Sort>("az");
+  const [size, grow] = useState(40);
+  const key = searchKey(query);
+  const results = words
+    .filter((w) => (!deck || w.deck === deck) && matches(w, key))
+    .sort((a, b) => compare(a, b, sort));
+  const t = (ko: string, eng: string) => (en ? eng : ko);
+  return (
+    <>
+      <h1>{t("저장한 단어", "Saved words")}</h1>
+      <p>
+        {t(
+          "읽기 전용 · 연결 전에는 권한 철회를 확인할 수 없습니다.",
+          "Read only · Revocations cannot be checked until reconnection.",
+        )}
+      </p>
+      <p>
+        {t("저장 범위", "Cached")} {words.length}/
+        {decks.reduce((n, d) => n + d.count, 0)} ·{" "}
+        {new Date(data.at).toLocaleString(en ? "en" : "ko")}
+      </p>
+      <div className="book-tools">
+        <select
+          aria-label={t("단어장", "Deck")}
+          value={deck}
+          onChange={(e) => select(e.target.value)}
+        >
+          <option value="">{t("전체 단어", "All words")}</option>
+          {decks.map((d) => (
+            <option value={d.id} key={d.id}>
+              {d.name}
+            </option>
+          ))}
+        </select>
+        <input
+          type="search"
+          aria-label={t("저장 단어 검색", "Search saved words")}
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        <select
+          aria-label={t("정렬", "Sort")}
+          value={sort}
+          onChange={(e) => order(e.target.value as Sort)}
+        >
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="new">{t("최신순", "Newest")}</option>
+          <option value="old">{t("오래된순", "Oldest")}</option>
+        </select>
+      </div>
+      {results.slice(0, size).map((w) => (
+        <Row
+          key={w.id}
+          word={w}
+          book={decks.find((d) => d.id === w.deck)!}
+          navigate={select}
+          en={en}
+        />
+      ))}
+      {!results.length && (
+        <p>{t("저장된 결과가 없습니다.", "No cached matches.")}</p>
+      )}
+      {results.length > size && (
+        <button onClick={() => grow(size + 40)}>{t("더 보기", "More")}</button>
       )}
     </>
   );

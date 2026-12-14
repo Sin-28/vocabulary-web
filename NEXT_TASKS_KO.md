@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-P07 36개 완료 · 49개 검사 통과. 통합 지시 docs/project/RELEASE_P05_P10_KO.txt 기준 P08.01부터 P10까지 진행. git status -sb → scripts/knowledge.sh --check → npm run validate. 운영 변경과 배포는 승인 전이다.
+P08 38개 완료 · 51개 검사 통과. 통합 지시 docs/project/RELEASE_P05_P10_KO.txt 기준 P09.01부터 P10까지 진행. git status -sb → scripts/knowledge.sh --check → npm run validate. 운영 변경과 배포는 승인 전이다.
 
 ## 과거 인계
 

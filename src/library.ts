@@ -133,9 +133,10 @@ export function library(
           updatedAt: 1,
           deleted: false,
         });
-        if (a.type === "save" && old)
+        if (a.type === "save" && old) {
+          count(old.deck, 0, old.id, old.rev + 1);
           tx.update(word(old.id), { ...bump, term, normalized, senses });
-        else {
+        } else {
           count(a.deck, 1, a.id, 1);
           tx.set(word(a.id), {
             ...fresh,

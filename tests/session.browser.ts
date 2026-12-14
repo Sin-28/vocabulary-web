@@ -178,6 +178,21 @@ test("R01 R04 authentication, switching and revocation", async ({
       await expect(row("keep")).toHaveCount(0);
       await context.setOffline(false);
       await expect(status).toContainText("Approved");
+      await page.getByText("Keep viewed words on this device").click();
+      await expect(page.getByText(/Offline saved · [1-9]/)).toBeVisible();
+      await context.setOffline(true);
+      await expect(page.locator("h1")).toHaveText("Saved words");
+      await page.getByRole("searchbox").fill("KEE");
+      await row("keep").click();
+      await expect(page.locator(".detail")).toBeVisible();
+      await expect(page.getByText("Edit", { exact: true })).toHaveCount(0);
+      await expect(page.getByText("Independent copy")).toHaveCount(0);
+      await expect(page.getByText("Dictionary", { exact: true })).toHaveCount(
+        0,
+      );
+      await context.setOffline(false);
+      await expect(status).toContainText("Approved");
+      await expect(row("keep")).toBeVisible();
       const dbName = "sinvocab-v1-" + uid;
       await page.evaluate(async (name) => {
         await new Promise<void>((resolve, reject) => {

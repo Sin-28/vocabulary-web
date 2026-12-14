@@ -1,3 +1,4 @@
+import type { Deck, Word } from "../src/domain";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const url = "http://127.0.0.1:5175/";
@@ -217,4 +218,78 @@ test("D01 semantic boundaries and examples stay with their senses", async ({
     [noun, adj],
     [adj, noun],
   ]);
+});
+
+test("O01 incremental cache, revision invalidation and bounded sync", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const metrics = await page.evaluate(async () => {
+    const modules = [
+      "/src/offline.ts",
+      "/src/cache.ts",
+      "/src/mock.ts",
+      "/src/search.ts",
+    ];
+    const [{ shelf, forget }, { accountCache }, { memory }, { matches }] =
+      await Promise.all(modules.map((path) => import(/* @vite-ignore */ path)));
+    const results = [];
+    for (const size of [1000, 10000, 20000, 50000, 100000]) {
+      const api = memory(size);
+      let decks: Deck[] = [];
+      const stop = api.watch((data: typeof decks) => {
+        decks = data;
+      });
+      const db = accountCache(api.uid, true);
+      const sync = shelf(api.uid, db, new AbortController().signal);
+      sync.enable();
+      const started = performance.now();
+      const rows = await api.page("0", undefined, undefined, 40);
+      await sync.sync(decks, rows, false, false);
+      const initial = performance.now();
+      const more = await api.page("0", rows.at(-1).id, undefined, 40);
+      await sync.sync(decks, more, false, false);
+      const snapshot = await sync.read();
+      const updated = performance.now();
+      const found = snapshot.words.filter((w: Word) =>
+        matches(w, "벗다"),
+      ).length;
+      const searched = performance.now();
+      await sync.sync(
+        decks.map((d) => ({ ...d, rev: d.rev + 1 })),
+        more,
+        false,
+        false,
+      );
+      const changed = (await sync.read()).words.length;
+      await sync.sync([], [], false, false);
+      const revoked = (await sync.read()).words.length;
+      const cleanup = performance.now();
+      await db.clear();
+      forget();
+      stop();
+      results.push({
+        size,
+        initial: initial - started,
+        increment: updated - initial,
+        search: searched - updated,
+        found,
+        changed,
+        revoked,
+        stored: snapshot.words.length,
+        bytes: new Blob([JSON.stringify(snapshot)]).size,
+        cleanup: performance.now() - cleanup,
+      });
+    }
+    return results;
+  });
+  for (const value of metrics) {
+    expect(value).toMatchObject({
+      found: 1,
+      stored: 80,
+      changed: 40,
+      revoked: 0,
+    });
+    console.log("O01", JSON.stringify(value));
+  }
 });
