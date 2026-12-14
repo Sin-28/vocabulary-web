@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-P09 36개 완료 · 52개 검사 통과. 통합 지시 docs/project/RELEASE_P05_P10_KO.txt 기준 P10.01부터 P10까지 진행. git status -sb → scripts/knowledge.sh --check → npm run validate. 운영 변경과 배포는 승인 전이다.
+P10.03 BLOCKED · 2/28. sinvocab 운영 배포와 원격 push·main 병합 승인 범위 대기. [실행 순서](docs/project/P10_HANDOFF_KO.md) · [상태](docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md). codex/p05-vocabulary 후보 02ef1c3, 2026-12-14 21:53 KST 52/52. git status -sb → scripts/knowledge.sh --check → npm run validate. 기존 로컬 디자인 스킬 변경은 유지했다. 그래프 갱신 후 무결성 확인. 통합 목표 P10, P11 미착수.
 
 ## 과거 인계
 

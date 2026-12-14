@@ -71,3 +71,5 @@ P05 COMPLETE 35/35 · 9c70b63 · npm run check 43/43 PASS. DESIGN_REVIEW_PENDING
 ## P09 · 2026-12-14
 
 [검증 결과와 변경 이력](docs/reports/P09_VALIDATION_REPORT_KO.md) · 52/52 PASS.
+
+P10.01–02 · 후보와 대상 확인. 운영 변경 없음.
