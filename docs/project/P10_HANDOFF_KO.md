@@ -1,6 +1,6 @@
 # P10 운영 인계
 
-[검증된 후보](../reports/P09_VALIDATION_REPORT_KO.md) 02ef1c3 · 대상 sinvocab. 통합 지시 §9에 따라 P10.03 운영 권한 확인 전 외부 변경 금지. P11 미착수.
+[검증된 후보](../reports/P09_VALIDATION_REPORT_KO.md) 02ef1c3 · 대상 sinvocab. 통합 지시 §9에 따라 2026-12-15 운영 배포·push·검증 후 main 병합 승인을 받았다. 1–3은 실행 완료. 현재는 [수정 배포 기록](../reports/P10_PRODUCTION_RELEASE_REPORT_KO.md)의 P10.13부터 재개한다. P11 미착수.
 
 1. git status -sb, scripts/knowledge.sh --check, npm run validate. CLI 대상·활성 Web App·Spark·Google 승인 도메인과 운영 릴리스의 변동을 재확인한다. 승인된 정확한 후보로 node scripts/release-build.mjs 후 node scripts/verify-release.mjs. 일반 빌드를 사이에 실행하면 dist가 바뀐다.
 2. 운영 Rules는 2026-12-14T11:59:39.372105Z 기본 거부판 SHA256 ecf30f940747dcc3c5ba4993093e9a11ac9fc5df7e14b2a1512d2446923d84eb였다. 직전 ruleset 참조를 안전한 관리 환경에 보존한다. 후보 Rules f499e534c1d024a181df8527ea249be734a4bb5d96ee657922cddc3f2741a944, 색인 11b41c86b21d08079e7504f41ec1731d5c16650c36f16a511f968149bea2f4f3.

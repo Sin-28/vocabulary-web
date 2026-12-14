@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-P10.03 BLOCKED · 2/28. sinvocab 운영 배포와 원격 push·main 병합 승인 범위 대기. [실행 순서](docs/project/P10_HANDOFF_KO.md) · [상태](docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md). codex/p05-vocabulary 후보 02ef1c3, 2026-12-14 21:53 KST 52/52. git status -sb → scripts/knowledge.sh --check → npm run validate. 기존 로컬 디자인 스킬 변경은 유지했다. 그래프 갱신 후 무결성 확인. 통합 목표 P10, P11 미착수.
+P10.13 BLOCKED · 15/28 완료. [운영](https://sinvocab.web.app)과 GitHub main에 16e37d0 반영. 배포·푸시·병합 승인 완료. [검증 및 복구](docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md) · 2026-12-15 01:48 KST 52/52, 운영 9/9. git status -sb → scripts/knowledge.sh --check → npm run validate. 소유자 로그인과 본인 UID 대조 후 관리자 지정·운영 스모크 검증을 이어간다. 최초 신청자 자동 승인 금지. 스킬 작업 트리 변경 유지. P11 미착수.
 
 ## 과거 인계
 

@@ -2,11 +2,12 @@
   "projectName": "SinVocab",
   "projectVersion": "0.1.0",
   "currentPhase": "P10",
-  "currentSubphase": "P10.03",
+  "currentSubphase": "P10.13",
   "phaseStatus": "BLOCKED",
-  "completedTasks": ["P10.01", "P10.02"],
-  "inProgressTasks": [],
-  "pendingTasks": [
+  "completedTasks": [
+    "P10.01",
+    "P10.02",
+    "P10.03",
     "P10.04",
     "P10.05",
     "P10.06",
@@ -16,7 +17,12 @@
     "P10.10",
     "P10.11",
     "P10.12",
-    "P10.13",
+    "P10.23",
+    "P10.24",
+    "P10.25"
+  ],
+  "inProgressTasks": [],
+  "pendingTasks": [
     "P10.14",
     "P10.15",
     "P10.16",
@@ -26,14 +32,11 @@
     "P10.20",
     "P10.21",
     "P10.22",
-    "P10.23",
-    "P10.24",
-    "P10.25",
     "P10.26",
     "P10.27",
     "P10.28"
   ],
-  "blockedTasks": ["P10.03"],
+  "blockedTasks": ["P10.13"],
   "validationStatus": "BLOCKED",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
@@ -52,15 +55,12 @@
     "Trusted offline access under seven days",
     "R05 local Graphify workflow · docs/reports/GRAPHIFY.md",
     "P04 · demo Auth and Firestore, shared memory only, optional trusted tab session · docs/architecture/P02.md",
-    "ADR-009 independent deck words, four fields, atomic counts"
+    "ADR-009 independent deck words, four fields, atomic counts",
+    "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab"
   ],
-  "lastSuccessfulTest": "2026-12-14 npm run check 52/52 · demo isolated ports · docs/reports/P09_VALIDATION_REPORT_KO.md",
-  "lastVerifiedCommit": "02ef1c32920efb13cc0079349f2c04b746c711b7",
-  "requiredUserActions": [
-    "sinvocab 운영 Rules·색인·Hosting 배포 승인",
-    "원격 브랜치 push와 main 병합 범위 확인",
-    "배포 후 소유자 Google 로그인 및 최초 관리자 UID 확인"
-  ],
-  "nextRecommendedAction": "P10.03 DEPLOYMENT_AUTHORIZATION_PENDING · docs/project/P10_HANDOFF_KO.md · docs/project/RELEASE_P05_P10_KO.txt · codex/p05-vocabulary",
-  "lastUpdated": "2026-12-14T12:54:31.442Z"
+  "lastSuccessfulTest": "2026-12-15 KST npm run check 52/52, HTTPS 9/9, Rules match, indexes READY 5/5, offline lock PASS",
+  "lastVerifiedCommit": "16e37d0be5c6e1569a3bb6df30dec1985b50196a",
+  "requiredUserActions": ["소유자 Google 로그인 후 본인 UID 확인"],
+  "nextRecommendedAction": "P10.13 PRODUCTION_VERIFICATION_PENDING · 최초 관리자 계정 대조 · docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md",
+  "lastUpdated": "2026-12-14T16:49:21.892Z"
 }

@@ -108,3 +108,5 @@ O01 R02–04 N01 → tests/session.browser.ts의 저장 동의·미동의·재�
 [후보 검증](../reports/P09_VALIDATION_REPORT_KO.md) · D01–02 재시도 및 저장은 tests/prototype.spec.ts, O01 업데이트는 scripts/verify-release.mjs, R02 빌드 격리는 scripts/release-build.mjs에 연결한다.
 
 P10 R01–05 운영 검증은 [출시 현황](../reports/P10_PRODUCTION_RELEASE_REPORT_KO.md)에서 별도 추적한다.
+
+P10 O01·R01–04 → scripts/verify-release.mjs 및 [운영 검증](../reports/P10_PRODUCTION_RELEASE_REPORT_KO.md). 인증 이후 항목은 별도 미검증이다.

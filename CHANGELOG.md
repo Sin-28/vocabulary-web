@@ -73,3 +73,7 @@ P05 COMPLETE 35/35 · 9c70b63 · npm run check 43/43 PASS. DESIGN_REVIEW_PENDING
 [검증 결과와 변경 이력](docs/reports/P09_VALIDATION_REPORT_KO.md) · 52/52 PASS.
 
 P10.01–02 · 후보와 대상 확인. 운영 변경 없음.
+
+## 2026-12-15 · P10
+
+운영 Rules·색인·Hosting 배포, 잘못된 온라인 신호 대응과 재검사, GitHub main 병합. 최초 관리자 확인 대기.
