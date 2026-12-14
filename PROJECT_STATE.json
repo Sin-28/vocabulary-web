@@ -60,7 +60,7 @@
     "P04 · demo Auth and Firestore, shared memory only, optional trusted tab session · docs/architecture/P02.md"
   ],
   "lastSuccessfulTest": "2026-12-14 15:25 KST npm run check 42/42 · Graphify 125 inputs OK",
-  "lastVerifiedCommit": "521f004a7f033f1d06de4d84a27fdc1349b7f709",
+  "lastVerifiedCommit": "c1eb0601d70c6aa86ae4fed2ea2288f6acb62f42",
   "requiredUserActions": [
     "Explicitly authorize GitHub push of codex/p04-foundation after automatic approval rejection"
   ],
