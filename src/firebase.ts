@@ -37,7 +37,13 @@ function init({ options, emulator }: Settings) {
         : inMemoryPersistence,
     popupRedirectResolver: browserPopupRedirectResolver,
   });
-  const db = initializeFirestore(app, { localCache: memoryLocalCache() });
+  // Safari repeatedly timed out waiting for streamed permission snapshots.
+  // Close each response after data arrives. Other browsers retain SDK detection.
+  const safari = /Version\/.*Safari\//.test(navigator.userAgent);
+  const db = initializeFirestore(app, {
+    localCache: memoryLocalCache(),
+    ...(safari ? { experimentalForceLongPolling: true } : {}),
+  });
   if (import.meta.env.DEV && emulator) {
     connectAuthEmulator(auth, "http://127.0.0.1:9099", {
       disableWarnings: true,

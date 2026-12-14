@@ -283,7 +283,12 @@ test("C03 administrator and two verified accounts share then revoke", async ({
     firestore: { host: "127.0.0.1", port: 8080 },
   });
   const contexts = await Promise.all([
-    browser.newContext({ baseURL: baseURL! }),
+    // Exercise the Safari transport selection in one of the two clients.
+    browser.newContext({
+      baseURL: baseURL!,
+      userAgent:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+    }),
     browser.newContext({ baseURL: baseURL! }),
   ]);
   try {
