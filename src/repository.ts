@@ -56,7 +56,7 @@ export function repository(db: Firestore, signal: AbortSignal) {
   };
   return {
     ...reader,
-    async register(uid: string) {
+    async register(uid: string, email?: string) {
       check();
       const ref = doc(db, "requests", id.parse(uid));
       await runTransaction(
@@ -64,7 +64,8 @@ export function repository(db: Firestore, signal: AbortSignal) {
         async (tx) => {
           const existing = await tx.get(ref);
           check();
-          if (!existing.exists()) tx.set(ref, { state: "pending" });
+          if (!existing.exists())
+            tx.set(ref, { state: "pending", ...(email ? { email } : {}) });
           else decode("requests", existing.data());
         },
         { maxAttempts: 2 },

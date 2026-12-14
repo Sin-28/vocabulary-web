@@ -94,3 +94,7 @@ R03 / W01 · [UI 검증 44/44](../reports/UI_REFRESH_KO.md) · tests/prototype.s
 ## P06 검증 연결
 
 S01–02 TC-022–028은 tests/prototype.spec.ts의 저장 단어 검색·이동·페이지와 tests/contracts.mjs의 권한 경계로 확인한다. TC-024의 다른 소속 검색은 전체 범위 선택 시 적용한다. D01–02 TC-057–058은 합성 실패·후보 선택·뜻 순서 반전, 별도 poc/release-probe.mjs와 Rules의 origin 검증에 연결한다. [증거와 한계](../reports/P06_VALIDATION_REPORT_KO.md)
+
+## P07 검증 연결
+
+R01·R04·C03·W04의 관리자·구성원 경계는 tests/contracts.mjs, 별도 두 계정의 역할 전환과 철회는 tests/session.browser.ts에서 검증한다. [검증 보고](../reports/P07_VALIDATION_REPORT_KO.md)

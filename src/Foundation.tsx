@@ -1,3 +1,4 @@
+import { Administration } from "./Community";
 import { Brand, Icon } from "./ui";
 import { Workspace } from "./Workspace";
 import { useState, useEffect, useRef } from "react";
@@ -121,11 +122,21 @@ export function Foundation({
               </nav>
             )}
             {route === "admin" ? (
-              <h1>{t("admin")}</h1>
+              <>
+                <h1>{t("admin")}</h1>
+                {state.sharing && (
+                  <Administration
+                    api={state.sharing}
+                    en={en}
+                    key={state.sharing.uid}
+                  />
+                )}
+              </>
             ) : (
               state.library && (
                 <Workspace
                   api={state.library}
+                  sharing={state.sharing}
                   en={en}
                   key={state.library.uid + ":" + home}
                 />

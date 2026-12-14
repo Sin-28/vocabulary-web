@@ -15,12 +15,29 @@ service cloud.firestore {
     return resource.data.deleted == false && d.rev is int && d.rev == resource.data.rev + 1 &&
       d.updatedAt == request.time && d.diff(resource.data).affectedKeys().hasOnly(fields);
   }
-  match /approvals/{uid} { allow get: if self(uid); }
+  function admin(){
+    return approved() && get(/databases/$(db)/documents/admins/$(request.auth.uid)).data.enabled==true;
+  }
+  function verified(address){
+    return request.auth.token.email_verified==true && request.auth.token.email.lower()==address;
+  }
+  match /approvals/{person} {
+    allow get: if self(person) || admin();
+    allow create,update: if !self(person) && admin() &&
+      exists(/databases/$(db)/documents/requests/$(person)) &&
+      !exists(/databases/$(db)/documents/admins/$(person)) &&
+      request.resource.data.keys().hasOnly(['state','decidedAt']) &&
+      request.resource.data.decidedAt==request.time &&
+      request.resource.data.state in ['approved','rejected','revoked','suspended'];
+  }
   match /admins/{uid} { allow get: if self(uid) && approved(); }
   match /requests/{uid} {
-    allow get: if self(uid);
+    allow get: if self(uid) || admin();
+    allow list: if page() && admin();
     allow create: if self(uid) && !exists(/databases/$(db)/documents/approvals/$(uid)) &&
-      request.resource.data == {'state':'pending'};
+      (request.resource.data == {'state':'pending'} ||
+        (request.resource.data.keys().hasOnly(['state','email']) && request.resource.data.state=='pending' &&
+        verified(request.resource.data.email)));
   }
   match /users/{uid} {
     function settings(d) {
@@ -40,11 +57,48 @@ service cloud.firestore {
     return d.name is string && d.name.size()<=80 && d.name.matches('.*[^\\s].*') &&
       d.description is string && d.description.size()<=500;
   }
+  match /invites/{key}{
+    function owns(d){return book(d.deck).owner==uid();}
+    allow get: if approved() && (verified(resource.data.email) || owns(resource.data));
+    allow list: if approved() && request.query.limit<=50 &&
+      (verified(resource.data.email) || owns(resource.data));
+    allow create: if approved() && validInvite(request.resource.data);
+    function validInvite(d){
+      let b=book(d.deck);
+      return b.owner==uid() && !b.closing && !b.deleted &&
+        d.keys().hasOnly(['email','deck','name','role','createdAt']) &&
+        key==d.deck+':'+d.email && d.email.size()<=254 && d.email.matches('[^/@ ]+@[^/@ ]+') &&
+        d.email==d.email.lower() && d.name==b.name &&
+        d.createdAt==request.time && d.role in ['Editor','Viewer'];
+    }
+    allow delete: if approved() && (verified(resource.data.email) || owns(resource.data));
+  }
   match /decks/{k}{
     function createDeck(d){
       return fresh(d) && title(d) && d.owner==uid() && d.readers==[uid()] && d.editors==[] &&
         d.count==0 && d.last=='' && d.lastRev==0 && d.closing==false &&
         d.keys().hasOnly(['owner','readers','editors','name','description','count','closing','last','lastRev','rev','updatedAt','createdAt','deleted']);
+    }
+    function accept(b,d){
+      let email=request.auth.token.email.lower();
+      let key=k+':'+email;
+      let path=/databases/$(db)/documents/invites/$(key);
+      let invite=get(path).data;
+      return verified(email) && invite.deck==k && invite.email==email && !existsAfter(path) &&
+        d.readers==b.readers.concat([uid()]) &&
+        d.editors==(invite.role=='Editor'?b.editors.concat([uid()]):b.editors);
+    }
+    function members(d){
+      let b=resource.data;
+      return !b.closing && next(d,['readers','editors','rev','updatedAt']) &&
+        d.readers is list && d.editors is list && d.readers.size()<=50 &&
+        d.readers.size()==d.readers.toSet().size() && d.editors.size()==d.editors.toSet().size() &&
+        (b.owner==uid()
+          ? d.readers.hasOnly(b.readers) && b.owner in d.readers &&
+            d.editors.hasOnly(d.readers) && !(b.owner in d.editors)
+          : (uid() in b.readers
+            ? d.readers==b.readers.removeAll([uid()]) && d.editors==b.editors.removeAll([uid()])
+            : accept(b,d)));
     }
     function manage(d){
       let b=resource.data;
@@ -67,7 +121,9 @@ service cloud.firestore {
     allow get: if approved() && reader(resource.data);
     allow list: if approved() && page() && uid() in resource.data.readers && resource.data.deleted==false;
     allow create: if approved() && createDeck(request.resource.data);
-    allow update: if approved() && (manage(request.resource.data) || countChange(request.resource.data));
+    allow update: if approved() && (request.resource.data.diff(resource.data).affectedKeys().hasAny(['readers','editors'])
+      ? members(request.resource.data)
+      : (manage(request.resource.data) || countChange(request.resource.data)));
   }
   match /words/{w}{
     function sense(x){

@@ -1,3 +1,4 @@
+import { sharing } from "../src/sharing.ts";
 import { library } from "../src/library.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -404,6 +405,64 @@ test("R04 C03 W04 contracts", async (t) => {
     await assertFails(lib(editor).commit({ type: "remove", old }));
     await seed({ [deck]: current });
   });
+  await t.test(
+    "R04 C03 verified invite, roles, revocation and admin isolation",
+    async () => {
+      const email = "reader" + "@" + "example.invalid";
+      const person = { uid: "guest", state: "pending" };
+      await seed({
+        "requests/guest": { state: "pending", email },
+        [deck]: team,
+      });
+      const account = (name, verified = true) =>
+        env
+          .authenticatedContext(name, { email, email_verified: verified })
+          .firestore();
+      const guest = account("guest");
+      const access = (client, name) =>
+        sharing(client, name, email, new globalThis.AbortController().signal);
+      const service = access(db("admin"), "admin");
+      const host = access(owner, "owner");
+      const reader = access(guest, "guest");
+      await assertFails(host.decide(person, "approved"));
+      await service.decide(person, "approved");
+      assert.ok(
+        (await service.people()).some(
+          (x) => x.uid === "guest" && x.state === "approved",
+        ),
+      );
+      const offer = { deck: "team", email, role: "Viewer", name: "Team" };
+      const book = { ...team, id: "team" };
+      await host.invite(book, email, "Viewer");
+      await assertFails(getDoc(doc(guest, deck)));
+      await assertFails(
+        access(account("guest", false), "guest").respond(offer, true),
+      );
+      await assertFails(
+        updateDoc(doc(guest, deck), {
+          readers: [...team.readers, "guest"],
+          updatedAt: serverTimestamp(),
+          rev: 2,
+        }),
+      );
+      await reader.respond(offer, true);
+      const latest = async () => ({
+        ...(await getDoc(doc(owner, deck))).data(),
+        id: "team",
+      });
+      await assertFails(edit(guest, { term: "Other", normalized: "other" }));
+      await host.member(await latest(), "guest", "Editor");
+      assert.ok((await latest()).editors.includes("guest"));
+      await reader.member(await latest(), "guest", "remove");
+      await assertFails(getDoc(doc(guest, deck)));
+      await host.invite(book, email, "Viewer");
+      await host.respond(offer, false);
+      await assert.rejects(reader.respond(offer, true));
+      await service.decide({ ...person, state: "approved" }, "suspended");
+      await assertFails(getDoc(doc(guest, deck)));
+      await seed({ [deck]: team });
+    },
+  );
   await t.test("membership and approval revoked", async () => {
     await seed({
       [deck]: { ...team, readers: ["owner"], editors: [] },

@@ -257,3 +257,95 @@ test("O01 R04 IDB isolation, expiry, blocked account and shared device", async (
   });
   expect(result).toEqual([true, true, true, true, true, true]);
 });
+
+test("C03 administrator and two verified accounts share then revoke", async ({
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(60000);
+  const env = await initializeTestEnvironment({
+    projectId: "demo-vocabulary",
+    firestore: { host: "127.0.0.1", port: 8080 },
+  });
+  const contexts = await Promise.all([
+    browser.newContext({ baseURL: baseURL! }),
+    browser.newContext({ baseURL: baseURL! }),
+  ]);
+  try {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      const seen = new Set(
+        (await getDocs(collection(db, "requests"))).docs.map((x) => x.id),
+      );
+      async function account(index: number) {
+        const context = contexts[index]!;
+        context.setDefaultTimeout(5000);
+        await context.route(/^https?:\/\/(?!127\.0\.0\.1:)/, (r) =>
+          new URL(r.request().url()).hostname === "apis.google.com" &&
+          r.request().resourceType() === "script"
+            ? r.continue()
+            : r.abort(),
+        );
+        const page = await context.newPage();
+        await page.goto("/");
+        const popup = context.waitForEvent("page");
+        await page.getByText("Google로 로그인").click();
+        const p = await popup;
+        await p.getByText(/Add new account/i).click();
+        await p.getByText(/Auto-generate/i).click();
+        await p
+          .getByText(/Sign in with Google/i)
+          .last()
+          .click();
+        await expect(page.getByRole("status")).toContainText("승인 대기");
+        const user = (await getDocs(collection(db, "requests"))).docs.find(
+          (x) => !seen.has(x.id),
+        )!;
+        seen.add(user.id);
+        return { page, user };
+      }
+      const { page: owner, user } = await account(0);
+      await setDoc(doc(db, "admins", user.id), { enabled: true });
+      await setDoc(doc(db, "approvals", user.id), { state: "approved" });
+      const { page: guest, user: other } = await account(1);
+      const email = other.data().email;
+      expect(typeof email).toBe("string");
+      await owner.getByText("서비스 관리", { exact: true }).click();
+      await owner.getByText("승인 요청 조회").click();
+      owner.on("dialog", (d) => d.accept());
+      await owner
+        .locator("article")
+        .filter({ hasText: email })
+        .getByRole("button", { name: "승인", exact: true })
+        .click();
+      await expect(guest.locator("h1")).toHaveText("전체 단어");
+      await owner.getByRole("link", { name: "전체 단어" }).click();
+      await owner.getByText("단어장 만들기", { exact: true }).click();
+      await owner.getByLabel("이름", { exact: true }).fill("Shared");
+      await owner.getByText("저장", { exact: true }).click();
+      await owner
+        .getByRole("combobox", { name: "단어장", exact: true })
+        .selectOption({ label: "개인 · Shared (0)" });
+      await owner.locator(".community summary").click();
+      await owner.getByLabel("초대할 Google 이메일").fill(email);
+      await owner.getByRole("button", { name: "초대", exact: true }).click();
+      await guest.locator(".community summary").click();
+      await guest.getByText("수락", { exact: true }).click();
+      await guest
+        .getByRole("combobox", { name: "단어장", exact: true })
+        .selectOption({ label: "공동 · Shared (0)" });
+      await expect(guest.getByText("단어 추가", { exact: true })).toHaveCount(
+        0,
+      );
+      await owner.getByText("편집자 전환").click();
+      await expect(guest.getByText("단어 추가", { exact: true })).toBeVisible();
+      await owner.getByText("구성원 제외").click();
+      await expect(
+        guest.getByText("삭제되었거나 접근 권한이 없습니다."),
+      ).toBeVisible();
+    });
+  } finally {
+    await Promise.all(contexts.map((c) => c.close()));
+    await env.cleanup();
+  }
+});

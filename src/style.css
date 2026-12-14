@@ -214,7 +214,7 @@ summary {
 details {
   position: relative;
 }
-details button {
+header details button {
   position: absolute;
   right: 0;
   top: calc(100% + 5px);
@@ -669,4 +669,19 @@ fieldset textarea {
 .book-tools input[type="search"] {
   flex: 1 1 12rem;
   min-width: 0;
+}
+.community {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.community summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+}
+.community form {
+  display: grid;
+  gap: 0.75rem;
+}
+.community button {
+  margin: 0.25rem;
 }

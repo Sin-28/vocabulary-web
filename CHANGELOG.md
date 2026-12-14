@@ -59,3 +59,7 @@ P05 COMPLETE 35/35 · 9c70b63 · npm run check 43/43 PASS. DESIGN_REVIEW_PENDING
 ## P06 · 2026-12-14
 
 세 공급원 조회와 후보 검토, 저장 단어 부분 검색·정렬 및 소속 이동, 출처 보존과 검증을 추가했다. 통합 실행 목표는 P10이다.
+
+## P07 · 2026-12-14
+
+[검증 결과와 변경 이력](docs/reports/P07_VALIDATION_REPORT_KO.md) · 49/49 PASS.

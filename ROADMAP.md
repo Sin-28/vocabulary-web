@@ -30,3 +30,5 @@ P04 COMPLETE · 30/30. Firebase 기반의 [검사 범위](docs/reports/P04_VALID
 P05 COMPLETE · 35/35. [검증](docs/reports/P05_VALIDATION_REPORT_KO.md) · [P06 인계](docs/project/P06_HANDOFF_KO.md). P06 진행 중 · P10까지 통합 실행.
 
 P06 39/39 · [사전·검색 검증](docs/reports/P06_VALIDATION_REPORT_KO.md) 및 [P07 인계](docs/project/P07_HANDOFF_KO.md).
+
+P07 36/36 · [검증](docs/reports/P07_VALIDATION_REPORT_KO.md) · [P08 인계](docs/project/P08_HANDOFF_KO.md).

@@ -35,7 +35,10 @@ export const schemas = {
     locale: z.enum(["ko", "en"]),
     theme: z.enum(["light", "dark"]),
   }),
-  requests: z.strictObject({ state: z.literal("pending") }),
+  requests: z.strictObject({
+    state: z.literal("pending"),
+    email: z.string().max(254).optional(),
+  }),
   approvals: z.strictObject({
     state: z.enum(["approved", "rejected", "revoked", "suspended"]),
     decidedAt: time.optional(),

@@ -1,3 +1,4 @@
+import { sharing, type Sharing } from "./sharing";
 import { library } from "./library";
 import { initializeApp, setLogLevel } from "firebase/app";
 import {
@@ -52,6 +53,7 @@ export type Session = {
   status: Status;
   signed: boolean;
   admin?: boolean;
+  sharing?: Sharing;
   profile?: RecordOf<"users">;
   connection?: Status;
 };
@@ -98,6 +100,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
       await clearing;
       if (signal.aborted) return;
       const uid = id.parse(user.uid);
+      const email = user.emailVerified ? (user.email?.toLowerCase() ?? "") : "";
       cache = accountCache(uid);
       let registering = false,
         revision = 0;
@@ -137,7 +140,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
           if (!registering) {
             registering = true;
             repo
-              .register(uid)
+              .register(uid, email)
               .then(() => {
                 if (!signal.aborted && revision === current) {
                   clearTimeout(timer);
@@ -168,6 +171,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
             clearTimeout(timer);
             show("approved", {
               library: library(db, uid, signal),
+              sharing: sharing(db, uid, email, signal),
               profile,
               admin: admin?.enabled === true,
               connection: "online",

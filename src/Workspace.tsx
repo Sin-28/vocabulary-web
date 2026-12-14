@@ -1,3 +1,4 @@
+import { Community } from "./Community";
 import { Dictionary, Credit } from "./LookupPanel";
 import { browse, matches, type Sort } from "./search";
 import { searchKey } from "./model";
@@ -85,7 +86,15 @@ function Row({
     </article>
   );
 }
-export function Workspace({ api, en }: { api: Library; en: boolean }) {
+export function Workspace({
+  api,
+  en,
+  sharing,
+}: {
+  sharing?: import("./sharing").Sharing | undefined;
+  api: Library;
+  en: boolean;
+}) {
   const [dictionary, visit] = useState(false);
   const [term, setTerm] = useState("");
   const [books, list] = useState<Deck[]>();
@@ -341,6 +350,14 @@ export function Workspace({ api, en }: { api: Library; en: boolean }) {
               </select>
             </div>
           </div>
+          {sharing && !book?.closing && (
+            <Community
+              api={sharing}
+              en={en}
+              key={book?.id ?? ""}
+              {...(book ? { book } : {})}
+            />
+          )}{" "}
           {selected && !book && (
             <p>
               {t(
