@@ -110,6 +110,7 @@ test("R04 C03 W04 contracts", async (t) => {
       { ipa: "x" },
       { rev: 4 },
       { senses: [] },
+      { senses: [{ ko: "뜻", origin: "https://example.org" }] },
       { senses: [{ ko: "English" }] },
       { senses: [{ ko: "뜻", example: 1 }] },
       { updatedAt: 1 },
@@ -252,6 +253,7 @@ test("R04 C03 W04 contracts", async (t) => {
           ko: "뜻" + i,
           pos: "verb",
           example: "Set it.",
+          origin: "en-123",
         })),
       };
       const save = { type: "save", deck: "team", id: "many", data };

@@ -153,6 +153,35 @@ export function library(
   return {
     uid,
     page,
+    async sorted(k, sort, size) {
+      const direction = sort === "za" || sort === "new" ? "desc" : "asc";
+      const field = sort === "az" || sort === "za" ? "normalized" : "createdAt";
+      let cursor:
+        import("firebase/firestore").QueryDocumentSnapshot | undefined;
+      async function next(): Promise<import("./domain").SortedPage> {
+        check();
+        const result = await getDocsFromServer(
+          query(
+            collection(db, "words"),
+            where("deck", "==", id.parse(k)),
+            orderBy(field, direction),
+            orderBy(documentId(), direction),
+            ...(cursor ? [startAfter(cursor)] : []),
+            limit(size),
+          ),
+        );
+        check();
+        cursor = result.docs.at(-1);
+        return {
+          rows: result.docs.map((x) => ({
+            ...converter("words").fromFirestore(x)!,
+            id: id.parse(x.id),
+          })),
+          next,
+        };
+      }
+      return next();
+    },
     watch(next, error) {
       check();
       // Listen only to the signed-in user's deck directory. Rebuild subsequent

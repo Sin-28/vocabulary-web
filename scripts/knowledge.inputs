@@ -92,7 +92,9 @@ tests/security.mjs
 tests/status.test.ts
 tsconfig.json
 vitest.config.ts
+docs/reports/DESIGN_SKILLS_KO.md
 docs/reports/GRAPHIFY.md
+docs/reports/UI_REFRESH_KO.md
 scripts/knowledge.py
 scripts/knowledge.sh
 src/Editor.tsx
@@ -129,3 +131,10 @@ firestore.indexes.json
 docs/decisions/ADR-009.md
 docs/project/P06_HANDOFF_KO.md
 docs/reports/P05_VALIDATION_REPORT_KO.md
+docs/project/RELEASE_P05_P10_KO.txt
+docs/project/P07_HANDOFF_KO.md
+docs/reports/P06_VALIDATION_REPORT_KO.md
+poc/release-probe.mjs
+src/LookupPanel.tsx
+src/dictionary.ts
+src/search.ts

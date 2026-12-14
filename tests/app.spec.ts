@@ -25,7 +25,7 @@ test("R03 production shell locks without config and caches static files only", a
   await expect(page.getByRole("button")).toHaveCount(0);
   const paths = await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
-    return (await (await caches.open("sin-shell-1")).keys()).map(
+    return (await (await caches.open("sin-shell-2")).keys()).map(
       (r) => new URL(r.url).pathname,
     );
   });

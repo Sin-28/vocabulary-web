@@ -9,7 +9,13 @@ export type Action =
   | { type: "save"; old?: Word; data: Draft; deck: string; id: string }
   | { type: "move" | "copy"; old: Word; deck: string; id: string }
   | { type: "remove"; old: Word };
+export type SortedPage = { rows: Word[]; next: () => Promise<SortedPage> };
 export interface Library {
+  sorted(
+    deck: string,
+    sort: import("./search").Sort,
+    size: number,
+  ): Promise<SortedPage>;
   uid: string;
   watch(next: (decks: Deck[]) => void, error: (e: unknown) => void): () => void;
   page(

@@ -1,0 +1,2769 @@
+SinVocab Development Project
+
+Integrated Production Release Master Prompt
+
+Phase 05–10
+
+⸻
+
+0. MASTER EXECUTION DIRECTIVE
+
+0.1 Project Information
+
+* Project Name: SinVocab
+* Repository: https://github.com/Sin-28/vocabulary-web
+* Baseline Branch: codex/p04-foundation
+* Previously Verified Commit: 7112a33d46ff1fae791dbc6ee81ba8b7e09b0a78
+* Starting Phase: P05 또는 실제 저장소에서 확인한 최초 미완료 Phase
+* Target Phase: P10
+* Final Objective: Production Release
+* Operating Budget: 0 KRW/month
+* Infrastructure: Firebase Spark
+* Execution Mode: Autonomous Multi-phase Execution
+
+0.2 Execution Objective
+
+이번 작업의 목표는 단순한 기능 개발이나 프로토타입 완성이 아니다.
+
+SinVocab의 핵심 제품 기능을 완성하고, 전체 시스템을 검증한 후 실제 사용 가능한 정식 웹 서비스로 출시하는 것이다.
+
+다음 Phase를 순차적으로 수행한다.
+
+Phase	Objective
+P05	Vocabulary & Data Management
+P06	Dictionary Automation & Search
+P07	Collaboration & Authorization
+P08	Offline & PWA
+P09	Integration & Release Validation
+P10	Production Release
+
+각 Phase의 완료 조건을 충족하면 별도의 사용자 승인이나 새로운 Master Prompt를 기다리지 않고 다음 Phase로 진행한다.
+
+단, 외부 서비스 권한, 운영 환경 변경 및 배포에 관한 승인 정책은 반드시 준수한다.
+
+P10 완료 전까지 가능한 모든 독립적인 개발 및 검증 작업을 연속적으로 수행한다.
+
+P11 이후의 안정화 및 학습 기능은 이번 실행 범위에 포함하지 않는다.
+
+0.3 Existing Development State
+
+이전에 확인된 상태:
+
+* P00 COMPLETE
+* P01 COMPLETE
+* P02 COMPLETE
+* P03 Technical Implementation COMPLETE
+* P04 COMPLETE
+* P04 Subphases: 30/30
+* P04 Tests: 42/42 PASS
+* Graphifyy: Connected
+* Existing Project Graph: Available
+* Existing Agent Skills: Available
+
+실제 작업 시작 시 저장소의 최신 상태를 확인한다.
+
+P05가 이미 일부 또는 전부 진행된 경우 완료된 작업을 반복하지 않는다.
+
+기존 사용자 변경 사항을 보존한다.
+
+과거 검증 결과를 현재 검증 결과로 간주하지 않는다.
+
+0.4 Firebase Preparation
+
+프로젝트 소유자는 Firebase 프로젝트 준비 및 로컬 Firebase CLI 인증을 완료했다고 전달했다.
+
+다음 사항을 실제 환경에서 확인한다.
+
+* Firebase CLI availability
+* Firebase CLI authentication
+* Accessible Firebase projects
+* Intended SinVocab Project ID
+* Registered Firebase Web App
+* Firebase Spark plan
+* Google Authentication configuration
+* Cloud Firestore availability
+* Firestore region
+* Hosting availability
+
+Firebase CLI 인증 완료를 근거로 모든 운영 권한 및 배포 승인이 자동으로 부여되었다고 판단하지 않는다.
+
+대상 프로젝트가 불명확하면 임의로 선택하지 않는다.
+
+필요한 경우 프로젝트 ID 및 운영 배포 승인을 한 번에 요청한다.
+
+인증 정보, OAuth 토큰, 비밀번호, 서비스 계정 비공개 키 및 개인 이메일을 공개 저장소에 기록하지 않는다.
+
+⸻
+
+1. NON-NEGOTIABLE PROJECT CONSTRAINTS
+
+1.1 Zero-cost Operation
+
+SinVocab은 소규모 사용자를 대상으로 하는 완전 무료 웹 서비스다.
+
+다음 조건을 유지한다.
+
+* Firebase Spark
+* Firebase Hosting
+* Firebase Authentication
+* Cloud Firestore
+* GitHub
+* Free Dictionary APIs
+* Client-side application
+* PWA
+* No paid infrastructure
+* No monthly subscription
+* No payment method registration
+
+다음 작업은 금지한다.
+
+* Firebase Blaze 전환
+* 결제 수단 등록
+* 유료 API 사용
+* 유료 데이터베이스 사용
+* 유료 서버 사용
+* 유료 도메인 구매
+* 유료 검색 서비스 도입
+* 유료 번역 API 사용
+* 유료 모니터링 서비스 사용
+* 유료 Cloud Functions 또는 Cloud Run 의존성 추가
+
+무료 할당량 및 서비스 정책은 실제 출시 전에 공식 문서를 통해 재확인한다.
+
+무료 사용량을 초과할 가능성이 있으면 자동으로 유료 서비스로 전환하지 않는다.
+
+기능 제한, 요청 최적화 및 사용자 안내를 우선한다.
+
+1.2 Technology Stack
+
+기존 기술 스택을 우선 유지한다.
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* Lucide Icons
+* React Router
+* Firebase Authentication
+* Cloud Firestore
+* IndexedDB
+* Service Worker
+* PWA
+* GitHub
+* Existing Testing Infrastructure
+* Graphifyy
+
+기존 라이브러리 및 프로젝트 구조를 조사한 후 활용한다.
+
+명확한 기술적 근거 없이 프레임워크, 상태 관리 방식 또는 핵심 라이브러리를 교체하지 않는다.
+
+1.3 Security
+
+다음 원칙을 모든 Phase에 적용한다.
+
+* Default Deny
+* Least Privilege
+* Server-enforced Authorization
+* User Data Isolation
+* Secure Session Handling
+* Explicit User Approval
+* Safe Data Validation
+* Atomic Data Changes Where Required
+* Bounded Retries
+* No Secret Leakage
+* No Production Mock Data
+
+UI에서 버튼을 숨기는 것만으로 접근 권한을 보장하지 않는다.
+
+Firestore Security Rules를 통해 직접 검증한다.
+
+서비스 관리자 권한과 단어장 관리 권한을 분리한다.
+
+서비스 관리자가 다른 사용자의 개인 단어장을 자동으로 읽을 수 있도록 구현하지 않는다.
+
+1.4 Existing Design Preservation
+
+P03 및 P04에서 구현한 기존 디자인 시스템을 유지한다.
+
+이번 작업에서 새로운 디자인 방향을 독자적으로 개발하지 않는다.
+
+기존 디자인의 다음 요소를 활용한다.
+
+* Typography
+* Design Tokens
+* Color System
+* Spacing
+* Layout
+* Navigation
+* Sidebar
+* Forms
+* Buttons
+* Dialogs
+* Icons
+* Responsive Behavior
+* Light/Dark Theme
+
+최신 제품 요구사항에 맞추기 위해 필요한 UI 변경은 허용한다.
+
+불필요한 전면 리디자인은 수행하지 않는다.
+
+다음 요소를 임의로 추가하지 않는다.
+
+* Decorative Dashboard
+* Excessive Cards
+* Gradients
+* Decorative Illustrations
+* Unnecessary Animations
+* Unnecessary Statistics
+* Unrelated Product Features
+
+기존 디자인의 일관성을 우선한다.
+
+사용자의 디자인 유지 요청을 실제 최종 디자인 승인으로 확대 해석하지 않는다.
+
+기존 DESIGN_REVIEW_PENDING 상태는 사실에 맞게 관리한다.
+
+⸻
+
+2. FINAL PRODUCT SPECIFICATION
+
+본 절은 프로젝트 소유자의 최신 요구사항을 정의한다.
+
+기존 Product Specification, ADR, Architecture Documentation, Prototype 및 Phase Handoff와 충돌하는 경우 본 절의 최신 요구사항을 우선한다.
+
+2.1 Vocabulary Word Data
+
+사용자가 관리하는 단어 데이터는 다음 네 가지로 제한한다.
+
+Field	Required
+English Word	Yes
+Korean Meaning	Yes
+Part of Speech	No
+English Example Sentence	No
+
+다중 의미를 지원한다.
+
+각 의미는 다음 구조를 가진다.
+
+* Korean Meaning
+* Optional Part of Speech
+* Optional English Example Sentence
+
+의미별 예문은 최대 하나다.
+
+영어 단어뿐 아니라 숙어, 구동사 및 복합 표현도 등록할 수 있어야 한다.
+
+2.2 Removed Features
+
+다음 기능은 현재 제품 범위에서 완전히 제거한다.
+
+* IPA
+* Phonetic Transcription
+* Pronunciation Audio
+* Audio URL
+* Audio Playback
+* TTS
+* Speech Synthesis
+* Example Sentence Korean Translation
+* Personal Notes
+* Tags
+* Favorites
+* English Definitions
+* Synonyms
+* Antonyms
+* Related Words
+* Shared Word References
+* Word Reference Counts
+* Cross-deck Reference Links
+* Separate Vocabulary Membership Date
+
+다음 기능도 이번 출시 범위에 포함하지 않는다.
+
+* Vocabulary Folders
+* Nested Vocabularies
+* Bulk Word Registration
+* CSV Import
+* Excel Import
+* File Import
+* User Backup/Restore
+* Data Export
+* Public Vocabularies
+* Flashcards
+* Spaced Repetition
+* Examinations
+* Learning Analytics
+
+폐기된 기능을 숨겨진 UI, 비활성 입력란 또는 사용하지 않는 데이터 필드로 남기지 않는다.
+
+역사적 개발 보고서와 폐기된 ADR은 보존할 수 있다.
+
+2.3 System Metadata
+
+사용자에게 제공하는 단어 날짜 정보는 다음 두 가지다.
+
+* createdAt
+* updatedAt
+
+createdAt은 최초 생성일이다.
+
+updatedAt은 마지막 수정일이다.
+
+다음 정보는 기술적으로 필요한 경우 내부 메타데이터로 관리할 수 있다.
+
+* Document ID
+* Vocabulary ID
+* Authorization Scope
+* Ownership
+* Revision
+* Normalized Search Key
+* Required Source Attribution
+* Required License Information
+
+내부 메타데이터를 불필요한 사용자 입력 필드로 확장하지 않는다.
+
+법적으로 사용자에게 표시해야 하는 출처 및 라이선스 정보는 적절한 위치에 표시한다.
+
+2.4 Vocabulary Structure
+
+단어장은 평면 구조로 관리한다.
+
+* Multiple Vocabularies
+* Personal Vocabularies
+* Shared Vocabularies
+* No Folders
+* No Nested Vocabularies
+
+단어장 정보:
+
+* Name
+* Optional Description
+* System-managed Ownership
+* Word Count
+* Creation Information
+* Modification Information
+
+각 단어는 정확히 하나의 단어장에 소속된다.
+
+하나의 단어 데이터를 여러 단어장이 참조하는 구조는 지원하지 않는다.
+
+2.5 Word Registration
+
+단어 등록 방식은 개별 등록이다.
+
+한 번에 하나의 단어 또는 표현을 등록한다.
+
+다음 등록 경로를 지원한다.
+
+1. 직접 입력
+2. 단어 등록 화면에서 사전 조회 후 등록
+3. 별도 사전 검색 페이지에서 단어장에 추가
+
+저장 전 사용자가 데이터를 검토하고 수정할 수 있어야 한다.
+
+사용자의 명시적인 저장 동작이 필요하다.
+
+자동 저장하지 않는다.
+
+2.6 Word Deletion
+
+선택된 단어가 소속된 현재 단어장에서 해당 단어를 삭제한다.
+
+다른 단어장에 존재하는 동일한 철자의 단어 및 독립 복사본에는 영향을 주지 않는다.
+
+참조 해제, 참조 계수 및 전체 단어장 공통 삭제를 구현하지 않는다.
+
+삭제 대상과 단어장을 명확하게 표시한다.
+
+2.7 Word Move
+
+기존 단어를 대상 단어장으로 이동한다.
+
+이동 후 원본 단어장에 해당 단어가 남지 않아야 한다.
+
+* Preserve createdAt
+* Update updatedAt
+* Validate Source Permission
+* Validate Destination Permission
+* Prevent Partial Move
+* Prevent Duplicate Submission
+* Prevent Data Loss
+
+2.8 Independent Word Copy
+
+대상 단어장에 독립적인 새로운 단어를 생성한다.
+
+* New Document ID
+* New createdAt
+* New updatedAt
+* Independent Ownership
+* No Reference Relationship
+
+원본과 복사본의 수정 및 삭제는 서로 영향을 주지 않는다.
+
+필요한 출처 및 라이선스 정보는 함께 보존한다.
+
+2.9 Main Page
+
+로그인 및 서비스 승인 확인 이후 기본 진입 화면은 전체 단어 목록이다.
+
+특정 단어장을 먼저 선택하도록 요구하지 않는다.
+
+사용자가 접근할 수 있는 모든 단어장의 단어를 표시한다.
+
+* Personal Vocabulary Words
+* Authorized Shared Vocabulary Words
+
+권한 없는 단어는 조회하거나 표시하지 않는다.
+
+기본 목록 행:
+
+* English Word
+* Korean Meaning
+* Expand/Collapse Chevron
+
+기본 상태에서는 단어와 뜻만 표시한다.
+
+Chevron을 누르면 해당 행 아래에 다음 정보를 표시한다.
+
+* Part of Speech
+* Meaning
+* English Example Sentence
+
+다중 의미는 의미별로 구분한다.
+
+여러 단어를 동시에 펼칠 수 있다.
+
+별도 상세 페이지로 이동하지 않고 펼치고 접을 수 있어야 한다.
+
+단어장을 선택하면 해당 단어장의 단어만 표시한다.
+
+전체 단어 목록으로 돌아갈 수 있어야 한다.
+
+독립적으로 등록된 동일 철자의 단어는 각각 표시한다.
+
+전체 단어 목록을 구현하기 위해 모든 Firestore 문서를 접속할 때마다 무제한 조회하지 않는다.
+
+페이지네이션, 캐시 및 요청 중복 방지를 적용한다.
+
+2.10 Search
+
+검색 대상:
+
+* English Word
+* Korean Meaning
+
+검색 방식:
+
+* Case-insensitive
+* Partial Match
+* Whitespace Normalization
+* Unicode-aware Normalization
+
+검색 범위:
+
+* All Accessible Words
+* Selected Vocabulary
+
+다른 단어장에서 검색된 결과는 해당 단어장을 확인하고 이동할 수 있어야 한다.
+
+권한 없는 데이터는 검색 결과 및 중복 경고에 포함하지 않는다.
+
+검색은 단어장에 저장된 사용자 데이터 검색과 외부 사전 검색을 명확하게 구분한다.
+
+2.11 Sorting & Filtering
+
+별도 사용자 요구가 없는 경우 다음 설정을 기본값으로 사용한다.
+
+Sorting:
+
+* Alphabetical Ascending
+* Alphabetical Descending
+* Created Date Descending
+* Created Date Ascending
+
+Default:
+
+* Alphabetical Ascending
+
+Filtering:
+
+* Vocabulary
+
+다음 필터는 추가하지 않는다.
+
+* Tags
+* Favorites
+* IPA
+* Part of Speech
+
+등록일 정렬은 createdAt을 사용한다.
+
+2.12 Dictionary Integration
+
+다음 세 가지 사전 API를 활용한다.
+
+1. Free Dictionary API
+2. Korean Wiktionary API
+3. English Wiktionary API
+
+자동 입력 목표:
+
+* English Word
+* Korean Meaning
+* Part of Speech
+* English Example Sentence
+
+IPA 및 발음 음성은 추출하지 않는다.
+
+예문 번역은 추출하거나 자동 생성하지 않는다.
+
+API Key 또는 유료 서비스가 필요한 새로운 공급자를 임의로 추가하지 않는다.
+
+2.13 Standalone Dictionary Page
+
+별도 사전 검색 페이지를 제공한다.
+
+이 요구사항은 기존 별도 사전 페이지 미지원 결정을 대체한다.
+
+기존 Navigation에 사전 검색 페이지 진입점을 추가한다.
+
+다음 기능을 구현한다.
+
+* Dictionary Search Input
+* Search Button
+* Enter-key Search
+* Loading State
+* Search Results
+* Multiple Meanings
+* Part of Speech
+* English Examples
+* Required Source Attribution
+* Add to Vocabulary Button
+
+사전 검색 결과는 기존 디자인 시스템을 사용한다.
+
+별도의 독립적인 디자인 시스템을 만들지 않는다.
+
+Add to Vocabulary 버튼을 누르면 다음 절차를 제공한다.
+
+1. 저장 대상 단어장 선택
+2. 검색 결과 검토
+3. 필요한 의미 선택 및 수정
+4. 품사 및 예문 수정
+5. 중복 경고 확인
+6. 명시적인 저장
+7. 저장 성공 또는 실패 안내
+
+사전 검색만으로 Firestore에 단어를 저장하지 않는다.
+
+2.14 Dictionary Lookup Failure
+
+사전 조회 실패 시 원인을 사용자에게 안내한다.
+
+다음 실패 유형을 구분한다.
+
+* No Dictionary Entry Found
+* Network Error
+* Offline
+* Request Timeout
+* Rate Limit
+* API Server Error
+* Invalid API Response
+* Unsupported Response Structure
+* Partial Result
+* Unknown Error
+
+실패 원인을 확인할 수 없는 경우 임의로 추정하지 않는다.
+
+조회 실패 후 사용자가 다음 동작을 선택할 수 있어야 한다.
+
+* Retry
+* Manual Entry
+
+사용자 의사와 무관하게 수동 입력 화면으로 강제 이동하지 않는다.
+
+사용자가 입력한 검색어 및 기존 입력 데이터를 보존한다.
+
+수동 입력을 선택하면 단어 등록 화면으로 연결하고 필요한 입력값을 유지한다.
+
+일부 API만 성공한 경우 확보된 유효한 결과를 표시한다.
+
+누락된 필드 및 실패한 조회에 대한 안내를 제공한다.
+
+사용자는 부분 결과를 직접 보완하거나 다시 조회할 수 있어야 한다.
+
+무제한 자동 재시도는 금지한다.
+
+2.15 Authentication
+
+* Google Authentication
+* Service Approval Required
+* Initial Service Administrator
+* Approved Users Only
+
+미인증 및 미승인 사용자는 보호된 단어장 데이터에 접근할 수 없다.
+
+최초 서비스 관리자는 프로젝트 소유자가 지정한다.
+
+관리자 계정 정보를 공개 저장소에 하드코딩하지 않는다.
+
+2.16 Collaboration
+
+공동 단어장을 지원한다.
+
+역할:
+
+Role	Permission
+Owner	Vocabulary management, membership management, word management
+Editor	Word reading, creation, modification, deletion
+Viewer	Word reading only
+
+개인 단어장은 소유자만 접근할 수 있다.
+
+공동 단어장은 승인된 구성원만 접근할 수 있다.
+
+공개 단어장은 지원하지 않는다.
+
+초대는 이메일 기반 방식을 기본으로 검토한다.
+
+사용자 이메일 디렉터리를 공개하거나 임의의 이메일을 통한 사용자 정보 열람을 허용하지 않는다.
+
+권한 변경 및 철회는 온라인 상태에서 신속하게 반영한다.
+
+2.17 Offline
+
+오프라인 사용은 읽기 전용이다.
+
+지원:
+
+* Previously Cached Vocabulary Reading
+* Previously Cached Word Reading
+* Expand/Collapse Examples
+* Search
+* Sorting
+* Vocabulary Navigation
+
+미지원:
+
+* Word Creation
+* Word Modification
+* Word Deletion
+* Word Move
+* Word Copy
+* Vocabulary Management
+* Membership Management
+* Dictionary API Lookup
+* New Login
+
+온라인 복귀 후 권한을 재확인하고 데이터를 동기화한다.
+
+로그아웃 시 사용자 로컬 데이터를 제거한다.
+
+공용 기기에서는 영속 사용자 데이터 캐시를 사용하지 않는다.
+
+신뢰 기기의 오프라인 접근 기간은 기존 ADR의 7일 미만 정책을 유지한다.
+
+오프라인 상태에서 원격 권한 철회를 즉시 알 수 없다는 한계를 명확하게 처리한다.
+
+2.18 Language & Theme
+
+기존 구현을 우선 유지한다.
+
+* Korean Interface
+* English Interface
+* Light Theme
+* Dark Theme
+* System Theme
+
+별도 확정 설정이 없는 경우 기본 언어는 한국어, 기본 테마는 시스템 설정으로 한다.
+
+⸻
+
+3. PRE-EXECUTION BASELINE
+
+B00.01 — Repository Verification
+
+다음 사항을 확인한다.
+
+* git status -sb
+* Local Branch
+* Remote Branch
+* Latest Commit
+* Uncommitted User Changes
+* Current Phase
+* Current Subphase
+* Existing Validation Results
+* Graphifyy Status
+
+다음 문서 및 실제 대응 파일을 확인한다.
+
+* AGENTS.md
+* START_HERE_KO.md
+* PROJECT_STATE.json
+* NEXT_TASKS_KO.md
+* ROADMAP.md
+* README.md
+* CHANGELOG.md
+* PRODUCT_SPEC_KO.md
+* REQUIREMENTS_REGISTER.md
+* REQUIREMENTS_TRACEABILITY.md
+* OPEN_QUESTIONS.md
+* DEFINITION_OF_DONE.md
+* HANDOFF_PROTOCOL.md
+* P04_VALIDATION_REPORT_KO.md
+* P05_HANDOFF_KO.md
+* Architecture Documents
+* ADRs
+* Security Documents
+* Capacity Documents
+* Existing Agent Skills
+
+main이 이전 Phase 상태일 수 있으므로 최신 검증된 작업 브랜치를 확인한다.
+
+기존 P04 또는 P05 변경 사항을 손실시키지 않는다.
+
+B00.02 — Baseline Quality Check
+
+현재 환경에서 기존 검사를 실행한다.
+
+* npm run validate
+* npm run check
+* git diff –check
+* Existing Graphifyy Check
+
+기존 실패 및 환경 문제를 구분한다.
+
+iCloud 파일 동기화 등으로 로컬 저장소가 불안정한 경우 기존 프로젝트에서 검증한 복구 절차를 따른다.
+
+B00.03 — Requirements Migration
+
+Section 2의 최신 요구사항을 활성 제품 명세에 반영한다.
+
+다음 상태를 구분한다.
+
+* Retained
+* Modified
+* Removed
+* Deferred
+
+기존 ADR과 충돌하는 경우 새로운 ADR을 작성하거나 기존 ADR의 폐기 및 대체 상태를 명시한다.
+
+과거 보고서를 현재 요구사항처럼 사용하지 않는다.
+
+B00.04 — Execution State
+
+통합 실행 상태를 PROJECT_STATE.json 및 기존 상태 관리 체계에 기록한다.
+
+각 Phase의 다음 정보를 관리한다.
+
+* Status
+* Current Subphase
+* Completed Subphases
+* Pending Subphases
+* Blockers
+* Validation Status
+* Last Verified Commit
+* Required User Actions
+* Next Action
+
+새로운 중복 상태 관리 시스템을 만들지 않는다.
+
+⸻
+
+4. PHASE 05 — VOCABULARY & DATA MANAGEMENT
+
+Objective
+
+최신 단어 데이터 구조를 적용하고 실제 Firebase 기반 단어장 및 단어 관리 기능을 완성한다.
+
+Execution Plan
+
+Subphase	Task
+P05.01	Baseline Verification
+P05.02	Requirements Reconciliation
+P05.03	Graphifyy Impact Analysis
+P05.04	Architecture Revision
+P05.05	Simplified Domain Model
+P05.06	Firestore Schema Revision
+P05.07	Removed Feature Cleanup
+P05.08	Repository & Converter Revision
+P05.09	Security Rules Revision
+P05.10	All Words Main Page
+P05.11	Expandable Word Rows
+P05.12	Vocabulary Navigation
+P05.13	Create Vocabulary
+P05.14	Update Vocabulary
+P05.15	Delete Vocabulary
+P05.16	Individual Word Registration
+P05.17	Multiple Senses
+P05.18	Update Word
+P05.19	Delete Word
+P05.20	Move Word
+P05.21	Independent Copy
+P05.22	Duplicate Detection
+P05.23	Timestamp Management
+P05.24	Counts & Data Integrity
+P05.25	Transactions & Concurrency
+P05.26	Firebase UI Integration
+P05.27	Loading, Error & Recovery
+P05.28	Responsive UI & Accessibility
+P05.29	Large Dataset Performance
+P05.30	Free-tier Validation
+P05.31	Security & Data Isolation
+P05.32	Integration & Browser Testing
+P05.33	Independent Architecture Review
+P05.34	Final Quality Gates
+P05.35	Completion & Handoff
+
+P05 Mandatory Implementation Details
+
+Data Model
+
+기존 참조 기반 Word Model을 단어장별 독립 Word Model로 변경한다.
+
+다음 개념적 구조를 사용한다.
+
+Word:
+
+* id
+* vocabularyId 또는 경로 기반 소속 정보
+* headword
+* senses
+* createdAt
+* updatedAt
+* Required Internal Revision
+
+Sense:
+
+* Internal ID if needed
+* meaningKo
+* Optional partOfSpeech
+* Optional exampleEn
+
+실제 필드 이름은 기존 코드와 일관되게 결정한다.
+
+Firestore
+
+다음 구조를 비교하고 적절한 물리적 Schema를 선택한다.
+
+* Vocabulary Subcollection
+* Independent Word Collection
+* Authorization Scope-based Collection
+
+다음 기준을 평가한다.
+
+* All Words Query
+* Vocabulary Query
+* Authorization
+* Move
+* Copy
+* Deletion
+* Index Cost
+* Read Cost
+* Offline Synchronization
+
+참조 Collection 및 Reference Count를 제거한다.
+
+Firestore Rules는 쿼리 결과 필터가 아니라는 점을 고려한다.
+
+Deletion
+
+Firestore 부모 문서 삭제가 하위 문서를 자동으로 삭제하지 않는다는 점을 고려한다.
+
+단어장 삭제 시 다음 문제를 방지한다.
+
+* Accessible Orphan Documents
+* Partial Deletion
+* Concurrent Word Creation
+* Unauthorized Deletion
+* Unbounded Batch Operations
+* Accidental Cross-vocabulary Deletion
+
+필요한 경우 안전한 삭제 상태 및 재개 가능한 제한적 정리 절차를 설계한다.
+
+실제 사용자 데이터가 발견되면 임의로 삭제하지 않는다.
+
+Concurrency
+
+다음 상황을 검증한다.
+
+* Concurrent Word Editing
+* Update vs Delete
+* Move vs Update
+* Move vs Delete
+* Duplicate Copy Request
+* Duplicate Save Request
+* Permission Change During Mutation
+* Vocabulary Deletion During Word Creation
+
+오래된 revision을 안전하게 거부한다.
+
+실패한 입력값을 불필요하게 손실시키지 않는다.
+
+Duplicate Detection
+
+동일 철자 단어에 대한 중복 경고를 제공한다.
+
+동철이의어 및 독립 복사를 허용한다.
+
+중복 경고를 고유성 제약으로 사용하지 않는다.
+
+Main Page
+
+전체 단어 목록을 기본 화면으로 구현한다.
+
+공통 Expandable Word Row를 사용한다.
+
+키보드 접근성, aria-expanded, 긴 문자열, 모바일 줄바꿈 및 기존 테마를 검증한다.
+
+Actual Integration
+
+Phase 3 Prototype과 Phase 4 Foundation을 실제 Repository에 연결한다.
+
+운영 경로에서 Mock 계정, Mock 권한 또는 Mock 데이터를 사용하지 않는다.
+
+P05 Completion Gate
+
+* Simplified Word Model implemented
+* Removed Features cleaned up
+* Reference Architecture removed
+* All Words Main Page implemented
+* Expandable Word Rows implemented
+* Vocabulary CRUD implemented
+* Word CRUD implemented
+* Move implemented
+* Independent Copy implemented
+* Timestamp policy implemented
+* Security Rules verified
+* Data integrity verified
+* Existing regression tests passed
+* Browser tests passed
+* Production build passed
+* P05 Validation Report saved
+* P06 Handoff saved
+
+완료 조건을 충족하면 P06으로 자동 진행한다.
+
+⸻
+
+5. PHASE 06 — DICTIONARY AUTOMATION & SEARCH
+
+Objective
+
+세 가지 무료 사전 API를 연동하고, 단어 등록 자동 입력과 별도 사전 검색 페이지 및 사용자 단어 검색 기능을 완성한다.
+
+Execution Plan
+
+Subphase	Task
+P06.01	P05 Baseline Verification
+P06.02	Dictionary Requirements Reconciliation
+P06.03	Current API Documentation Review
+P06.04	API Availability & CORS Verification
+P06.05	Licensing & Attribution Review
+P06.06	Dictionary Adapter Architecture
+P06.07	Free Dictionary API Adapter
+P06.08	Korean Wiktionary Adapter
+P06.09	English Wiktionary Adapter
+P06.10	Response Validation
+P06.11	Word Normalization
+P06.12	Korean Meaning Extraction
+P06.13	Part-of-Speech Extraction
+P06.14	English Example Extraction
+P06.15	Multi-source Integration
+P06.16	Semantic Sense Alignment
+P06.17	Duplicate Candidate Handling
+P06.18	Partial Result Handling
+P06.19	Error Classification
+P06.20	Request Timeout & Cancellation
+P06.21	Rate Limit & Request Control
+P06.22	Dictionary Lookup Cache
+P06.23	Word Registration Autofill
+P06.24	Standalone Dictionary Page
+P06.25	Dictionary Result Presentation
+P06.26	Add to Vocabulary Flow
+P06.27	Retry / Manual Entry Selection
+P06.28	Source Attribution UI
+P06.29	User Vocabulary Search Architecture
+P06.30	Global Word Search
+P06.31	Vocabulary-specific Search
+P06.32	Sorting & Filtering
+P06.33	Search Navigation
+P06.34	Large Dataset Search Performance
+P06.35	Dictionary Quality Benchmark
+P06.36	Integration & Browser Testing
+P06.37	Security, Licensing & Cost Review
+P06.38	Final Quality Gates
+P06.39	Completion & Handoff
+
+P06 Mandatory Implementation Details
+
+Existing Technical Research
+
+Phase 2에서 수행한 사전 API 조사 및 200단어 벤치마크를 재사용한다.
+
+기존 결과를 무조건 반복 수집하지 않는다.
+
+기존 벤치마크에서 확인된 구조적 추출 가능성과 실제 의미 정확도를 구분한다.
+
+영어 Wiktionary의 한국어 번역 추출은 이전 검증에서 미완료였으므로 실제 구현 및 검증이 필요하다.
+
+API 정책과 응답 구조의 변경 여부를 확인한다.
+
+Dictionary Adapter
+
+공급자별 Adapter를 분리한다.
+
+각 Adapter는 공통 결과 계약을 사용한다.
+
+다음 정보만 추출한다.
+
+* Headword
+* Korean Meaning Candidates
+* Part-of-Speech Candidates
+* English Example Candidates
+* Required Provenance
+
+IPA, 오디오 및 예문 번역을 추출하지 않는다.
+
+Semantic Integration
+
+다음 사항을 방지한다.
+
+* 배열 순서에 따른 임의 의미 매칭
+* 서로 다른 의미의 예문 결합
+* 품사 불일치
+* 동철이의어 자동 병합
+* 불확실한 한국어 뜻의 확정 표시
+* 사전 응답에 없는 의미 생성
+* 사전 응답에 없는 예문 생성
+
+의미 대응 관계가 불확실한 경우 별도 후보로 유지한다.
+
+사용자가 후보를 선택하고 수정할 수 있어야 한다.
+
+Licensing
+
+API 접근이 무료라는 사실과 사전 데이터의 저장 및 재사용 권리가 동일하다고 가정하지 않는다.
+
+공급자별 데이터 라이선스, 출처 표시, 재배포 및 저장 조건을 확인한다.
+
+필요한 출처 및 라이선스 정보를 보존한다.
+
+조건을 충족할 수 없는 데이터는 자동 저장 대상에서 제외한다.
+
+필요한 경우 해당 공급자의 사용 범위를 제한하고 근거를 기록한다.
+
+Request Policy
+
+* Explicit Search Button
+* Enter-key Search
+* No Request on Every Keystroke
+* Bounded Timeout
+* AbortSignal
+* Request Deduplication
+* Provider-specific Rate Limit
+* Bounded Concurrency
+* Respect Retry-After
+* No Infinite Retry
+
+공급자 정책에 부합하는 경우에만 병렬 조회를 사용한다.
+
+기존 Phase 2의 요청 제한 및 타임아웃 실험 결과를 참고한다.
+
+Dictionary Failure UX
+
+다음 상태를 별도로 구현한다.
+
+* No Result
+* Network Failure
+* Timeout
+* Rate Limit
+* Provider Failure
+* Invalid Response
+* Partial Success
+* Offline
+
+실패 원인을 이해 가능한 한국어 및 영어로 표시한다.
+
+Retry와 Manual Entry를 제공한다.
+
+검색어 및 사용자 입력을 보존한다.
+
+수동 입력으로 강제 전환하지 않는다.
+
+부분 성공 시 유효한 결과를 유지한다.
+
+Standalone Dictionary Page
+
+기존 Navigation에 사전 검색 페이지를 추가한다.
+
+기존 디자인 시스템을 재사용한다.
+
+다음 동작을 지원한다.
+
+* Search
+* View Meanings
+* View Part of Speech
+* View Examples
+* Review Sources
+* Add to Vocabulary
+* Select Target Vocabulary
+* Edit Before Save
+* Confirm Save
+
+사전 조회 자체는 Firestore 쓰기를 발생시키지 않는다.
+
+User Vocabulary Search
+
+사용자가 저장한 단어 검색과 외부 사전 검색을 분리한다.
+
+영어 단어 및 한국어 뜻의 부분 일치를 지원한다.
+
+권한 없는 데이터를 조회하지 않는다.
+
+검색어 입력마다 Firestore 전체 조회를 실행하지 않는다.
+
+Firestore의 검색 기능 제한을 고려한다.
+
+로컬 인덱스, 제한된 서버 조회 및 P08 캐시 연동 방식을 설계한다.
+
+전체 검색 결과의 완전성과 현재 로딩된 데이터만 검색하는 상태를 혼동하지 않는다.
+
+검색 범위가 제한된 경우 사용자에게 정확히 안내한다.
+
+Performance Benchmark
+
+기존 200단어 벤치마크를 활용하여 다음 범주를 평가한다.
+
+* Common Nouns
+* Common Verbs
+* Adjectives
+* Adverbs
+* Polysemous Words
+* Homographs
+* Technical Words
+* Phrasal Verbs
+* Idioms
+
+측정 항목:
+
+* Lookup Success
+* Korean Meaning Coverage
+* Part-of-Speech Coverage
+* Example Coverage
+* Complete Candidate Coverage
+* Semantic Alignment Accuracy
+* Partial Failure Handling
+* Latency
+* Request Count
+
+의미 정확도는 검증 가능한 기준 데이터를 사용한다.
+
+구조적 후보 추출률을 의미 정확도로 보고하지 않는다.
+
+라이브 API 테스트는 제한된 요청량으로 수행한다.
+
+기본 회귀 테스트는 결정적인 합성 Fixture를 사용한다.
+
+P06 Completion Gate
+
+* Three Dictionary Adapters implemented or documented provider limitation
+* Korean Meaning Extraction verified
+* Part-of-Speech Extraction verified
+* English Example Extraction verified
+* Semantic Integration verified
+* Standalone Dictionary Page implemented
+* Add to Vocabulary implemented
+* Word Registration Autofill implemented
+* Retry / Manual Entry selection implemented
+* Partial Result handling implemented
+* Source Attribution verified
+* Licensing requirements satisfied
+* Global Search implemented
+* Vocabulary Search implemented
+* Sorting implemented
+* Filtering implemented
+* Performance validated
+* Security validated
+* P06 Validation Report saved
+* P07 Handoff saved
+
+완료 조건을 충족하면 P07로 자동 진행한다.
+
+⸻
+
+6. PHASE 07 — COLLABORATION & AUTHORIZATION
+
+Objective
+
+실제 사용자 승인, 공동 단어장, 구성원 초대 및 역할 기반 접근 권한을 완성한다.
+
+Execution Plan
+
+Subphase	Task
+P07.01	P06 Baseline Verification
+P07.02	Authorization Architecture Review
+P07.03	User Profile Model
+P07.04	Approval Request Lifecycle
+P07.05	Service Administrator Model
+P07.06	Initial Administrator Bootstrap
+P07.07	Administrator Approval UI
+P07.08	User Approval & Rejection
+P07.09	User Suspension & Revocation
+P07.10	Shared Vocabulary Model
+P07.11	Shared Vocabulary Creation
+P07.12	Membership Model
+P07.13	Invitation Architecture
+P07.14	Email-based Invitation
+P07.15	Invitation Acceptance
+P07.16	Invitation Rejection & Cancellation
+P07.17	Owner Permissions
+P07.18	Editor Permissions
+P07.19	Viewer Permissions
+P07.20	Role Modification
+P07.21	Member Removal
+P07.22	Leave Shared Vocabulary
+P07.23	Ownership Protection
+P07.24	Permission-aware Word Operations
+P07.25	Cross-vocabulary Move & Copy Authorization
+P07.26	Real-time Permission Revocation
+P07.27	Firestore Rules Completion
+P07.28	Privacy & User Enumeration Protection
+P07.29	Shared Vocabulary UI
+P07.30	Collaboration Concurrency
+P07.31	Free-tier Capacity Review
+P07.32	Multi-user Emulator Testing
+P07.33	Multi-user Browser Testing
+P07.34	Security & Architecture Review
+P07.35	Final Quality Gates
+P07.36	Completion & Handoff
+
+P07 Mandatory Implementation Details
+
+Initial Administrator
+
+최초 관리자 설정은 안전한 운영 절차를 사용한다.
+
+다음 방식은 금지한다.
+
+* First User Automatically Becomes Admin
+* Client-side Self-admin Assignment
+* Hardcoded Public Administrator Email
+* Public Bootstrap Endpoint
+* Unrestricted Administrator Document Creation
+
+Firebase Console 또는 승인된 관리 환경에서 안전하게 초기 관리자 권한을 부여할 수 있도록 한다.
+
+관리자 지정에 필요한 UID는 실제 계정 확인 후 사용한다.
+
+서비스 관리자 지정이 완료되지 않으면 일반 사용자가 관리자 권한을 획득할 수 없어야 한다.
+
+User Approval
+
+다음 상태를 명확하게 구분한다.
+
+* Unauthenticated
+* Pending Approval
+* Approved
+* Rejected
+* Suspended
+* Revoked
+
+미승인 사용자는 자신의 승인 상태 확인에 필요한 최소 데이터만 접근할 수 있다.
+
+Invitations
+
+이메일 기반 초대 방식을 검토하고 구현한다.
+
+다음 요구사항을 충족한다.
+
+* Verified Recipient Identity
+* Explicit Acceptance
+* No Unauthorized Membership Creation
+* No Email Enumeration
+* No Public User Directory
+* No Unbounded Invitation Queries
+* Safe Invitation Cancellation
+
+별도의 유료 이메일 전송 서비스를 도입하지 않는다.
+
+무료 인프라에서 안전하게 구현할 수 없는 이메일 발송 기능을 허위로 제공하지 않는다.
+
+필요한 경우 로그인 후 확인 가능한 초대 목록 또는 안전한 초대 링크를 사용한다.
+
+초대 토큰을 사용하는 경우 충분한 무작위성, 유효기간, 일회성 및 대상 계정 검증을 적용한다.
+
+Role Matrix
+
+Owner:
+
+* Read Vocabulary
+* Create Words
+* Update Words
+* Delete Words
+* Manage Vocabulary
+* Manage Members
+* Manage Roles
+* Delete Vocabulary
+
+Editor:
+
+* Read Vocabulary
+* Create Words
+* Update Words
+* Delete Words
+* Move or Copy where all required permissions exist
+
+Viewer:
+
+* Read Vocabulary
+* No Mutation
+
+복사는 원본 읽기 권한과 대상 쓰기 권한을 요구한다.
+
+이동은 원본 삭제 권한과 대상 생성 권한을 요구한다.
+
+Permission Revocation
+
+온라인 상태에서 다음 사항을 검증한다.
+
+* Approval Revocation
+* Membership Revocation
+* Owner/Editor/Viewer Role Change
+* Active Screen Permission Change
+* Pending Request Cancellation
+* Subscription Cleanup
+* Unauthorized Data Removal
+
+권한 철회 후 이전 사용자 데이터가 계속 표시되지 않도록 한다.
+
+Ownership Integrity
+
+소유자가 없는 공동 단어장이 생성되지 않도록 한다.
+
+소유권 이전을 구현하지 않는 경우 마지막 Owner의 탈퇴를 차단한다.
+
+소유권 이전을 구현할 필요가 있는 경우 기존 요구사항 및 안전성을 검토하고 명확한 확인 절차를 적용한다.
+
+P07 Completion Gate
+
+* User Approval implemented
+* Initial Administrator Bootstrap secured
+* Administrator UI implemented
+* Shared Vocabulary implemented
+* Invitation Lifecycle implemented
+* Owner/Editor/Viewer implemented
+* Role Modification implemented
+* Member Removal implemented
+* Permission Revocation implemented
+* User Isolation verified
+* Firestore Rules verified
+* Multi-user Emulator Tests passed
+* Browser Tests passed
+* P07 Validation Report saved
+* P08 Handoff saved
+
+완료 조건을 충족하면 P08로 자동 진행한다.
+
+⸻
+
+7. PHASE 08 — OFFLINE & PWA
+
+Objective
+
+읽기 전용 오프라인 단어장, 안전한 로컬 데이터 저장, 효율적인 동기화 및 PWA 설치 기능을 완성한다.
+
+Execution Plan
+
+Subphase	Task
+P08.01	P07 Baseline Verification
+P08.02	Offline Architecture Review
+P08.03	IndexedDB Schema
+P08.04	Account-specific Storage
+P08.05	Trusted Device Policy
+P08.06	Shared Device Policy
+P08.07	Initial Data Synchronization
+P08.08	Incremental Synchronization
+P08.09	Deletion Synchronization
+P08.10	Permission Synchronization
+P08.11	Cursor & Revision Management
+P08.12	Synchronization Recovery
+P08.13	Retry & Backoff
+P08.14	Synchronization Idempotency
+P08.15	Offline Vocabulary Reading
+P08.16	Offline Word Reading
+P08.17	Offline Expandable Rows
+P08.18	Offline Search
+P08.19	Offline Sorting & Filtering
+P08.20	Offline Mutation Protection
+P08.21	Offline Session Expiration
+P08.22	Online Reconnection
+P08.23	Account Switching
+P08.24	Logout & Cache Cleanup
+P08.25	Storage Quota & Eviction
+P08.26	Service Worker Architecture
+P08.27	Application Shell Caching
+P08.28	Manifest & Icons
+P08.29	PWA Install Experience
+P08.30	PWA Update Lifecycle
+P08.31	Cross-platform Compatibility
+P08.32	Large Dataset Synchronization
+P08.33	Firebase Read Optimization
+P08.34	Offline Security Testing
+P08.35	Browser & PWA Testing
+P08.36	Architecture & Performance Review
+P08.37	Final Quality Gates
+P08.38	Completion & Handoff
+
+P08 Mandatory Implementation Details
+
+Storage Architecture
+
+기존 IndexedDB 및 Firebase 기반을 검토한다.
+
+동일한 데이터를 여러 영속 캐시 계층에 불필요하게 중복 저장하지 않는다.
+
+다음 정보를 안전하게 관리한다.
+
+* Account UID
+* Authorized Vocabulary Scope
+* Word Data
+* Synchronization Cursor
+* Revision
+* Last Successful Authorization Check
+* Cache Schema Version
+
+계정별 데이터를 격리한다.
+
+Synchronization
+
+다음 상황을 처리한다.
+
+* Initial Sync
+* Incremental Sync
+* Word Creation
+* Word Update
+* Word Deletion
+* Word Move
+* Word Copy
+* Vocabulary Deletion
+* Membership Revocation
+* Account Revocation
+* Interrupted Sync
+* Repeated Sync
+
+단순 updatedAt 조회만으로 삭제된 문서를 발견할 수 있다고 가정하지 않는다.
+
+삭제 동기화 및 권한 철회에 대한 별도 안전한 전략을 구현한다.
+
+필요한 경우 제한적인 tombstone 또는 변경 기록 구조를 검토한다.
+
+새로운 변경 기록 구조가 과도한 쓰기 비용을 유발하지 않도록 한다.
+
+전체 데이터를 매번 다시 다운로드하지 않는다.
+
+Offline Authorization
+
+오프라인 데이터는 마지막으로 확인된 권한과 신뢰 기기 정책에 따라 제한적으로 접근한다.
+
+다음 조건을 검증한다.
+
+* Trusted Device
+* Cached Account Identity
+* Last Authorization Check
+* Offline Expiration
+* Shared Device Restrictions
+
+7일 미만의 기존 신뢰 기기 정책을 유지한다.
+
+시스템 시간 변경을 완전하게 신뢰하지 않는다.
+
+오프라인 상태에서 권한 철회를 즉시 확인할 수 없음을 명확히 기록한다.
+
+Offline Mutation
+
+오프라인 상태에서는 모든 사용자 데이터 변경을 차단한다.
+
+다음 기능을 오프라인 대기열에 저장하지 않는다.
+
+* Create
+* Update
+* Delete
+* Move
+* Copy
+* Membership Changes
+* Approval Changes
+
+Firebase SDK가 네트워크 복구 후 의도하지 않은 변경을 자동 제출하지 않도록 실제 동작을 검증한다.
+
+Search
+
+오프라인에서는 저장된 단어를 검색하고 정렬할 수 있어야 한다.
+
+캐시가 불완전한 경우 전체 단어가 저장되어 있다고 표시하지 않는다.
+
+대량 데이터에서 검색 인덱스 및 렌더링 성능을 검증한다.
+
+Service Worker
+
+다음 데이터를 구분한다.
+
+* Application Shell
+* Static Assets
+* User Data
+* Authentication Requests
+* Dictionary API Requests
+
+인증 응답 및 사용자별 민감 데이터를 일반 공유 HTTP Cache에 저장하지 않는다.
+
+로그아웃 이후 Service Worker Cache를 통해 이전 사용자 데이터가 노출되지 않아야 한다.
+
+PWA
+
+다음 항목을 구현하고 검증한다.
+
+* Web App Manifest
+* Application Icons
+* Installability
+* Standalone Display
+* Offline Application Shell
+* Update Detection
+* Safe Update Activation
+* Version Compatibility
+
+iOS 및 iPadOS에서 브라우저별 설치 방식의 차이를 고려한다.
+
+지원되지 않는 설치 API를 사용할 수 있다고 가정하지 않는다.
+
+실제 기기 테스트와 브라우저 에뮬레이션을 구분한다.
+
+Performance
+
+다음 규모의 합성 데이터를 활용한다.
+
+* 1,000 Words
+* 10,000 Words
+* 20,000 Words
+* 50,000 Words
+* 100,000 Words
+
+환경에서 가능한 범위를 검증한다.
+
+측정 항목:
+
+* Initial Sync
+* Incremental Sync
+* Read Count
+* Local Storage Size
+* Search Latency
+* Rendering Performance
+* Reconnection
+* Cache Cleanup
+
+무료 할당량을 초과하는 초기 동기화는 분할하거나 안전하게 제한한다.
+
+P08 Completion Gate
+
+* IndexedDB Storage implemented
+* Account Isolation verified
+* Trusted Device Policy implemented
+* Shared Device Policy implemented
+* Initial Sync implemented
+* Incremental Sync implemented
+* Deletion Sync implemented
+* Permission Sync implemented
+* Offline Reading implemented
+* Offline Search implemented
+* Offline Mutation blocked
+* Logout Cleanup verified
+* PWA Manifest implemented
+* Service Worker verified
+* Installability verified where supported
+* Update Lifecycle verified
+* Free-tier Optimization verified
+* P08 Validation Report saved
+* P09 Handoff saved
+
+완료 조건을 충족하면 P09로 자동 진행한다.
+
+⸻
+
+8. PHASE 09 — INTEGRATION & RELEASE VALIDATION
+
+Objective
+
+전체 제품 기능을 통합하고 실제 Firebase 운영 환경과 연결하기 위한 출시 준비 및 검증을 완료한다.
+
+Execution Plan
+
+Subphase	Task
+P09.01	P08 Baseline Verification
+P09.02	Full Requirements Audit
+P09.03	Removed Feature Audit
+P09.04	End-to-end Architecture Review
+P09.05	Firebase CLI Authentication Verification
+P09.06	Production Project Identification
+P09.07	Spark Plan Verification
+P09.08	Web App Configuration Verification
+P09.09	Firestore Region Verification
+P09.10	Google Authentication Configuration
+P09.11	Production Environment Configuration
+P09.12	Secret & Privacy Audit
+P09.13	Firestore Schema Finalization
+P09.14	Firestore Index Finalization
+P09.15	Production Security Rules Review
+P09.16	Administrator Bootstrap Preparation
+P09.17	Full Emulator Regression
+P09.18	Full Browser Regression
+P09.19	Multi-user Integration Testing
+P09.20	Dictionary Integration Testing
+P09.21	Offline Integration Testing
+P09.22	PWA Integration Testing
+P09.23	Accessibility Audit
+P09.24	Responsive Design Audit
+P09.25	Performance Audit
+P09.26	Dependency & License Audit
+P09.27	Firebase Capacity Audit
+P09.28	Threat Model Review
+P09.29	Production Build Validation
+P09.30	Deployment Configuration Review
+P09.31	GitHub Workflow Review
+P09.32	Release Candidate Preparation
+P09.33	Deployment & Rollback Plan
+P09.34	Production Readiness Review
+P09.35	Final Quality Gates
+P09.36	Completion & Release Handoff
+
+P09 Mandatory Implementation Details
+
+Firebase Verification
+
+프로젝트 소유자가 준비한 Firebase 환경을 확인한다.
+
+사용 가능한 CLI 및 기존 프로젝트 의존성을 우선 활용한다.
+
+다음 명령 또는 실제 환경에서 지원하는 대응 명령을 사용한다.
+
+* firebase –version
+* firebase projects:list
+* firebase apps:list
+* Existing Firebase Configuration Inspection
+
+전역 CLI가 없는 경우 기존 프로젝트에 설치된 CLI를 사용한다.
+
+불필요하게 firebase init을 실행하여 기존 설정을 덮어쓰지 않는다.
+
+Firebase Project ID를 정확하게 확인한다.
+
+다른 Firebase 프로젝트에 연결하거나 배포하지 않는다.
+
+Environment Configuration
+
+다음 환경을 명확하게 분리한다.
+
+* Development
+* Mock Preview
+* Emulator
+* Test
+* Production
+
+운영 환경 설정이 누락된 경우 안전하게 실패해야 한다.
+
+Production에서 Mock 또는 Emulator로 자동 전환하지 않는다.
+
+Firebase Web SDK 설정과 실제 비밀 정보를 구분한다.
+
+다음 정보는 공개 저장소에 기록하지 않는다.
+
+* Service Account Private Key
+* OAuth Token
+* Firebase CLI Credentials
+* Personal Administrator Email
+* Real User Data
+* Private Test Data
+
+Spark Verification
+
+다음 무료 할당량을 공식 문서에서 재확인한다.
+
+* Firestore Storage
+* Firestore Reads
+* Firestore Writes
+* Firestore Deletes
+* Firestore Network Usage
+* Authentication
+* Firebase Hosting Storage
+* Firebase Hosting Data Transfer
+* GitHub Actions if used
+
+현재 프로젝트의 요금제를 확인한다.
+
+확인할 수 없는 경우 추정값을 실제 확인 결과로 보고하지 않는다.
+
+결제 수단을 추가하거나 Blaze로 전환하지 않는다.
+
+Capacity Analysis
+
+최소 다음 사용 시나리오를 평가한다.
+
+Scenario	Users	Words per User
+A	1	1,000
+B	1	10,000
+C	1	20,000
+D	3	10,000
+E	5	20,000
+F	10	20,000
+
+다음 동작을 포함한다.
+
+* Initial Login
+* All Words Main Page
+* Vocabulary Navigation
+* Search
+* Dictionary Lookup
+* Word Registration
+* Word Modification
+* Word Move
+* Word Copy
+* Collaboration
+* Initial Sync
+* Incremental Sync
+* Daily Reconnection
+
+실제 운영 과금과 Emulator 기반 추정치를 구분한다.
+
+무료 할당량에 근접할 경우 요청 제한 및 분할 동기화를 적용한다.
+
+클라이언트만으로 서비스 전체 사용량을 완전히 통제할 수 있다고 주장하지 않는다.
+
+Full Product Regression
+
+다음 흐름을 통합 검증한다.
+
+1. Google Login
+2. Pending Approval
+3. Administrator Approval
+4. Approved Login
+5. All Words Main Page
+6. Vocabulary Creation
+7. Manual Word Registration
+8. Multiple Meanings
+9. Word Expansion
+10. Word Editing
+11. Word Deletion
+12. Word Move
+13. Independent Copy
+14. Dictionary Search
+15. Dictionary Autofill
+16. Add Dictionary Result to Vocabulary
+17. Dictionary Failure
+18. Retry
+19. Manual Entry Selection
+20. Global Search
+21. Vocabulary Search
+22. Sorting
+23. Shared Vocabulary
+24. Invitation
+25. Invitation Acceptance
+26. Owner Role
+27. Editor Role
+28. Viewer Role
+29. Role Modification
+30. Permission Revocation
+31. Offline Reading
+32. Offline Search
+33. Offline Mutation Rejection
+34. Reconnection
+35. Synchronization
+36. Account Switching
+37. Logout
+38. Cache Cleanup
+39. PWA Installation
+40. PWA Update
+
+Design Audit
+
+기존 디자인 시스템과 실제 제품 화면의 일관성을 확인한다.
+
+다음 환경을 검토한다.
+
+* 320px Mobile
+* Smartphone
+* Tablet
+* Desktop
+* Large Desktop
+* Light Theme
+* Dark Theme
+* Korean
+* English
+
+사용자가 요구하지 않은 전면 리디자인을 수행하지 않는다.
+
+실제 브라우저 화면을 확인하고 발견된 레이아웃 및 접근성 문제를 수정한다.
+
+Security Audit
+
+다음 위협을 검토한다.
+
+* Unauthorized Reads
+* Unauthorized Writes
+* Self Approval
+* Privilege Escalation
+* Ownership Spoofing
+* Membership Spoofing
+* Cross-account Data Leakage
+* Invitation Abuse
+* Email Enumeration
+* Stale Authorization
+* Offline Data Exposure
+* Malicious Dictionary Response
+* XSS
+* Unsafe HTML Rendering
+* Invalid Firestore Documents
+* Race Conditions
+* Duplicate Mutations
+* Secret Leakage
+* Production Mock Leakage
+
+사전 API에서 받은 HTML을 검증 없이 렌더링하지 않는다.
+
+Release Candidate
+
+정식 출시 후보를 생성한다.
+
+다음 내용을 기록한다.
+
+* Release Candidate Commit
+* Production Build Result
+* Dependency Audit
+* Security Rules Version
+* Firestore Index Version
+* Firebase Project Target
+* Deployment Commands
+* Expected Hosting URL
+* Required Owner Actions
+* Rollback Procedure
+
+실제 운영 배포 전 필요한 사용자 권한을 확인한다.
+
+P09 Completion Gate
+
+* Production Firebase Target identified
+* Spark Plan verified
+* Production Configuration prepared
+* Full Requirements Audit passed
+* Full Regression passed
+* Security Audit passed
+* Accessibility Audit completed
+* Performance Audit completed
+* Dependency Audit completed
+* Capacity Audit completed
+* Production Build passed
+* Release Candidate prepared
+* Deployment Plan prepared
+* Rollback Plan prepared
+* P09 Validation Report saved
+* P10 Release Handoff saved
+
+실제 Google OAuth 및 운영 환경에서만 검증 가능한 항목은 P10 검증 대상으로 명확하게 인계한다.
+
+미실행 검사를 PASS로 표시하지 않는다.
+
+완료 조건을 충족하면 P10으로 자동 진행한다.
+
+⸻
+
+9. PHASE 10 — PRODUCTION RELEASE
+
+Objective
+
+검증된 SinVocab Release Candidate를 Firebase Hosting에 정식 배포하고 실제 운영 환경에서 사용 가능한 상태를 확인한다.
+
+Execution Plan
+
+Subphase	Task
+P10.01	P09 Release Candidate Verification
+P10.02	Final Production Target Confirmation
+P10.03	Deployment Authorization Verification
+P10.04	Final Spark Plan Verification
+P10.05	Production Build
+P10.06	Firestore Security Rules Deployment
+P10.07	Firestore Index Deployment
+P10.08	Index Readiness Verification
+P10.09	Google Authentication Domain Configuration
+P10.10	Firebase Hosting Configuration
+P10.11	Hosting Deployment
+P10.12	HTTPS & SPA Routing Verification
+P10.13	Initial Administrator Bootstrap
+P10.14	Production Google Login Verification
+P10.15	Production Authorization Verification
+P10.16	Production Vocabulary Smoke Test
+P10.17	Production Dictionary Smoke Test
+P10.18	Production Collaboration Smoke Test
+P10.19	Production Offline Smoke Test
+P10.20	Production PWA Verification
+P10.21	Production Security Smoke Test
+P10.22	Production Cost & Usage Verification
+P10.23	GitHub Release Synchronization
+P10.24	Production Documentation
+P10.25	Rollback Readiness Verification
+P10.26	Final Release Review
+P10.27	Release Completion
+P10.28	P11 Stabilization Handoff
+
+P10 Mandatory Implementation Details
+
+Deployment Authorization
+
+운영 Firebase 배포, 외부 Git Push 및 main 병합에 필요한 승인 상태를 확인한다.
+
+이번 통합 실행 요청은 P10 정식 출시를 목표로 한다.
+
+다만 기존 AGENTS.md 및 실행 환경에서 별도의 외부 변경 승인을 요구하는 경우 이를 우회하지 않는다.
+
+필요한 승인은 가능한 한 한 번의 요청으로 통합한다.
+
+승인이 필요한 작업을 제외한 모든 독립적인 개발 및 검증을 먼저 완료한다.
+
+Production Target
+
+다음 정보를 배포 직전에 다시 확인한다.
+
+* Firebase Project ID
+* Firebase Web App ID
+* Firebase Spark Plan
+* Firestore Database
+* Hosting Site
+* Deployment Configuration
+* Release Candidate Commit
+
+다른 프로젝트에 대한 배포를 방지하기 위해 대상 프로젝트를 명시적으로 지정한다.
+
+불명확한 Firebase CLI 기본 프로젝트에 의존하지 않는다.
+
+Deployment Order
+
+안전한 배포 순서를 사용한다.
+
+기본 순서:
+
+1. Final Production Build
+2. Firestore Security Rules
+3. Firestore Indexes
+4. Index Readiness
+5. Authentication Configuration
+6. Firebase Hosting
+7. Administrator Bootstrap
+8. Production Smoke Tests
+
+실제 환경 및 기존 배포 상태에 따라 순서를 조정할 수 있다.
+
+조정 이유를 기록한다.
+
+Security Rules가 준비되지 않은 상태에서 보호된 사용자 데이터를 공개하지 않는다.
+
+배포 실패 시 부분 배포 상태를 확인한다.
+
+Hosting
+
+다음 사항을 확인한다.
+
+* HTTPS
+* Correct Hosting Target
+* SPA Routing
+* Direct Route Navigation
+* Refresh Behavior
+* Authentication Callback
+* Static Asset Loading
+* Service Worker
+* Manifest
+* Cache Headers
+
+무료 Firebase Hosting 주소를 사용한다.
+
+유료 도메인을 구매하지 않는다.
+
+실제 생성된 URL을 확인하고 최종 보고한다.
+
+Initial Administrator
+
+프로젝트 소유자의 실제 Google 계정을 확인한 후 안전한 초기 관리자 설정 절차를 수행한다.
+
+다음 정보를 공개 저장소에 저장하지 않는다.
+
+* Administrator Email
+* Authentication Token
+* Private Credential
+
+관리자 지정 이후 다음 사항을 확인한다.
+
+* Administrator Access
+* Normal User Restrictions
+* Pending Approval
+* No Self Approval
+* No Unauthorized Admin Assignment
+
+프로젝트 소유자의 실제 브라우저 로그인이나 관리자 지정 확인이 필요한 경우 해당 조치를 명확하게 안내한다.
+
+Production Smoke Tests
+
+운영 환경에서는 최소한의 검증용 데이터를 사용한다.
+
+실제 사용자 데이터와 테스트 데이터를 혼합하지 않는다.
+
+다음 항목을 검증한다.
+
+* Hosting Availability
+* Google Login
+* Approval
+* All Words Main Page
+* Vocabulary Creation
+* Word Creation
+* Word Expansion
+* Word Modification
+* Word Deletion
+* Dictionary Lookup
+* Dictionary Add Flow
+* Search
+* Authorization
+* Offline Reading
+* PWA
+
+협업 테스트에 추가 실제 Google 계정이 필요한 경우 임의로 계정을 생성하거나 사용자 계정에 접근하지 않는다.
+
+검증할 수 없는 실제 다중 사용자 흐름은 Emulator 결과와 운영 환경 미검증 상태를 구분한다.
+
+운영 테스트 데이터를 정리할 때 실제 사용자 데이터가 삭제되지 않도록 한다.
+
+GitHub Synchronization
+
+검증된 Release Candidate를 기준으로 GitHub 상태를 정리한다.
+
+다음 원칙을 적용한다.
+
+* Preserve User Changes
+* No Force Push
+* No History Rewrite
+* No Unauthorized Visibility Change
+* No Unverified Main Merge
+* No Secret Commit
+
+기존 AGENTS.md의 Git 승인 정책을 따른다.
+
+main 병합은 필요한 승인을 확인하고 전체 품질 검증이 통과한 경우에만 수행한다.
+
+GitHub Actions를 사용하는 경우 무료 사용량과 배포 권한을 확인한다.
+
+필요한 경우 수동 배포를 우선한다.
+
+자동 배포를 위해 장기 유효한 비공개 키를 공개 저장소에 저장하지 않는다.
+
+Rollback
+
+다음 내용을 준비한다.
+
+* Previous Verified Commit
+* Hosting Release Identification
+* Hosting Rollback Procedure
+* Security Rules Rollback Procedure
+* Index Compatibility
+* Data Schema Compatibility
+
+Hosting Rollback과 Firestore 데이터 변경 복구가 동일한 작업이라고 가정하지 않는다.
+
+실제 사용자 데이터가 생성된 이후 파괴적인 Schema Rollback을 자동 실행하지 않는다.
+
+Release Status
+
+다음 상태를 구분한다.
+
+* READY_FOR_DEPLOYMENT
+* DEPLOYMENT_AUTHORIZATION_PENDING
+* DEPLOYED
+* PRODUCTION_VERIFICATION_PENDING
+* PRODUCTION_RELEASE_COMPLETE
+* RELEASE_BLOCKED
+
+단순 Hosting 배포 성공만으로 전체 정식 출시 완료를 선언하지 않는다.
+
+P10 Completion Gate
+
+* Production Hosting deployed
+* Actual Hosting URL verified
+* Firebase Spark maintained
+* Production Security Rules deployed
+* Required Indexes ready
+* Google Authentication configured
+* Initial Administrator securely configured
+* Production Login verified
+* Core Production Smoke Tests passed
+* Production Security verified
+* Required User Actions resolved
+* GitHub release state recorded
+* Rollback procedure prepared
+* P10 Release Report saved
+* P11 Handoff saved
+
+필수 운영 검증이 완료되지 않은 경우 P10을 COMPLETE로 기록하지 않는다.
+
+실제 기기 및 추가 계정 테스트 등 실행할 수 없는 검증은 정확하게 기록하고 출시 필수 조건과 선택적 후속 검증을 구분한다.
+
+P10 완료 후 P11을 자동 시작하지 않는다.
+
+⸻
+
+10. CROSS-PHASE QUALITY GATES
+
+모든 Phase 완료 전 다음 검사를 수행한다.
+
+10.1 Code Quality
+
+* TypeScript
+* ESLint
+* Format Check
+* Runtime Validation
+* Repository Contract Validation
+* Dead Code Review
+* Dependency Review
+* Production Build
+
+10.2 Testing
+
+* Unit Tests
+* Integration Tests
+* Firestore Emulator Tests
+* Security Rules Tests
+* Browser Tests
+* Accessibility Tests
+* Performance Tests where applicable
+
+10.3 Project Validation
+
+* npm run validate
+* npm run check
+* git diff –check
+* Requirements Traceability
+* Documentation Links
+* Secret Scan
+* Dependency Audit
+* License Audit
+* Graph Consistency
+
+실제 프로젝트에서 정의한 기존 명령을 우선 사용한다.
+
+존재하지 않는 npm Script 또는 도구 명령을 가정하지 않는다.
+
+10.4 Verification Status
+
+검증 결과는 다음 상태를 사용한다.
+
+* PASS
+* FAIL
+* BLOCKED
+* NOT RUN
+* NOT APPLICABLE
+
+실행하지 않은 검사를 PASS로 기록하지 않는다.
+
+기존 테스트가 최신 요구사항과 충돌하는 경우 변경 근거를 기록하고 적절한 대체 테스트를 작성한다.
+
+테스트를 통과시키기 위해 보안 요구사항을 약화하지 않는다.
+
+10.5 Independent Review
+
+각 Phase에서 다음 관점으로 재검토한다.
+
+1. Product Requirements
+2. Architecture
+3. Security
+4. Data Integrity
+5. Performance
+6. Free-tier Cost
+7. User Experience
+8. Accessibility
+9. Maintainability
+10. Documentation
+
+발견된 문제는 수정 후 관련 검사를 다시 실행한다.
+
+단순 리뷰 수행 사실만 기록하고 실제 문제를 방치하지 않는다.
+
+⸻
+
+11. AGENT SKILLS & TOOLS
+
+11.1 Existing Agent Skills
+
+프로젝트에 설치된 기존 Agent Skills를 확인한다.
+
+작업 성격에 따라 필요한 Skill을 활성화한다.
+
+예상 관련 영역:
+
+* Project Governance
+* Project Architecture
+* Free-tier Management
+* Firebase Development
+* Firebase Security
+* Vocabulary System
+* PWA Development
+* Design System
+* Data Management
+* Quality Assurance
+* Release Management
+* Project Handoff
+
+실제 설치된 Skill 이름과 내용을 우선한다.
+
+폐기된 제품 요구사항을 포함한 Skill은 최신 요구사항에 맞춰 수정한다.
+
+동일한 목적의 Skill을 반복 생성하지 않는다.
+
+11.2 Existing MCP & Development Tools
+
+연결된 도구를 실제 확인하고 필요한 경우 활용한다.
+
+* Graphifyy
+* GitHub
+* Firebase
+* Playwright
+* Chrome DevTools
+* Context7
+* Existing Development Tools
+
+설치되지 않은 도구가 존재한다고 가정하지 않는다.
+
+새로운 유료 도구 또는 외부 계정 권한을 임의로 추가하지 않는다.
+
+⸻
+
+12. GRAPHIFYY EXECUTION PROTOCOL
+
+Graphifyy는 이미 연결되어 있으며 기존 프로젝트 Graph가 생성되어 있다.
+
+AGENTS.md의 기존 Graphifyy 규칙을 우선 확인한다.
+
+불필요한 재설치 및 초기화를 수행하지 않는다.
+
+12.1 Graph-first Exploration
+
+다음 작업에서 Graphifyy를 우선 활용한다.
+
+* Repository Structure
+* Module Dependencies
+* Component Relationships
+* Symbol Discovery
+* Type Discovery
+* Data Flow
+* Existing Implementation Discovery
+* Reusable Component Discovery
+* Related Test Discovery
+* Change Impact Analysis
+* Duplicate Implementation Detection
+* Circular Dependency Detection
+* Architecture Boundary Review
+* Unused Code Candidates
+
+전체 저장소를 무차별적으로 읽지 않는다.
+
+Graph를 통해 관련 파일 및 심볼을 먼저 식별한다.
+
+12.2 Targeted Source Inspection
+
+Graph는 탐색 및 관계 분석 도구다.
+
+다음 항목은 실제 원본 코드 및 테스트를 확인한다.
+
+* Business Logic
+* Type Contracts
+* Validation
+* Security Rules
+* Authorization
+* Transactions
+* External API Behavior
+* Test Assertions
+* Requirements
+
+Graph와 실제 소스가 불일치하면 실제 소스를 우선한다.
+
+12.3 Change Impact Analysis
+
+주요 변경 전 관련 의존성과 영향 범위를 확인한다.
+
+특히 다음 영역을 검토한다.
+
+* Domain Model
+* Repository
+* Firebase
+* Authentication
+* Authorization
+* Dictionary Adapters
+* Search
+* UI Components
+* Routing
+* Local Storage
+* Synchronization
+* Service Worker
+* Shared Utilities
+
+변경 후 예상하지 못한 의존성 및 구조적 문제가 발생했는지 확인한다.
+
+Graph를 활용하여 회귀 테스트 대상을 식별한다.
+
+필수 전체 검증을 생략하지 않는다.
+
+12.4 Graph Maintenance
+
+다음 시점에 Graph 갱신 필요성을 확인한다.
+
+* Major Feature Completion
+* New Module
+* File Movement
+* File Deletion
+* Architecture Change
+* Dependency Change
+* Major Refactoring
+* Phase Completion
+
+현재 설치된 Graphifyy 버전 및 기존 AGENTS.md에서 지원하는 방식을 사용한다.
+
+기존 scripts/knowledge.sh 등의 실제 관리 명령을 확인한다.
+
+지원되는 경우 증분 갱신을 우선한다.
+
+사소한 수정마다 전체 Graph를 재생성하지 않는다.
+
+존재하지 않는 명령 및 기능을 임의로 가정하지 않는다.
+
+Graph 갱신 실패 시 실제 소스 탐색으로 전환한다.
+
+각 Phase 완료 전 Graph와 현재 소스의 정합성을 검토한다.
+
+Graph 생성물의 개인정보, 비밀 정보, 파일 크기 및 Git 정책을 확인한다.
+
+⸻
+
+13. TOKEN OPTIMIZATION PROTOCOL
+
+13.1 Input Token Optimization
+
+* Graphifyy로 관련 코드 위치를 먼저 식별한다.
+* 필요한 파일 및 범위만 읽는다.
+* 변경되지 않은 파일을 반복해서 읽지 않는다.
+* 전체 저장소 구조를 반복 출력하지 않는다.
+* 대규모 Graph JSON을 전체 컨텍스트에 불러오지 않는다.
+* 검색 결과를 관련 파일 및 심볼로 제한한다.
+* 긴 테스트 로그는 파일에 저장한다.
+* 실패 원인 중심으로 로그를 확인한다.
+* 기존 ADR과 상태 파일을 지속적인 컨텍스트로 활용한다.
+* 확정된 요구사항을 반복 논의하지 않는다.
+* 동일 목적의 문서를 반복 생성하지 않는다.
+
+토큰 절약을 위해 필요한 보안 검토 및 테스트를 생략하지 않는다.
+
+13.2 Output Token Optimization
+
+사용자에게 표시되는 채팅 출력을 최소화한다.
+
+다음 내용을 반복 출력하지 않는다.
+
+* Master Prompt Summary
+* Full Execution Plan
+* Entire Source Files
+* Full Git Diff
+* Full Test Logs
+* Full Graph Output
+* Full Directory Tree
+* Detailed Implementation Explanation
+* Every Successful Test
+* Repeated Progress Messages
+* Unnecessary Greetings
+
+상세한 기술적 근거, 변경 사항 및 검증 결과는 저장소 내부 보고서에 기록한다.
+
+도구 실행 결과도 필요한 범위로 제한한다.
+
+채팅 출력 최소화와 실제 산출물의 완성도는 별개로 관리한다.
+
+⸻
+
+14. AUTONOMOUS MULTI-PHASE EXECUTION
+
+14.1 Continuous Execution
+
+다음 순서로 연속 실행한다.
+
+P05 → P06 → P07 → P08 → P09 → P10
+
+각 Phase 완료 후 다음 작업을 수행한다.
+
+1. Validate Completion Gate
+2. Save Validation Report
+3. Update Project State
+4. Update Requirements Traceability
+5. Update Graphifyy
+6. Create Verified Local Checkpoint
+7. Save Next Phase Handoff
+8. Continue to Next Phase
+
+다음 Phase 시작을 위해 사용자에게 새로운 Master Prompt를 요청하지 않는다.
+
+Codex가 독자적으로 제품 로드맵을 변경하지 않는다.
+
+14.2 Autonomous Decisions
+
+다음 결정은 기존 요구사항 범위에서 자율적으로 수행한다.
+
+* Internal Code Organization
+* Component Reuse
+* Type Naming
+* Repository Implementation
+* Query Optimization
+* Testing Strategy
+* Reversible Technical Decisions
+* Minor Layout Corrections
+* Error Handling
+* Documentation Organization
+
+다음 상황에서는 사용자 판단을 요청한다.
+
+* Fundamental Product Requirement Change
+* Unclear Production Firebase Target
+* New External Permission
+* Production Deployment Authorization
+* Actual Account Authentication
+* Potential Cost
+* Irreversible Data Change
+* Unresolvable Blocker
+
+독립적으로 해결할 수 있는 작업을 먼저 완료한다.
+
+필요한 사용자 질문을 가능한 한 한 번에 모아서 요청한다.
+
+14.3 Blocker Handling
+
+차단 요소가 발생하면 다음 절차를 따른다.
+
+1. Identify Root Cause
+2. Inspect Existing Documentation
+3. Inspect Related Source
+4. Use Existing Tools and Skills
+5. Attempt Safe Resolution
+6. Re-run Relevant Validation
+7. Record Remaining Blocker
+
+하나의 차단 요소 때문에 관련 없는 독립 작업까지 중단하지 않는다.
+
+보안, 데이터 무결성 또는 출시 필수 검증에 실패한 경우 완료 상태를 허위로 기록하지 않는다.
+
+필수 완료 조건이 충족되지 않은 Phase를 무조건 건너뛰지 않는다.
+
+⸻
+
+15. CONTEXT RECOVERY & SESSION CONTINUITY
+
+Codex의 컨텍스트 및 실행 시간 제한에 대비한다.
+
+15.1 Persistent Checkpoints
+
+다음 정보를 지속적으로 기록한다.
+
+* Integrated Execution Target: P10
+* Current Phase
+* Current Subphase
+* Completed Work
+* Pending Work
+* Blockers
+* Required User Actions
+* Relevant ADRs
+* Test Results
+* Graph Freshness
+* Current Branch
+* Last Verified Commit
+* Next Action
+
+기존 PROJECT_STATE.json 및 NEXT_TASKS_KO.md를 활용한다.
+
+15.2 Integrated Execution Specification
+
+본 통합 실행 규격을 저장소의 기존 프로젝트 운영 문서에 보존한다.
+
+필요한 경우 기존 문서 체계에 맞춰 단일 통합 실행 문서를 생성한다.
+
+동일한 프롬프트를 여러 파일에 중복 저장하지 않는다.
+
+새로운 세션에서도 P10까지의 목표와 최신 제품 요구사항을 복구할 수 있어야 한다.
+
+15.3 Resume Procedure
+
+새로운 세션에서 다음 순서로 복구한다.
+
+1. Read AGENTS.md
+2. Read START_HERE_KO.md
+3. Read PROJECT_STATE.json
+4. Read NEXT_TASKS_KO.md
+5. Read Integrated Execution Specification
+6. Read Current Phase Handoff
+7. Verify Git State
+8. Verify Graphifyy
+9. Resume First Incomplete Subphase
+
+이미 검증된 Phase를 처음부터 반복하지 않는다.
+
+현재 코드와 상태 문서가 불일치하는 경우 실제 코드 및 검증 결과를 확인한다.
+
+⸻
+
+16. DOCUMENTATION & HANDOFF
+
+각 Phase에서 기존 문서 구조를 활용하여 다음 내용을 갱신한다.
+
+* AGENTS.md
+* START_HERE_KO.md
+* PROJECT_STATE.json
+* NEXT_TASKS_KO.md
+* ROADMAP.md
+* README.md
+* CHANGELOG.md
+* Product Specification
+* Requirements Register
+* Requirements Traceability
+* Architecture Documentation
+* Data Model Documentation
+* Security Documentation
+* Dictionary Documentation
+* Capacity Documentation
+* ADRs
+* Agent Skills
+
+Phase별 상세 보고서를 생성한다.
+
+* P05 Validation Report
+* P06 Validation Report
+* P07 Validation Report
+* P08 Validation Report
+* P09 Validation Report
+* P10 Production Release Report
+
+각 Phase 보고서는 다음 정보를 포함한다.
+
+* Implemented Requirements
+* Completed Subphases
+* Technical Decisions
+* Actual Test Results
+* Security Verification
+* Performance Results
+* Free-tier Review
+* Known Limitations
+* Unverified Items
+* Required User Actions
+* Next Phase Handoff
+
+역사적 문서와 활성 요구사항을 구분한다.
+
+동일 목적의 문서를 반복 생성하지 않는다.
+
+⸻
+
+17. MINIMAL REPORTING PROTOCOL
+
+17.1 Intermediate Reporting
+
+Phase 내 세부 단계마다 사용자에게 보고하지 않는다.
+
+Phase가 완료되어도 사용자 응답을 기다리지 않는다.
+
+다음 상황에서만 채팅 보고를 수행한다.
+
+* User Decision Required
+* External Authorization Required
+* Unresolvable Blocker
+* Unavoidable Session Interruption
+* Production Release Completion
+
+중간 보고가 필요한 경우 한두 문장 이내로 작성한다.
+
+보고를 위해 작업을 중단하지 않는다.
+
+17.2 Session Interruption Report
+
+실행 시간 또는 컨텍스트 제한으로 작업이 중단되는 경우 다음 정보만 제공한다.
+
+* Current Phase
+* Current Subphase
+* Last Verified Commit
+* Blocker if any
+* Resume Instruction
+
+새로운 전체 Master Prompt를 생성하지 않는다.
+
+기존 통합 실행 문서와 상태 파일로 복구한다.
+
+17.3 Final Release Report
+
+P10 완료 후 채팅 최종 보고는 원칙적으로 200단어 이내로 제한한다.
+
+다음 형식을 사용한다.
+
+Project: SinVocab
+
+Release Status:
+
+* COMPLETE / PARTIAL / BLOCKED
+
+Phase Status:
+
+* P05:
+* P06:
+* P07:
+* P08:
+* P09:
+* P10:
+
+Production:
+
+* Hosting URL:
+* Firebase Project ID:
+* Firebase Plan:
+* Google Authentication:
+* Administrator Setup:
+
+Validation:
+
+* Tests:
+* Security:
+* Production Build:
+* Production Smoke Tests:
+
+GitHub:
+
+* Branch:
+* Commit:
+* Push:
+* Main Merge:
+
+Graphifyy:
+
+* Updated / Not Updated
+
+Reports:
+
+* Actual Release Report Path
+
+Required User Actions:
+
+* Only if required
+
+Remaining Issues:
+
+* Only actual issues
+
+Next Phase:
+
+* P11 Stabilization & Maintenance
+
+중대한 보안 문제, 실패한 검사, 미완료 작업 및 사용자 조치는 출력 최소화를 이유로 누락하지 않는다.
+
+전체 기술 보고서를 채팅에 복사하지 않는다.
+
+⸻
+
+18. PERSISTENT PROJECT GOVERNANCE
+
+다음 규칙을 AGENTS.md 또는 기존 프로젝트 운영 규칙에 유지한다.
+
+* Graph-first Exploration
+* Targeted Source Inspection
+* Change Impact Analysis
+* Graph Maintenance
+* Input Token Optimization
+* Output Token Optimization
+* Autonomous Execution
+* Continuous Multi-phase Execution
+* Minimal Progress Reporting
+* Context Recovery
+* Minimal Final Report
+* Zero-cost Operation
+* Security-first Development
+
+이미 존재하는 규칙은 중복 추가하지 않는다.
+
+기존 규칙과 충돌하는 경우 최신 사용자 요구사항 및 안전한 운영 원칙에 맞춰 정리한다.
+
+이후 Phase에서도 동일한 개발 및 보고 방식을 유지한다.
+
+⸻
+
+19. EXECUTION PRIORITY
+
+다음 우선순위를 유지한다.
+
+1. Explicit User Requirements
+2. Security & Data Integrity
+3. Zero-cost Operation
+4. Product Quality
+5. Code Quality
+6. Actual Testing & Verification
+7. Development Continuity
+8. Development Efficiency
+9. Token Optimization
+
+하위 우선순위를 위해 상위 기준을 희생하지 않는다.
+
+⸻
+
+20. FINAL EXECUTION COMMAND
+
+지금부터 SinVocab의 실제 저장소 상태를 확인한다.
+
+기존 P04 완료 상태 및 이미 진행된 P05 작업을 보존한다.
+
+최초 미완료 세부 단계부터 실행한다.
+
+최신 단어 데이터 요구사항을 적용한다.
+
+기존 단어 참조 구조 및 불필요한 기능을 제거한다.
+
+전체 단어 목록을 기본 화면으로 구현한다.
+
+단어와 뜻을 기본 표시하고 Chevron으로 품사 및 예문을 펼칠 수 있도록 한다.
+
+실제 단어장 및 단어 CRUD, 이동, 독립 복사를 완성한다.
+
+세 가지 무료 사전 API를 연동한다.
+
+별도 사전 검색 페이지를 구현한다.
+
+사전 검색 결과에서 단어장에 추가할 수 있도록 한다.
+
+조회 실패 시 원인을 안내하고 Retry 또는 Manual Entry를 사용자가 선택하도록 한다.
+
+기존 디자인 시스템을 유지한다.
+
+공동 단어장 및 역할 기반 접근 권한을 완성한다.
+
+읽기 전용 오프라인 기능 및 PWA를 완성한다.
+
+전체 시스템을 통합 검증한다.
+
+프로젝트 소유자가 준비한 Firebase Spark 환경을 확인한다.
+
+필요한 운영 권한과 배포 승인을 확인한 후 정식 배포를 수행한다.
+
+실제 운영 환경에서 서비스 동작을 검증한다.
+
+각 Phase의 완료 조건을 충족하면 사용자 응답을 기다리지 않고 다음 Phase로 진행한다.
+
+Graphifyy와 기존 Agent Skills를 적극 활용한다.
+
+입력 및 출력 토큰을 최소화한다.
+
+상세한 개발 기록과 검증 근거는 저장소에 보존한다.
+
+세션이 중단되어도 기존 상태 파일을 기반으로 정식 출시까지 이어서 실행할 수 있도록 한다.
+
+P10 Production Release 완료를 최종 목표로 한다.
+
+P11 이후의 기능은 시작하지 않는다.
+
+Begin execution.

@@ -71,10 +71,13 @@ service cloud.firestore {
   }
   match /words/{w}{
     function sense(x){
-      return x is map && x.keys().hasOnly(['ko','pos','example']) &&
-        x.ko is string && x.ko.size()<=1000 && x.ko.matches('.*[가-힣].*') &&
-        (!('pos' in x) || (x.pos is string && x.pos.size()<=60 && x.pos.matches('.*[^\\s].*'))) &&
-        (!('example' in x) || (x.example is string && x.example.size()<=1500 && x.example.matches('.*[a-zA-Z].*')));
+      let pos=x.get('pos','noun');
+      let example=x.get('example','A');
+      return x.keys().hasOnly(['ko','pos','example','origin']) &&
+        x.get('origin','ko-1').matches('(ko|en)-[1-9][0-9]{0,15}') &&
+        x.ko.size()<=1000 && x.ko.matches('.*[가-힣].*') &&
+        pos.size()<=60 && pos.matches('.*[^\\s].*') &&
+        example.size()<=1500 && example.matches('.*[a-zA-Z].*');
     }
     function valid(d){
       let s=d.senses;

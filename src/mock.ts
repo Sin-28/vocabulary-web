@@ -1,3 +1,4 @@
+import { compare } from "./search";
 import type { Library, Deck, Word } from "./domain";
 import { decode, searchKey } from "./model";
 export function memory(size = 3): Library {
@@ -48,6 +49,17 @@ export function memory(size = 3): Library {
       return () => {
         notify = () => {};
       };
+    },
+    async sorted(deck, sort, size) {
+      const data = words
+        .filter((w) => w.deck === deck)
+        .sort((a, b) => compare(a, b, sort));
+      let i = 0;
+      async function next(): Promise<import("./domain").SortedPage> {
+        performance.mark("demo-page");
+        return { rows: data.slice(i, (i += size)), next };
+      }
+      return next();
     },
     async page(deck, after, key, size = 40) {
       performance.mark("demo-page");

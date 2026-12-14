@@ -22,6 +22,10 @@ const revision = {
 const korean = text(1000).regex(/[가-힣]/);
 const meaning = z.strictObject({
   ko: korean,
+  origin: z
+    .string()
+    .regex(/^(ko|en)-[1-9][0-9]{0,15}$/)
+    .optional(),
   pos: text(60).optional(),
   example: text(1500).regex(/[a-z]/i).optional(),
 });

@@ -1,14 +1,20 @@
+import { Dictionary, Credit } from "./LookupPanel";
+import { browse, matches, type Sort } from "./search";
+import { searchKey } from "./model";
+import { Icon } from "./ui";
 import { useState, useEffect } from "react";
 import type { Deck, Word, Library } from "./domain";
 import { Editor, writable, type Selection } from "./Editor";
 import { type Status, failure, translate, formats } from "./messages";
 function Row({
+  navigate,
   word: w,
   book,
   api,
   en,
   open,
 }: {
+  navigate: (id: string) => void;
   word: Word;
   book: Deck;
   api: Library;
@@ -25,8 +31,8 @@ function Row({
         aria-expanded={expanded}
         onClick={() => toggle(!expanded)}
       >
-        <strong>{w.term}</strong>
-        <span>{w.senses.map((x) => x.ko).join(" · ")}</span>
+        <strong lang="en">{w.term}</strong>
+        <span lang="ko">{w.senses.map((x) => x.ko).join(" · ")}</span>
         <svg
           width="20"
           height="20"
@@ -45,6 +51,7 @@ function Row({
         <div className="detail">
           {w.senses.map((s, i) => (
             <div key={i}>
+              {s.origin && <Credit origin={s.origin} en={en} />}
               {s.pos && <small>{s.pos} </small>}
               {s.ko}
               {s.example && <p lang="en">{s.example}</p>}
@@ -52,8 +59,9 @@ function Row({
           ))}
           <p>
             <small>
-              {book.name} · {en ? "Created" : "생성"} {date.format(w.createdAt)}{" "}
-              · {en ? "Updated" : "수정"} {date.format(w.updatedAt)}
+              <button onClick={() => navigate(book.id)}>{book.name}</button> ·{" "}
+              {en ? "Created" : "생성"} {date.format(w.createdAt)} ·{" "}
+              {en ? "Updated" : "수정"} {date.format(w.updatedAt)}
             </small>
           </p>
           {writable(book, api.uid) && (
@@ -64,7 +72,7 @@ function Row({
               <button onClick={() => select("move")}>
                 {en ? "Move" : "이동"}
               </button>
-              <button onClick={() => select("remove")}>
+              <button className="danger" onClick={() => select("remove")}>
                 {en ? "Delete" : "삭제"}
               </button>
             </>
@@ -77,8 +85,9 @@ function Row({
     </article>
   );
 }
-type Cursor = { index: number; offset: number; after?: string };
 export function Workspace({ api, en }: { api: Library; en: boolean }) {
+  const [dictionary, visit] = useState(false);
+  const [term, setTerm] = useState("");
   const [books, list] = useState<Deck[]>();
   const [selected, choose] = useState("");
   const [rows, show] = useState<Word[]>([]);
@@ -87,8 +96,10 @@ export function Workspace({ api, en }: { api: Library; en: boolean }) {
   const [available, updateAvailable] = useState<Deck[]>();
   const [version, refresh] = useState(0);
   const [reload, retry] = useState(0);
-  const [history, go] = useState<Cursor[]>([]);
-  const [next, more] = useState<Cursor>();
+  const [page, go] = useState(0);
+  const [query, search] = useState("");
+  const [sort, order] = useState<Sort>("az");
+  const [fetchMore, setFetch] = useState<() => void>();
   const [loading, load] = useState(true);
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const book = books?.find((b) => b.id === selected);
@@ -112,7 +123,7 @@ export function Workspace({ api, en }: { api: Library; en: boolean }) {
         previous = visible;
         updateAvailable(data.filter((b) => !b.closing));
         show([]);
-        go([]);
+        go(0);
         load(true);
         open((s) =>
           s?.book &&
@@ -146,55 +157,49 @@ export function Workspace({ api, en }: { api: Library; en: boolean }) {
   }, [api, reload]);
   useEffect(() => {
     if (!available) return;
-    let live = true;
+    const control = new AbortController();
     const active = available.filter(
-      (x) => !x.closing && x.count && (!selected || selected === x.id),
+      (d) => d.count && (!selected || d.id === selected),
     );
+    const stream = browse(api, active, sort, control.signal);
+    let busy = false;
+    let remaining = active.reduce((n, d) => n + d.count, 0);
     async function read() {
+      if (busy || control.signal.aborted) return;
+      busy = true;
       load(true);
-      show([]);
-      more(undefined);
-      const batch: Word[] = [];
-      let { index, after, offset } = history.at(-1) ?? { index: 0, offset: 0 };
-      while (active[index] && batch.length < 40) {
-        const d = active[index]!;
-        const n = 40 - batch.length;
-        const page = await api.page(d.id, after, undefined, n);
-        if (!live) return;
-        batch.push(...page);
-        offset += page.length;
-        if (page.length === n && offset < d.count) {
-          after = page[n - 1]!.id;
-          break;
+      try {
+        const batch: Word[] = [];
+        while (remaining && batch.length < 40) {
+          const item = await stream.next();
+          if (control.signal.aborted) return;
+          if (item.done) break;
+          batch.push(item.value);
+          remaining--;
         }
-        offset = 0;
-        index++;
-        after = undefined;
-      }
-      if (live) {
-        show(batch);
-        more(
-          active[index]
-            ? { index, offset, ...(after ? { after } : {}) }
-            : undefined,
-        );
-        load(false);
+        show((prev) => prev.concat(batch));
+        setFetch(remaining ? () => read : undefined);
+      } catch (e) {
+        if (!control.signal.aborted) {
+          fail(failure(e));
+          open(undefined);
+          show([]);
+        }
+      } finally {
+        busy = false;
+        if (!control.signal.aborted) load(false);
       }
     }
-    read().catch((e) => {
-      if (live) {
-        fail(failure(e));
-        load(false);
-        open(undefined);
-      }
-    });
-    return () => {
-      live = false;
-    };
-  }, [available, selected, history, version, api]);
+    show([]);
+    go(0);
+    setFetch(undefined);
+    void read();
+    return () => control.abort();
+  }, [available, selected, version, api, sort]);
   const select = (k: string) => {
+    if (k === selected) return;
     choose(k);
-    go([]);
+    go(0);
     show([]);
   };
   if (error)
@@ -214,94 +219,279 @@ export function Workspace({ api, en }: { api: Library; en: boolean }) {
       </div>
     );
   if (!books) return <p>{t("불러오는 중", "Loading")}…</p>;
+  const active = books.filter((b) => !b.closing);
+  const total = active.reduce((n, b) => n + b.count, 0);
+  const count = book?.count ?? (selected ? 0 : total);
+  const canAdd = book
+    ? writable(book, api.uid)
+    : !selected && active.some((b) => writable(b, api.uid));
+  const add = () => open({ type: "save", ...(book ? { book } : {}) });
+  const create = () => open({ type: "deck" });
+  const key = searchKey(query);
+  const filtered = key ? rows.filter((w) => matches(w, key)) : rows;
+  const visible = filtered.slice(page * 40, page * 40 + 40);
+  const all = t("전체 단어", "All words");
   return (
     <>
-      <div className="actions">
-        <select
-          aria-label={t("단어장", "Deck")}
-          value={selected}
-          onChange={(e) => select(e.target.value)}
-        >
-          <option value="">
-            {t("전체 단어", "All words")} ·{" "}
-            {books.reduce((n, b) => n + (b.closing ? 0 : b.count), 0)}
-          </option>
-          {books
-            .filter((b) => !b.closing || b.owner === api.uid)
-            .map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.readers.length > 1
-                  ? t("공동", "Shared")
-                  : t("개인", "Personal")}{" "}
-                · {b.name} ({b.count})
-              </option>
-            ))}
-        </select>
-        <button onClick={() => open({ type: "deck" })}>
-          {t("단어장 만들기", "New deck")}
-        </button>
-        {(!selected
-          ? books.some((b) => writable(b, api.uid))
-          : book && writable(book, api.uid)) && (
-          <button
-            className="primary"
-            onClick={() => open({ type: "save", ...(book ? { book } : {}) })}
-          >
-            {t("단어 추가", "Add word")}
-          </button>
-        )}
-      </div>
-      <h1>{book?.name ?? t("전체 단어", "All words")}</h1>
-      {selected && !book && (
-        <p>
-          {t("삭제되었거나 접근 권한이 없습니다.", "Deleted or access denied.")}
-        </p>
-      )}
-      {book && (
+      {dictionary ? (
         <>
-          {book.description && <p>{book.description}</p>}
-          {book.owner === api.uid && (
-            <>
-              {!book.closing && (
-                <button onClick={() => open({ type: "deck", book })}>
-                  {t("단어장 수정", "Edit deck")}
+          <button
+            onClick={() => {
+              select("");
+              visit(false);
+            }}
+          >
+            {all}
+          </button>
+          <h1>{t("사전 검색", "Dictionary")}</h1>
+          <Dictionary
+            en={en}
+            value={term}
+            set={setTerm}
+            manual={() => open({ type: "save", seed: term })}
+            {...(active.some((b) => writable(b, api.uid))
+              ? {
+                  pick: (c: import("./dictionary").Candidate) => {
+                    if (c.ko)
+                      open({
+                        type: "save",
+                        seed: term,
+                        candidate: { ...c, ko: c.ko },
+                      });
+                  },
+                }
+              : {})}
+          />
+        </>
+      ) : (
+        <>
+          <div className="overview">
+            <div>
+              <h1>{book?.name ?? all}</h1>
+              <p>
+                {en
+                  ? count + " word" + (count === 1 ? "" : "s")
+                  : "단어 " + count + "개"}{" "}
+                ·{" "}
+                {book
+                  ? book.readers.length > 1
+                    ? t("공동 단어장", "Shared deck")
+                    : t("개인 단어장", "Personal deck")
+                  : en
+                    ? active.length + " deck" + (active.length === 1 ? "" : "s")
+                    : "단어장 " + active.length + "개"}
+              </p>
+            </div>
+            <div className="actions">
+              <button onClick={() => visit(true)}>
+                {t("사전 검색", "Dictionary")}
+              </button>
+              <button className={canAdd ? "" : "primary"} onClick={create}>
+                <Icon name={canAdd ? "book" : "plus"} />
+                {t("단어장 만들기", "New deck")}
+              </button>
+              {canAdd && (
+                <button className="primary" onClick={add}>
+                  <Icon name="plus" />
+                  {t("단어 추가", "Add word")}
                 </button>
               )}
-              <button onClick={() => open({ type: "drop", book })}>
-                {book.closing
-                  ? t("삭제 재개", "Resume deletion")
-                  : t("단어장 삭제", "Delete deck")}
+            </div>
+          </div>
+          <div className="toolbar">
+            <div
+              className="shortcuts"
+              role="group"
+              aria-label={t("단어장 바로가기", "Deck shortcuts")}
+            >
+              <button aria-pressed={!selected} onClick={() => select("")}>
+                {t("전체", "All")}
               </button>
-            </>
+              {active.slice(0, 3).map((b) => (
+                <button
+                  key={b.id}
+                  title={b.name}
+                  aria-pressed={selected === b.id}
+                  onClick={() => select(b.id)}
+                >
+                  <span>{b.name}</span>
+                </button>
+              ))}
+            </div>
+            <div className="chooser">
+              <Icon name="book" />
+              <select
+                aria-label={t("단어장", "Deck")}
+                value={selected}
+                onChange={(e) => select(e.target.value)}
+              >
+                <option value="">
+                  {t("전체 단어", "All words")} · {total}
+                </option>
+                {books
+                  .filter((b) => !b.closing || b.owner === api.uid)
+                  .map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.readers.length > 1
+                        ? t("공동", "Shared")
+                        : t("개인", "Personal")}{" "}
+                      · {b.name} ({b.count})
+                    </option>
+                  ))}
+              </select>
+            </div>
+          </div>
+          {selected && !book && (
+            <p>
+              {t(
+                "삭제되었거나 접근 권한이 없습니다.",
+                "Deleted or access denied.",
+              )}
+            </p>
+          )}
+          {book && (
+            <div className="book-tools">
+              {book.description && <p>{book.description}</p>}
+              {book.owner === api.uid && (
+                <>
+                  {!book.closing && (
+                    <button onClick={() => open({ type: "deck", book })}>
+                      {t("단어장 수정", "Edit deck")}
+                    </button>
+                  )}
+                  <button
+                    className="danger"
+                    onClick={() => open({ type: "drop", book })}
+                  >
+                    {book.closing
+                      ? t("삭제 재개", "Resume deletion")
+                      : t("단어장 삭제", "Delete deck")}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+          <div className="book-tools">
+            <input
+              type="search"
+              aria-label={t("저장 단어 검색", "Search saved words")}
+              placeholder={t(
+                "영어 단어 또는 한국어 뜻",
+                "English or Korean meaning",
+              )}
+              value={query}
+              onChange={(e) => {
+                search(e.target.value);
+                go(0);
+              }}
+            />
+            <button
+              onClick={() =>
+                order(
+                  ({ az: "za", za: "new", new: "old", old: "az" } as const)[
+                    sort
+                  ],
+                )
+              }
+            >
+              {t("정렬", "Sort")} ·{" "}
+              {
+                {
+                  az: "A → Z",
+                  za: "Z → A",
+                  new: t("최신순", "Newest"),
+                  old: t("오래된순", "Oldest"),
+                }[sort]
+              }
+            </button>
+          </div>
+          {key && (
+            <p role="status">
+              {t("검색 결과", "Matches")} {filtered.length} ·{" "}
+              {t("확인한 단어", "Checked")} {rows.length}/{count}
+            </p>
+          )}
+          {loading ? (
+            <p>{t("불러오는 중", "Loading")}…</p>
+          ) : key && !visible.length ? (
+            <p>
+              {fetchMore
+                ? t("확인한 범위에 결과가 없습니다.", "No matches so far.")
+                : t("검색 결과가 없습니다.", "No matches.")}
+            </p>
+          ) : !rows.length ? (
+            <div className="empty">
+              <Icon name="book" />
+              <strong>
+                {t("표시할 단어가 없습니다.", "No words to display.")}
+              </strong>
+              {canAdd ? (
+                <>
+                  <p>
+                    {t(
+                      "첫 단어와 뜻을 기록해 보세요.",
+                      "Add a word and its meaning to get started.",
+                    )}
+                  </p>
+                  <button onClick={add}>
+                    <Icon name="plus" />
+                    {t("첫 단어 추가", "Add your first word")}
+                  </button>
+                </>
+              ) : !selected && !active.length ? (
+                <>
+                  <p>
+                    {t(
+                      "단어를 담을 단어장을 먼저 만들어 주세요.",
+                      "Create a deck to start collecting words.",
+                    )}
+                  </p>
+                  <button onClick={create}>
+                    <Icon name="plus" />
+                    {t("첫 단어장 만들기", "Create your first deck")}
+                  </button>
+                </>
+              ) : null}
+            </div>
+          ) : (
+            visible.map((w) => (
+              <Row
+                navigate={select}
+                key={w.id}
+                word={w}
+                book={books.find((b) => b.id === w.deck)!}
+                api={api}
+                en={en}
+                open={open}
+              />
+            ))
+          )}
+          {page > 0 && (
+            <button disabled={loading} onClick={() => go(page - 1)}>
+              {t("이전", "Previous")}
+            </button>
+          )}
+          {filtered.length > (page + 1) * 40 ? (
+            <button disabled={loading} onClick={() => go(page + 1)}>
+              {t("다음", "Next")}
+            </button>
+          ) : (
+            fetchMore && (
+              <button
+                disabled={loading}
+                onClick={() => {
+                  if (visible.length === 40) go(page + 1);
+                  fetchMore();
+                }}
+              >
+                {key
+                  ? t("다음 40개 검색", "Search next 40")
+                  : t("다음", "Next")}
+              </button>
+            )
           )}
         </>
-      )}
-      {loading ? (
-        <p>{t("불러오는 중", "Loading")}…</p>
-      ) : !rows.length ? (
-        <p>{t("표시할 단어가 없습니다.", "No words to display.")}</p>
-      ) : (
-        rows.map((w) => (
-          <Row
-            key={w.id}
-            word={w}
-            book={books.find((b) => b.id === w.deck)!}
-            api={api}
-            en={en}
-            open={open}
-          />
-        ))
-      )}
-      {!!history.length && (
-        <button disabled={loading} onClick={() => go(history.slice(0, -1))}>
-          {t("이전", "Previous")}
-        </button>
-      )}
-      {next && (
-        <button disabled={loading} onClick={() => go([...history, next])}>
-          {t("다음", "Next")}
-        </button>
-      )}
+      )}{" "}
       {edit && (
         <Editor
           selection={edit}
@@ -313,6 +503,7 @@ export function Workspace({ api, en }: { api: Library; en: boolean }) {
             if (edit.word) refresh((v) => v + 1);
           }}
           done={() => {
+            visit(false);
             open(undefined);
             if (edit.type === "drop") select("");
             if (edit.type === "save" && edit.word) refresh(version + 1);

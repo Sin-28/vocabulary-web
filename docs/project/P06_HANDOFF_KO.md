@@ -1,6 +1,6 @@
 # P06 Dictionary Automation & Search 인계
 
-별도 지시 후 시작한다. [현재 모델](../architecture/MODEL.md) · [세 공급원과 권리](../architecture/DICTIONARY.md) · [검증 및 위험](../reports/P05_VALIDATION_REPORT_KO.md).
+통합 실행 지시 수신. 아래는 착수 시점 기준이다. [현재 모델](../architecture/MODEL.md) · [세 공급원과 권리](../architecture/DICTIONARY.md) · [검증 및 위험](../reports/P05_VALIDATION_REPORT_KO.md).
 
 1. src/Editor.tsx의 신규 save에서만 검색 버튼·Enter를 연결한다. 영어 표현과 뜻마다 ko, pos, example만 투영한다. 어댑터 세 개는 병렬, 실패 시 수동 입력. 후보 확인만으로 쓰지 않는다.
 2. 현재는 직접 작성만 허용한다. 필드별 출처·판·저자·재사용 조건·변경 표시 보존을 먼저 설계하고 model.ts, Rules, 이동·독립 복사와 표시를 함께 검증한다. 권리가 모호한 후보를 저장하지 않는다.

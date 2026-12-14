@@ -7,7 +7,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.goto(url);
     const rows = page.locator(".entry");
     await expect(rows).toHaveCount(3);
-    await rows.first().press("Enter");
+    await rows.filter({ hasText: "take off" }).press("Enter");
     await rows.nth(1).press("Space");
     await expect(page.locator(".detail")).toHaveCount(2);
     await expect(page.getByText("We take off at noon.")).toBeVisible();
@@ -52,7 +52,11 @@ test("N01 bounded rendering and conversion", async ({ page }) => {
     });
     const paging = await measure(async () => {
       await page.getByText("다음", { exact: true }).click();
-      await expect(rows.first()).toContainText("sample 40");
+      const expected = Array.from(
+        { length: size - 3 },
+        (_, i) => "sample " + (i + 3),
+      ).sort()[38]!;
+      await expect(rows.first().locator("strong")).toHaveText(expected);
     });
     const switchDeck = await measure(async () => {
       await page.getByRole("combobox").selectOption("1");
@@ -102,4 +106,115 @@ test("N01 bounded rendering and conversion", async ({ page }) => {
     );
     expect(metrics.requests).toBe(4);
   }
+});
+
+test("R03 W01 empty deck, responsive editor and focus return", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1100, height: 660 });
+  await page.goto(url);
+  const travel = page.getByRole("button", { name: "Travel", exact: true });
+  await travel.click();
+  await expect(travel).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("combobox")).toHaveValue("1");
+  const first = page.getByRole("button", { name: "첫 단어 추가" });
+  await first.click();
+  await expect(page.getByLabel("저장 단어장")).toHaveValue("1");
+  for (const width of [1100, 768, 320]) {
+    await page.setViewportSize({ width, height: 520 });
+    await page.getByLabel("영어 예문 1").focus();
+    await expect(page.getByLabel("영어 예문 1")).toBeInViewport();
+    await expect(page.getByRole("button", { name: "저장" })).toBeInViewport();
+    expect(
+      await page
+        .getByRole("dialog")
+        .evaluate((d) => d.scrollWidth <= d.clientWidth),
+    ).toBe(true);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+});
+
+test("S01 S02 saved search and deck navigation", async ({ page }) => {
+  await page.goto(url);
+  const input = page.getByRole("searchbox");
+  await input.fill("  TAKE    oF ");
+  await expect(page.locator(".entry")).toHaveCount(1);
+  await input.fill("벗다".normalize("NFD"));
+  await page.locator(".entry").click();
+  await page.locator(".detail button").filter({ hasText: "Everyday" }).click();
+  await expect(page.getByRole("heading", { name: "Everyday" })).toBeVisible();
+  await input.clear();
+  await page.getByRole("button", { name: /A → Z/ }).click();
+  await expect(page.locator(".entry").first()).toContainText("take off");
+});
+
+test("D01 D02 explicit lookup, partial results and reviewed import", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route(
+    /https:\/\/(api\.dictionaryapi\.dev|en\.wiktionary\.org|ko\.wiktionary\.org)\//,
+    async (route) => {
+      requests++;
+      const host = new URL(route.request().url()).hostname;
+      if (host.startsWith("api.")) return route.fulfill({ status: 503 });
+      const text = host.startsWith("en.")
+        ? '<h2>English</h2><h3>Noun</h3><h4>Translations</h4><div class="translations"><span lang="ko">사과</span></div>'
+        : "<h2>영어</h2><h3>명사</h3><ol><li>사과나무</li></ol>";
+      await route.fulfill({
+        json: { parse: { title: "apple", revid: 123, text } },
+      });
+    },
+  );
+  await page.goto(url);
+  await page.getByText("사전 검색", { exact: true }).click();
+  const term = page.getByLabel("영어 단어 또는 표현");
+  await term.fill("apple");
+  expect(requests).toBe(0);
+  await term.press("Enter");
+  await expect(page.getByText("공급자 오류")).toBeVisible();
+  expect(requests).toBe(3);
+  await expect(page.getByText("다시 시도")).toBeVisible();
+  await page
+    .locator("article")
+    .filter({ hasText: "Noun" })
+    .getByRole("button")
+    .click();
+  await expect(page.locator("dialog .sense input").first()).toHaveValue("사과");
+  await page.keyboard.press("Escape");
+  await expect(term).toHaveValue("apple");
+  await page.getByText("직접 입력").click();
+  await expect(page.locator("dialog input").first()).toHaveValue("apple");
+});
+
+test("D01 semantic boundaries and examples stay with their senses", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const values = await page.evaluate(async () => {
+    const file = "/src/dictionary.ts";
+    const { extract } = await import(/* @vite-ignore */ file);
+    const parse = (text: string) =>
+      extract("ko", { parse: { text, title: "light", revid: 71 } }, "light");
+    const noun =
+      '<h3>명사</h3><ol><li>빛<dl><dd><span class="e-example" lang="en">The light is bright.</span></dd></dl></li></ol>';
+    const adj = "<h3>형용사</h3><ol><li>가벼운</li></ol>";
+    return [
+      parse("<h2>영어</h2>" + noun + adj),
+      parse("<h2>영어</h2>" + adj + noun + "<h2>독일어</h2>" + adj),
+    ];
+  });
+  const noun = {
+    ko: "빛",
+    origin: "ko-71",
+    pos: "명사",
+    example: "The light is bright.",
+  };
+  const adj = { ko: "가벼운", origin: "ko-71", pos: "형용사" };
+  expect(values).toEqual([
+    [noun, adj],
+    [adj, noun],
+  ]);
 });

@@ -1,5 +1,5 @@
 /* global self,caches,URL,fetch */
-const version = "sin-shell-1";
+const version = "sin-shell-2";
 const files = ["/icon.svg", "/manifest.webmanifest"];
 self.addEventListener("install", (event) =>
   event.waitUntil(caches.open(version).then((cache) => cache.addAll(files))),

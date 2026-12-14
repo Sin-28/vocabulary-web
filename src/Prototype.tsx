@@ -1,3 +1,4 @@
+import { Brand, Icon } from "./ui";
 import { useState } from "react";
 import { memory } from "./mock";
 import { Workspace } from "./Workspace";
@@ -9,15 +10,22 @@ export function Prototype() {
   const [en, language] = useState(false);
   const [dark, theme] = useState(false);
   return (
-    <div className={"app" + (dark ? " dark" : "")}>
+    <div lang={en ? "en" : "ko"} className={"app" + (dark ? " dark" : "")}>
       <main className="workspace">
         <header>
-          <strong>SinVocab · Demo</strong>
+          <Brand demo />
           <button onClick={() => language(!en)}>
             {en ? "한국어" : "English"}
           </button>
-          <button onClick={() => theme(!dark)}>
-            {en ? "Toggle theme" : "테마 변경"}
+          <button
+            className="theme"
+            title={en ? "Toggle theme" : "테마 변경"}
+            onClick={() => theme(!dark)}
+          >
+            <Icon name={dark ? "sun" : "moon"} />
+            <span className="theme-label">
+              {en ? "Toggle theme" : "테마 변경"}
+            </span>
           </button>
         </header>
         <Workspace api={api} en={en} />

@@ -1,9 +1,16 @@
+import { Dictionary, Credit } from "./LookupPanel";
 import { useState } from "react";
 import type { Action, Deck, Word, Library } from "./domain";
 import { Modal, Field } from "./ui";
 import { searchKey } from "./model";
 import { failure, translate } from "./messages";
-export type Selection = { type: Action["type"]; book?: Deck; word?: Word };
+export type Selection = {
+  type: Action["type"];
+  seed?: string;
+  candidate?: Word["senses"][number];
+  book?: Deck;
+  word?: Word;
+};
 export const writable = (b: Deck, uid: string) =>
   !b.closing && (b.owner === uid || b.editors.includes(uid));
 export function Editor({
@@ -28,8 +35,10 @@ export function Editor({
   const [id] = useState(() => crypto.randomUUID());
   const [name, setName] = useState(book?.name ?? "");
   const [description, describe] = useState(book?.description ?? "");
-  const [term, setTerm] = useState(word?.term ?? "");
-  const [senses, set] = useState(word?.senses ?? [{ ko: "" }]);
+  const [term, setTerm] = useState(word?.term ?? selection.seed ?? "");
+  const [senses, set] = useState(
+    word?.senses ?? [selection.candidate ?? { ko: "" }],
+  );
   const [deck, target] = useState(type === "save" ? (book?.id ?? "") : "");
   const [busy, wait] = useState(false);
   const [error, fail] = useState("");
@@ -136,7 +145,7 @@ export function Editor({
             </>
           ) : (
             <>
-              {book && (
+              {book && (word || type === "drop") && (
                 <p>
                   {book.name} · {type === "drop" ? book.count : word?.term}
                 </p>
@@ -171,16 +180,53 @@ export function Editor({
               )}
               {type === "save" && (
                 <>
-                  <Field
-                    label={t("영어 단어 또는 표현", "English word or phrase")}
-                    value={term}
-                    set={setTerm}
-                  />
+                  {word ? (
+                    <Field
+                      label={t("영어 단어 또는 표현", "English word or phrase")}
+                      placeholder="ephemeral"
+                      value={term}
+                      set={setTerm}
+                    />
+                  ) : (
+                    <Dictionary
+                      en={en}
+                      value={term}
+                      set={setTerm}
+                      manual={() =>
+                        document
+                          .querySelector<HTMLInputElement>(".sense input")
+                          ?.focus()
+                      }
+                      {...(senses.length < 8
+                        ? {
+                            pick: (c: import("./dictionary").Candidate) => {
+                              if (!c.ko) return;
+                              const item = { ...c, ko: c.ko };
+                              set(
+                                senses.length === 1 &&
+                                  !Object.values(senses[0]!).some(Boolean)
+                                  ? [item]
+                                  : [...senses, item],
+                              );
+                              warn("");
+                            },
+                          }
+                        : {})}
+                    />
+                  )}
                   {senses.map((s, i) => (
-                    <div key={i}>
+                    <div className="sense" key={i}>
                       {(["ko", "pos", "example"] as const).map((k, j) => (
                         <Field
                           key={k}
+                          area={k === "example"}
+                          placeholder={
+                            {
+                              ko: "덧없는, 일시적인",
+                              pos: t("형용사", "adjective"),
+                              example: "The beauty of spring is ephemeral.",
+                            }[k]
+                          }
                           label={
                             [
                               t("한국어 뜻", "Korean meaning"),
@@ -204,6 +250,7 @@ export function Editor({
                           }
                         />
                       ))}
+                      {s.origin && <Credit origin={s.origin} en={en} />}
                       {senses.length > 1 && (
                         <button
                           type="button"
@@ -230,7 +277,12 @@ export function Editor({
         <footer>
           {error && <p role="alert">{error}</p>}
           {warning && <p role="alert">{warning}</p>}
-          <button className="primary" disabled={busy}>
+          <button
+            className={
+              type === "drop" || type === "remove" ? "destructive" : "primary"
+            }
+            disabled={busy}
+          >
             {busy
               ? title + "…"
               : warning

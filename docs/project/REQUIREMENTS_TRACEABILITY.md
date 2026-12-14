@@ -86,3 +86,11 @@ R05 개발 지원 · [Graphify 검증](../reports/GRAPHIFY.md)에서 입력 제�
 ## P05 검증 연결
 
 TC-001·005–012·014–021 → tests/session.browser.ts, tests/prototype.spec.ts 및 tests/model.test.ts. TC-003·013–018·038–042·053·059 → tests/contracts.mjs. TC-050 및 N01 → tests/prototype.spec.ts. 상세 범위와 후속 단계 구분은 [검증 보고](../reports/P05_VALIDATION_REPORT_KO.md)를 따른다.
+
+R05 · [디자인 도구 검증](../reports/DESIGN_SKILLS_KO.md) · 스킬 재귀 해시, CLI 인식, 로컬 검색과 전체 회귀.
+
+R03 / W01 · [UI 검증 44/44](../reports/UI_REFRESH_KO.md) · tests/prototype.spec.ts 빈 단어장 키보드 흐름 및 편집창 반응형 검사, tests/app.spec.ts 정적 캐시, tests/session.browser.ts 로그인 회귀.
+
+## P06 검증 연결
+
+S01–02 TC-022–028은 tests/prototype.spec.ts의 저장 단어 검색·이동·페이지와 tests/contracts.mjs의 권한 경계로 확인한다. TC-024의 다른 소속 검색은 전체 범위 선택 시 적용한다. D01–02 TC-057–058은 합성 실패·후보 선택·뜻 순서 반전, 별도 poc/release-probe.mjs와 Rules의 origin 검증에 연결한다. [증거와 한계](../reports/P06_VALIDATION_REPORT_KO.md)

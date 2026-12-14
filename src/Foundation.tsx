@@ -1,3 +1,4 @@
+import { Brand, Icon } from "./ui";
 import { Workspace } from "./Workspace";
 import { useState, useEffect, useRef } from "react";
 import { connect, type Session } from "./firebase";
@@ -60,10 +61,21 @@ export function Foundation({
     "unregistered",
   ].includes(status);
   return (
-    <div className={"app" + (dark ? " dark" : "")}>
+    <div lang={en ? "en" : "ko"} className={"app" + (dark ? " dark" : "")}>
       <main className={allowed ? "workspace" : "login"}>
         <header>
-          <strong>SinVocab</strong>
+          {allowed ? (
+            <a
+              className="home"
+              title={t("home")}
+              href="#home"
+              onClick={() => resetHome((x) => x + 1)}
+            >
+              <Brand />
+            </a>
+          ) : (
+            <Brand />
+          )}
           <button
             disabled={waiting}
             onClick={() =>
@@ -73,12 +85,15 @@ export function Foundation({
             {en ? "한국어" : "English"}
           </button>
           <button
+            className="theme"
+            title={t("theme")}
             disabled={waiting}
             onClick={() =>
               profile ? client.current?.save(en, !dark) : theme(!dark)
             }
           >
-            {t("theme")}
+            <Icon name={dark ? "sun" : "moon"} />
+            <span className="theme-label">{t("theme")}</span>
           </button>
           {!waiting && signed && (
             <details>
@@ -89,18 +104,22 @@ export function Foundation({
             </details>
           )}
         </header>
-        <p role="status">
+        <p className="session" role="status">
           {t(status)}
           {connection && " · " + t(connection)}
         </p>
         {allowed ? (
           <>
-            <nav>
-              <a href="#home" onClick={() => resetHome((x) => x + 1)}>
-                {t("home")}
-              </a>
-              {admin && <a href="#admin">{t("admin")}</a>}
-            </nav>
+            {admin && (
+              <nav>
+                <a
+                  aria-current={route === "admin" ? "page" : undefined}
+                  href="#admin"
+                >
+                  {t("admin")}
+                </a>
+              </nav>
+            )}
             {route === "admin" ? (
               <h1>{t("admin")}</h1>
             ) : (
@@ -117,7 +136,11 @@ export function Foundation({
           status === "approved" && (
             <>
               <h1>{t("denied")}</h1>
-              <a href="#home" onClick={() => resetHome((x) => x + 1)}>
+              <a
+                aria-current={route !== "admin" ? "page" : undefined}
+                href="#home"
+                onClick={() => resetHome((x) => x + 1)}
+              >
                 {t("home")}
               </a>
             </>
