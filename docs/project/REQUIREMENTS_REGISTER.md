@@ -14,20 +14,20 @@
 | C03 | CONFIRMED        | §27–29 초대·역할·철회 및 온라인 복귀                                                                       |
 | C04 | TECHNICAL_REVIEW | §44 기존 users, decks/words, learning_records, review_logs, allowed_users 초안 재평가. 학습 경로 구현 보류 |
 | C05 | DEFERRED         | §36 AI 정보 생성                                                                                           |
-| W01 | CONFIRMED        | §9–10 수동 등록과 다중 의미, IPA, 단일 예문·번역                                                           |
+| W01 | CONFIRMED        | 영어·한국어 뜻 필수, 의미별 선택 품사와 영어 예문 하나                                                     |
 | W02 | CONFIRMED        | §11 공백 포함 표현                                                                                         |
 | W03 | CONFIRMED        | §12 중복 경고와 독립 등록                                                                                  |
-| W04 | CONFIRMED        | §13 동일 영역 참조, 다른 영역은 검토 후 독립 복사·수정 격리                                                |
-| W05 | CONFIRMED        | §14 사용자별 메모·태그·즐겨찾기                                                                            |
+| W04 | CONFIRMED        | 한 소속, 원자 이동, 독립 복사와 개별 삭제                                                                  |
+| W05 | CONFIRMED        | 전체 단어 기본 목록·복수 행 펼치기                                                                         |
 | S01 | CONFIRMED        | §15–17 전체 검색·이동                                                                                      |
 | S02 | CONFIRMED        | §18–19 필터·정렬                                                                                           |
 | D01 | CONFIRMED        | §20–22 및 후속 지시. 단어 추가 전용 검색 버튼·Enter로만 3개 API 병렬 자동 입력, 검토 후 저장과 수동 대안   |
-| D02 | CONFIRMED        | P03 §2 IPA만 선택 입력. 음성 취득·저장·재생 금지. ADR-008                                                  |
+| D02 | CONFIRMED        | 사전 후보도 W01 네 필드로 제한                                                                             |
 | O01 | CONFIRMED        | §28–29 신뢰 기기 마지막 서버 확인부터 7일간 읽기 전용                                                      |
 | N01 | CONFIRMED        | §31 응답성과 전송량 최적화                                                                                 |
-| U01 | PROPOSED         | §8,14,17,19,32 설명·장식 생략, 태그 처리, 결과 묶음, 양방향 정렬과 접근성 기본안                           |
+| U01 | PROPOSED         | 선택 설명, 단어장 필터, 양방향 정렬과 접근성                                                               |
 | T01 | TECHNICAL_REVIEW | §12–13,19,23–24,27–31,44 P02 결정 목록 전체                                                                |
-| F01 | DEFERRED         | §36 입력 UX, 일괄·파일 입력, 오프라인 사전                                                                 |
+| F01 | DEFERRED         | 오프라인 사전과 추가 입력 UX 연구                                                                          |
 | X01 | EXCLUDED         | §7,9–10,15,18–19,27–28,36 초기 제외 목록 전체 및 자체 사전 DB·독립 사전 검색                               |
 
 CONFIRMED 사용자 확정, PROVISIONAL 현재 허용하되 변경 가능, PROPOSED 미승인 기본안, DEFERRED 후속 결정·개발, EXCLUDED 초기 제외, TECHNICAL_REVIEW 후속 기술 판단.
@@ -39,3 +39,5 @@ CONFIRMED 사용자 확정, PROVISIONAL 현재 허용하되 변경 가능, PROPO
 ## P04 적용
 
 소유자 P04.01–30 기준으로 R01–05, C01·03·04, W01–05, D02, O01, N01의 기반을 구현한다. 실제 CRUD P05, 검색·사전 P06, 초대·승인 관리 P07, 오프라인 동기화 P08의 제품 인수와 분리한다. [근거](../reports/P04_VALIDATION_REPORT_KO.md)
+
+P05 소유자 지시로 W01·04·05, D02를 재정의했다. W05의 과거 의미는 폐기했다. [변경표](../decisions/ADR-009.md) 기준으로 과거 TC 번호를 유지한다.

@@ -1,3 +1,4 @@
+import { library } from "./library";
 import { initializeApp, setLogLevel } from "firebase/app";
 import {
   initializeAuth,
@@ -47,6 +48,7 @@ const globalClient = globalThis as typeof globalThis & {
   sinClient?: ReturnType<typeof init>;
 };
 export type Session = {
+  library?: ReturnType<typeof library>;
   status: Status;
   signed: boolean;
   admin?: boolean;
@@ -165,6 +167,7 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
             if (current !== revision || !profile) return;
             clearTimeout(timer);
             show("approved", {
+              library: library(db, uid, signal),
               profile,
               admin: admin?.enabled === true,
               connection: "online",

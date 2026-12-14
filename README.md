@@ -21,12 +21,14 @@ Node 24.14.0, npm 11.9.0, Java 21에서 npm ci → npx --no-install playwright i
 
 개발용 [Graphify 운영 및 검증](docs/reports/GRAPHIFY.md) · 루트에서 `scripts/knowledge.sh`로 로컬 그래프 생성.
 
-## P03 개발 화면
+## P05 합성 미리보기
 
-`npm run dev` → http://127.0.0.1:5173/ → 일반 사용자 → Google 로그인 모의 실행. 실제 사용자 정보 입력 금지. 새로고침하면 초기화된다. [검토 가이드](docs/design/P03.md) · [검증](docs/reports/P03_VALIDATION_REPORT_KO.md)
+`npm run dev` → http://127.0.0.1:5173/ → Demo 전체 단어. 실제 사용자 정보 입력 금지. 새로고침하면 초기화된다. [검토 가이드](docs/design/P03.md) · [검증](docs/reports/P03_VALIDATION_REPORT_KO.md)
 
-## P04 Firebase 기반
+## P05 Firebase 단어장
 
 `npm run build` 후 터미널 하나에서 `npm run emulators`, 다른 터미널에서 `npm run dev:firebase`를 실행하고 [로컬 앱](http://127.0.0.1:5176/)을 연다. Google 팝업에서 가상 계정만 생성한다. 신규 사용자는 대기 상태다. 승인·철회까지 자동 재현하려면 두 명령을 종료한 뒤 `npm run test:foundation`을 실행한다. Auth SDK의 팝업 스크립트 로딩은 인터넷 연결이 필요하다. 전체 검사는 `npm run check`다.
 
 [검증 보고](docs/reports/P04_VALIDATION_REPORT_KO.md) · [데이터 및 권한](docs/architecture/MODEL.md) · [P05 입력](docs/project/P05_HANDOFF_KO.md)
+
+승인 후 전체 단어로 시작한다. 이름을 지정해 단어장을 만들고 단어 추가에서 저장 대상을 선택한다. 행을 펼쳐 수정·삭제·이동·독립 복사를 실행한다. 삭제 중 중단된 단어장은 목록에서 선택해 삭제 재개를 누른다. [P05 검증](docs/reports/P05_VALIDATION_REPORT_KO.md) · [P06 인계](docs/project/P06_HANDOFF_KO.md)

@@ -2,7 +2,6 @@ import { test, expect } from "vitest";
 import { config } from "../src/config";
 import { decode, permitted, searchKey } from "../src/model";
 import { failure, formats, translate } from "../src/messages";
-import { previewReader } from "../src/mock";
 import { path } from "../src/repository";
 const word = {
   term: "  New   York ",
@@ -10,17 +9,9 @@ const word = {
   updatedAt: 2,
   createdAt: 1,
   deleted: false,
-  refCount: 0,
-  senses: [
-    {
-      id: "a",
-      ko: "뉴욕",
-      pos: "noun",
-      example: { en: "New York.", translation: "뉴욕." },
-    },
-    { id: "b", ko: "뉴욕주" },
-  ],
-  pronunciations: [{ id: "p", ipa: "njuː" }],
+  deck: "d",
+  normalized: "new york",
+  senses: [{ ko: "뉴욕", pos: "noun", example: "New York." }, { ko: "뉴욕주" }],
 };
 test("C01 W01 W02 W03 D02 strict boundary", () => {
   const saved = decode("words", word);
@@ -35,9 +26,8 @@ test("C01 W01 W02 W03 D02 strict boundary", () => {
     { term: " " },
     { term: "한글" },
     { senses: [] },
-    { senses: [{ ko: "only", id: "s" }] },
-    { senses: [word.senses[0], word.senses[0]] },
-    { senses: [{ ko: "뜻", id: "x", example: [] }] },
+    { senses: [{ ko: "only" }] },
+    { senses: [{ ko: "뜻", example: [] }] },
     { audio: "bad" },
     { pronunciations: [{ id: "p", ipa: "https://invalid" }] },
     {
@@ -49,15 +39,9 @@ test("C01 W01 W02 W03 D02 strict boundary", () => {
   ])
     expect(() => decode("words", { ...word, ...patch })).toThrow();
 });
-test("R04 W05 paths and preview read contract", async () => {
-  const at = { kind: "words", key: "w", sid: "s" } as const;
-  const reader = previewReader(new Map([[JSON.stringify(at), word]]));
-  expect((await reader.read(at))?.term).toBe("New York");
-  expect(await reader.read({ ...at, sid: "b" })).toBeNull();
-  expect(path({ kind: "notes", key: "w", uid: "u", sid: "s" })).toBe(
-    "users/u/spaces/s/notes/w",
-  );
-  expect(() => path({ ...at, sid: "../x" })).toThrow();
+test("R04 paths", () => {
+  expect(path({ kind: "words", key: "w" })).toBe("words/w");
+  expect(() => path({ kind: "words", key: "../x" })).toThrow();
 });
 test("R01 C03 O01 independent guards", () => {
   expect(permitted(false, true, "Owner", "home", true)).toBe(false);

@@ -1,10 +1,10 @@
 ---
 name: data-management
-description: 참조 무결성 삭제 이전 및 동기화 충돌 시 사용한다.
+description: 소속 무결성 삭제 이전 및 동기화 충돌 시 사용한다.
 ---
 
 ## 적용 범위
-참조 무결성 삭제 이전 및 동기화 충돌. 저장소 루트의 docs/architecture/TECHNICAL_RISKS.md 및 대상 변경을 확인한다.
+소속 무결성 삭제 이전 및 동기화 충돌. 저장소 루트의 docs/architecture/TECHNICAL_RISKS.md 및 대상 변경을 확인한다.
 
 ## 실행과 판단
 1. 합성 데이터로 삭제 전후의 소속 관계와 개인 정보 경계를 대조한다.
@@ -17,6 +17,6 @@ description: 참조 무결성 삭제 이전 및 동기화 충돌 시 사용한�
 복구 절차와 충돌 건수. 연관 작업에만 $firebase-security 사용.
 
 ## SinVocab 기준
-사용자 백업·복원·내보내기는 제외한다. 참조 무결성·이전 실패 복구와 계정 전환을 검증한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
+사용자 백업·복원·내보내기는 제외한다. 소속 무결성·이전 실패 복구와 계정 전환을 검증한다. 기준 문서는 docs/requirements/PRODUCT_SPEC_KO.md다.
 
-영역 내 참조와 영역 간 검토 후 독립 복사를 구분한다. 버전 충돌과 원자 이동 실패를 재현한다.
+이동과 독립 복사, 삭제 잠금 재개를 검증한다. 버전 충돌과 원자 이동 실패를 재현한다.

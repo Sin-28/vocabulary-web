@@ -1,346 +1,246 @@
-import { useState, useEffect, useRef } from "react";
-import { Field, Modal, Select } from "./ui";
-import {
-  emptyNote,
-  sense,
-  type Data,
-  type Word,
-  type Note,
-  type Provider,
-} from "./domain";
-import { modes } from "./mock";
+import { useState } from "react";
+import type { Action, Deck, Word, Library } from "./domain";
+import { Modal, Field } from "./ui";
+import { searchKey } from "./model";
+import { failure, translate } from "./messages";
+export type Selection = { type: Action["type"]; book?: Deck; word?: Word };
+export const writable = (b: Deck, uid: string) =>
+  !b.closing && (b.owner === uid || b.editors.includes(uid));
 export function Editor({
-  data,
-  book,
-  original,
-  save,
+  selection,
+  api,
+  decks,
+  en,
   close,
-  provider,
-  personal,
+  done,
+  deny,
 }: {
-  data: Data;
-  book: string;
-  original: Word | undefined;
-  save: (w: Word, n: Note) => void;
+  selection: Selection;
+  api: Library;
+  decks: Deck[];
+  en: boolean;
   close: () => void;
-  provider: Provider;
-  personal: boolean;
+  done: () => void;
+  deny: () => void;
 }) {
-  const [w, set] = useState<Word>(
-    () =>
-      original ?? {
-        id: crypto.randomUUID(),
-        term: "",
-        ipa: "",
-        books: [book],
-        senses: [sense()],
-        source: "",
-      },
-  );
-  const [note, annotate] = useState(data.notes[w.id] ?? emptyNote());
-  const [error, warn] = useState(""),
-    [mode, scenario] = useState(modes[0]!),
-    [message, status] = useState(""),
-    [items, results] = useState<Word[]>([]),
-    [fail, simulate] = useState(false);
-  const token = useRef(0),
-    dirty = useRef(false);
-  useEffect(() => {
-    function guard(e: BeforeUnloadEvent) {
-      if (dirty.current) e.preventDefault();
+  const t = (ko: string, eng: string) => (en ? eng : ko);
+  const { type, book, word } = selection;
+  const [id] = useState(() => crypto.randomUUID());
+  const [name, setName] = useState(book?.name ?? "");
+  const [description, describe] = useState(book?.description ?? "");
+  const [term, setTerm] = useState(word?.term ?? "");
+  const [senses, set] = useState(word?.senses ?? [{ ko: "" }]);
+  const [deck, target] = useState(type === "save" ? (book?.id ?? "") : "");
+  const [busy, wait] = useState(false);
+  const [error, fail] = useState("");
+  const [warning, warn] = useState("");
+  const title = {
+    deck: book ? t("단어장 수정", "Edit deck") : t("단어장 만들기", "New deck"),
+    save: word ? t("단어 수정", "Edit word") : t("단어 추가", "Add word"),
+    drop: t("단어장 삭제", "Delete deck"),
+    remove: t("단어 삭제", "Delete word"),
+    move: t("이동", "Move"),
+    copy: t("독립 복사", "Independent copy"),
+  }[type];
+  async function submit() {
+    if (busy) return;
+    wait(true);
+    fail("");
+    try {
+      let a: Action;
+      if (type === "deck")
+        a = { type, id, name, description, ...(book ? { old: book } : {}) };
+      else if (type === "drop") a = { type, old: book! };
+      else if (type === "remove") a = { type, old: word! };
+      else {
+        if (
+          !deck ||
+          !/[A-Za-z]/.test(term) ||
+          senses.some((x) => !/[가-힣]/.test(x.ko.normalize()))
+        )
+          throw Error("invalid");
+        if (!warning) {
+          const hits: string[] = [];
+          for (const d of decks.filter((x) => !x.closing && x.count > 0)) {
+            if (
+              (await api.page(d.id, undefined, searchKey(term))).some(
+                (x) => x.id !== word?.id || type === "copy",
+              )
+            )
+              hits.push(
+                (d.id === deck ? t("대상 · ", "Target · ") : "") + d.name,
+              );
+          }
+          if (hits.length) {
+            warn(
+              t(
+                "같은 철자가 있습니다. 뜻이나 발음이 다르면 계속할 수 있습니다. ",
+                "Same spelling. You can continue for a different meaning or pronunciation. ",
+              ) + hits.join(", "),
+            );
+            return;
+          }
+        }
+        a =
+          type === "save"
+            ? {
+                type,
+                deck,
+                id,
+                ...(word ? { old: word } : {}),
+                data: { term, senses },
+              }
+            : { type, deck, id, old: word! };
+      }
+      await api.commit(a);
+      done();
+    } catch (e) {
+      if (failure(e) === "denied") deny();
+      else if (failure(e) === "conflict")
+        fail(
+          t(
+            "다른 변경이 있습니다. 입력을 확인하고 취소 후 다시 여세요.",
+            "Conflict. Review your input, cancel and reopen.",
+          ),
+        );
+      else fail(translate(failure(e), en));
+    } finally {
+      wait(false);
     }
-    window.addEventListener("beforeunload", guard);
-    return () => window.removeEventListener("beforeunload", guard);
-  }, []);
-  const term = w.term.normalize("NFC").trim().replace(/\s+/gu, " ");
-  const duplicates = data.words.filter(
-    (x) => x.id !== w.id && term && x.term.toLowerCase() === term.toLowerCase(),
-  );
-  async function lookup() {
-    const key = ++token.current;
-    warn("");
-    status("조회 중…");
-    results([]);
-    const r = await provider.lookup(term, mode);
-    if (key === token.current) {
-      status(r.message);
-      results(r.items);
-    }
-  }
-  function submit() {
-    if (
-      !/[A-Za-z]/.test(term) ||
-      w.senses.some(
-        (s) =>
-          !/[가-힣]/.test(s.meaning) ||
-          (!s.example.trim() && s.translation.trim()),
-      )
-    )
-      return warn(
-        "영어 표제어와 각 한국어 뜻을 입력하세요. 번역에는 영어 예문이 필요합니다.",
-      );
-    if (fail) {
-      simulate(false);
-      return warn("저장 실패 · 입력을 유지했습니다. 다시 저장하세요.");
-    }
-    if (
-      duplicates.length &&
-      !original &&
-      !confirm("같은 철자가 있습니다. 독립 등록할까요?")
-    )
-      return;
-    save({ ...w, term }, note);
   }
   return (
     <Modal
-      title={personal ? "개인 기록" : original ? "단어 수정" : "단어 추가"}
+      title={title}
       close={() => {
-        if (!dirty.current || confirm("저장하지 않은 내용을 버릴까요?"))
-          close();
+        if (!busy) close();
       }}
+      en={en}
     >
-      <div
-        onChange={() => {
-          dirty.current = true;
-          warn("");
-        }}
-        onClick={(e) => {
-          if ((e.target as HTMLElement).closest("button")) dirty.current = true;
+      <form
+        onChange={() => warn("")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void submit();
         }}
       >
-        {!personal && (
-          <>
-            {w.books.length > 1 && (
-              <p>
-                함께 바뀌는 단어장 ·{" "}
-                {data.books
-                  .filter((b) => w.books.includes(b.id))
-                  .map((b) => b.name)
-                  .join(", ")}
-              </p>
-            )}
-            <div
-              className="row"
-              onKeyDown={(e) => {
-                if (
-                  e.key === "Enter" &&
-                  message !== "조회 중…" &&
-                  !original &&
-                  term &&
-                  !e.nativeEvent.isComposing
-                ) {
-                  e.preventDefault();
-                  void lookup();
-                }
-              }}
-            >
+        <fieldset disabled={busy}>
+          {type === "deck" ? (
+            <>
+              <Field label={t("이름", "Name")} value={name} set={setName} />
               <Field
-                label="영어 단어 또는 표현 *"
-                value={w.term}
-                set={(term) => {
-                  token.current++;
-                  results([]);
-                  status("");
-                  set({ ...w, term });
-                }}
+                label={t("설명", "Description")}
+                area
+                value={description}
+                set={describe}
               />
-              {!original && (
-                <button
-                  disabled={!term || message === "조회 중…"}
-                  onClick={lookup}
-                >
-                  사전 조회
-                </button>
+            </>
+          ) : (
+            <>
+              {book && (
+                <p>
+                  {book.name} · {type === "drop" ? book.count : word?.term}
+                </p>
               )}
-            </div>
-            {!original && (
-              <>
-                <small>합성 사전 · apple, lead 등</small>{" "}
-                <Select
-                  label="조회 상황"
-                  options={modes}
-                  value={mode}
-                  set={(v) => {
-                    token.current++;
-                    scenario(v);
-                    results([]);
-                    status("");
-                  }}
-                />
-                <p role="status">{message}</p>
-                {items.flatMap((x) =>
-                  x.senses.map((s, i) => (
-                    <button
-                      className="candidate"
-                      disabled={w.senses.some(
-                        (y) =>
-                          y.meaning === s.meaning &&
-                          y.pos === s.pos &&
-                          y.example === s.example,
+              {(type === "drop" || type === "remove") && (
+                <strong>
+                  {t("삭제하면 되돌릴 수 없습니다.", "Deletion is permanent.")}
+                </strong>
+              )}
+              {(type === "copy" ||
+                type === "move" ||
+                (type === "save" && !word)) && (
+                <label>
+                  {t("저장 단어장", "Destination")}
+                  <select
+                    required
+                    value={deck}
+                    onChange={(e) => target(e.target.value)}
+                  >
+                    <option value="">{t("선택", "Choose")}</option>
+                    {decks
+                      .filter(
+                        (x) => writable(x, api.uid) && x.id !== word?.deck,
+                      )
+                      .map((x) => (
+                        <option key={x.id} value={x.id}>
+                          {x.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              )}
+              {type === "save" && (
+                <>
+                  <Field
+                    label={t("영어 단어 또는 표현", "English word or phrase")}
+                    value={term}
+                    set={setTerm}
+                  />
+                  {senses.map((s, i) => (
+                    <div key={i}>
+                      {(["ko", "pos", "example"] as const).map((k, j) => (
+                        <Field
+                          key={k}
+                          label={
+                            [
+                              t("한국어 뜻", "Korean meaning"),
+                              t("품사", "Part of speech"),
+                              t("영어 예문", "English example"),
+                            ][j]! +
+                            " " +
+                            (i + 1)
+                          }
+                          value={s[k] ?? ""}
+                          set={(value) =>
+                            set(
+                              senses.map((x, n) => {
+                                if (n !== i) return x;
+                                const copy = { ...x };
+                                if (value || k === "ko") copy[k] = value;
+                                else delete copy[k];
+                                return copy;
+                              }),
+                            )
+                          }
+                        />
+                      ))}
+                      {senses.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => set(senses.filter((_, n) => n !== i))}
+                        >
+                          {t("뜻 제거", "Remove meaning")} {i + 1}
+                        </button>
                       )}
-                      key={x.id + i}
-                      onClick={() => {
-                        if (
-                          w.ipa &&
-                          x.ipa &&
-                          w.ipa !== x.ipa &&
-                          !confirm("다른 발음입니다. IPA를 교체할까요?")
-                        )
-                          return;
-                        warn("");
-                        set({
-                          ...w,
-                          ipa: x.ipa || w.ipa,
-                          source: "SinVocab 합성 사전 · 사용자 검토본",
-                          senses: [
-                            ...w.senses.filter((a) =>
-                              Object.values(a).some(Boolean),
-                            ),
-                            s,
-                          ],
-                        });
-                      }}
-                    >
-                      {x.ipa} {s.pos} {s.meaning} · 의미 선택{" "}
-                      {s.example && <small lang="en">{s.example}</small>}
-                      {s.translation && <small>{s.translation}</small>}
-                    </button>
-                  )),
-                )}
-              </>
-            )}
-            {duplicates.map((x) => {
-              const compatible =
-                data.books.some((b) => x.books.includes(b.id) && !b.shared) &&
-                !data.books.find((b) => b.id === book)?.shared;
-              return (
-                <p key={x.id}>
-                  중복 · {x.ipa} {x.senses.map((s) => s.meaning).join(", ")} ·{" "}
-                  {data.books
-                    .filter((b) => x.books.includes(b.id))
-                    .map((b) => b.name)
-                    .join(", ")}
-                  {compatible && !original && !x.books.includes(book) && (
+                    </div>
+                  ))}
+                  {senses.length < 8 && (
                     <button
-                      onClick={() => {
-                        if (confirm("입력 대신 기존 단어를 연결할까요?"))
-                          save(
-                            { ...x, books: [...x.books, book] },
-                            data.notes[x.id] ?? emptyNote(),
-                          );
-                      }}
+                      type="button"
+                      onClick={() => set([...senses, { ko: "" }])}
                     >
-                      기존 단어 재사용
+                      {t("뜻 추가", "Add meaning")}
                     </button>
                   )}
-                </p>
-              );
-            })}
-            <Field
-              label="IPA"
-              value={w.ipa}
-              set={(ipa) => set({ ...w, ipa })}
-            />
-            {w.senses.map((s, i) => (
-              <fieldset key={i}>
-                <legend>의미 {i + 1}</legend>
-                {(["meaning", "pos", "example", "translation"] as const).map(
-                  (k, j) => (
-                    <Field
-                      key={k}
-                      label={
-                        ["한국어 뜻 *", "품사", "영어 예문", "한국어 번역"][j]!
-                      }
-                      value={s[k]}
-                      set={(v) =>
-                        set({
-                          ...w,
-                          senses: w.senses.map((a, n) =>
-                            i === n ? { ...a, [k]: v } : a,
-                          ),
-                        })
-                      }
-                    />
-                  ),
-                )}
-                {i > 0 && (
-                  <button
-                    onClick={() =>
-                      set({
-                        ...w,
-                        senses: w.senses.map((a, n) =>
-                          n === i ? w.senses[i - 1]! : n === i - 1 ? s : a,
-                        ),
-                      })
-                    }
-                  >
-                    위로
-                  </button>
-                )}
-                {w.senses.length > 1 && (
-                  <button
-                    onClick={() =>
-                      set({ ...w, senses: w.senses.filter((_, n) => n !== i) })
-                    }
-                  >
-                    의미 제거
-                  </button>
-                )}
-              </fieldset>
-            ))}
-            <button
-              onClick={() => set({ ...w, senses: [...w.senses, sense()] })}
-            >
-              ＋ 의미 추가
-            </button>
-          </>
-        )}
-        <Field
-          area
-          label="개인 메모"
-          value={note.memo}
-          set={(memo) => annotate({ ...note, memo })}
-        />
-        <label>
-          <input
-            type="checkbox"
-            checked={note.star}
-            onChange={() => annotate({ ...note, star: !note.star })}
-          />{" "}
-          즐겨찾기
-        </label>
-        {data.tags.map((t) => (
-          <label key={t}>
-            <input
-              type="checkbox"
-              checked={note.tags.includes(t)}
-              onChange={(e) =>
-                annotate({
-                  ...note,
-                  tags: e.target.checked
-                    ? [...note.tags, t]
-                    : note.tags.filter((x) => x !== t),
-                })
-              }
-            />{" "}
-            #{t}
-          </label>
-        ))}
-        <label>
-          <input
-            type="checkbox"
-            checked={fail}
-            onChange={() => simulate(!fail)}
-          />{" "}
-          모의 저장 실패 1회
-        </label>
-      </div>
-      <footer>
-        {error && <div role="alert">{error}</div>}
-        <button className="primary" onClick={submit}>
-          저장
-        </button>
-      </footer>
+                </>
+              )}
+            </>
+          )}
+        </fieldset>
+        <footer>
+          {error && <p role="alert">{error}</p>}
+          {warning && <p role="alert">{warning}</p>}
+          <button className="primary" disabled={busy}>
+            {busy
+              ? title + "…"
+              : warning
+                ? t("계속", "Continue")
+                : type === "save" || type === "deck"
+                  ? t("저장", "Save")
+                  : t("확인", "Confirm")}
+          </button>
+        </footer>
+      </form>
     </Modal>
   );
 }

@@ -1,3 +1,5 @@
+> P05 이후 단어·사전·권한 경로는 [ADR-009](../decisions/ADR-009.md)와 [현행 모델](../architecture/MODEL.md)이 대체한다. 해당 부분은 과거 기록이다.
+
 # P05 Vocabulary & Data Management 입력
 
 소유자의 P05 Master Prompt를 받은 뒤 시작한다. 기존 디자인은 검토 대기다. [P04 검증](../reports/P04_VALIDATION_REPORT_KO.md)과 [실행](../../README.md)을 확인한다.

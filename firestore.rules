@@ -6,13 +6,6 @@ service cloud.firestore {
     return request.auth != null &&
       get(/databases/$(db)/documents/approvals/$(request.auth.uid)).data.state == 'approved';
   }
-  function space(s) { return get(/databases/$(db)/documents/spaces/$(s)).data; }
-  function role(s) { return get(/databases/$(db)/documents/spaces/$(s)/members/$(request.auth.uid)).data.role; }
-  function access(s, roles) {
-    return approved() && space(s).deleted == false &&
-      (self(space(s).owner) || (space(s).shared == true && role(s) in roles));
-  }
-  function readable(s) { return access(s,['viewer','editor']); }
   function page() { return request.query.limit <= 200; }
   function fresh(d) {
     return d.rev is int && d.rev == 1 && d.createdAt == request.time &&
@@ -38,37 +31,81 @@ service cloud.firestore {
     allow create: if self(uid) && approved() && fresh(request.resource.data) && settings(request.resource.data);
     allow update: if self(uid) && approved() && settings(request.resource.data) &&
       next(request.resource.data,['locale','theme','rev','updatedAt']);
-    match /tags/{tid} {
-      allow get: if self(uid) && approved();
-      allow list: if self(uid) && approved() && page();
-    }
-    match /spaces/{s}/notes/{w} {
-      allow get: if self(uid) && readable(s) && get(/databases/$(db)/documents/spaces/$(s)/words/$(w)).data.deleted == false;
-    }
   }
-  match /spaces/{s} {
-    allow get: if readable(s);
-    match /members/{uid} { allow get: if self(uid) && readable(s); }
-    match /decks/{d} {
-      allow get: if readable(s);
-      allow list: if readable(s) && page();
-      allow update: if access(s,[]) && next(request.resource.data,['name','rev','updatedAt']) &&
-        request.resource.data.name is string && request.resource.data.name.size() <= 80 &&
-        request.resource.data.name.matches('.*[^\\s].*');
-      match /refs/{w} {
-        allow get: if readable(s) &&
-          get(/databases/$(db)/documents/spaces/$(s)/decks/$(d)).data.deleted == false &&
-          get(/databases/$(db)/documents/spaces/$(s)/words/$(w)).data.deleted == false;
-      }
+  function uid(){return request.auth.uid;}
+  function book(k){return get(/databases/$(db)/documents/decks/$(k)).data;}
+  function reader(b){return uid() in b.readers && !b.deleted && (!b.closing || b.owner==uid());}
+  function writer(b){return reader(b) && !b.closing && (uid()==b.owner || uid() in b.editors);}
+  function title(d){
+    return d.name is string && d.name.size()<=80 && d.name.matches('.*[^\\s].*') &&
+      d.description is string && d.description.size()<=500;
+  }
+  match /decks/{k}{
+    function createDeck(d){
+      return fresh(d) && title(d) && d.owner==uid() && d.readers==[uid()] && d.editors==[] &&
+        d.count==0 && d.last=='' && d.lastRev==0 && d.closing==false &&
+        d.keys().hasOnly(['owner','readers','editors','name','description','count','closing','last','lastRev','rev','updatedAt','createdAt','deleted']);
     }
-    match /words/{w} {
-      allow get: if readable(s);
-      allow list: if readable(s) && page();
-      allow update: if access(s,['editor']) && next(request.resource.data,['term','rev','updatedAt']) &&
-        request.resource.data.term is string && request.resource.data.term.size() <= 120 &&
-        request.resource.data.term.matches('.*[a-zA-Z].*') &&
-        !('sources' in resource.data);
+    function manage(d){
+      let b=resource.data;
+      return b.owner==uid() && title(d) &&
+        next(d,['name','description','closing','deleted','rev','updatedAt']) &&
+        ((!b.closing && d.closing is bool && !d.deleted) ||
+          (b.closing && b.count==0 && d.closing && d.deleted && d.readers==b.readers));
     }
+    function countChange(d){
+      let b=resource.data;
+      let p=/databases/$(db)/documents/words/$(d.last);
+      return next(d,['last','lastRev','count','rev','updatedAt']) &&
+       d.last.matches('[a-zA-Z0-9_-]{1,128}') && d.count is int && d.count>=0 &&
+       ((writer(b) && d.count==b.count+1 &&
+          (!exists(p) || get(p).data.deck!=k) && getAfter(p).data.deck==k && d.lastRev==getAfter(p).data.rev) ||
+         ((writer(b) || b.owner==uid()) && d.count==b.count-1 &&
+           get(p).data.deck==k && d.lastRev==get(p).data.rev &&
+           (!existsAfter(p) || getAfter(p).data.deck!=k)));
+    }
+    allow get: if approved() && reader(resource.data);
+    allow list: if approved() && page() && uid() in resource.data.readers && resource.data.deleted==false;
+    allow create: if approved() && createDeck(request.resource.data);
+    allow update: if approved() && (manage(request.resource.data) || countChange(request.resource.data));
+  }
+  match /words/{w}{
+    function sense(x){
+      return x is map && x.keys().hasOnly(['ko','pos','example']) &&
+        x.ko is string && x.ko.size()<=1000 && x.ko.matches('.*[가-힣].*') &&
+        (!('pos' in x) || (x.pos is string && x.pos.size()<=60 && x.pos.matches('.*[^\\s].*'))) &&
+        (!('example' in x) || (x.example is string && x.example.size()<=1500 && x.example.matches('.*[a-zA-Z].*')));
+    }
+    function valid(d){
+      let s=d.senses;
+      return d.keys().hasOnly(['term','normalized','deck','senses','rev','deleted','createdAt','updatedAt']) &&
+        d.deck.matches('[a-zA-Z0-9_-]{1,128}') &&
+        d.term is string && d.term.size()<=120 && d.term.matches('.*[a-zA-Z].*') &&
+        d.normalized==d.term.trim().replace('\\s+',' ').lower() &&
+        s is list && s.size()>=1 && s.size()<=8 && sense(s[0]) &&
+        (s.size()<2 || sense(s[1])) && (s.size()<3 || sense(s[2])) &&
+        (s.size()<4 || sense(s[3])) && (s.size()<5 || sense(s[4])) &&
+        (s.size()<6 || sense(s[5])) && (s.size()<7 || sense(s[6])) && (s.size()<8 || sense(s[7]));
+    }
+    function delta(k,n){
+      let a=getAfter(/databases/$(db)/documents/decks/$(k)).data;
+      return a.last==w && a.count==book(k).count+n && !a.deleted;
+    }
+    function edit(d){
+      let old=resource.data.deck;
+      // A move may not change any content. Revalidate senses only for content writes.
+      return writer(book(old)) && (d.deck==old
+        ? next(d,['term','normalized','senses','rev','updatedAt']) && valid(d)
+        : next(d,['deck','rev','updatedAt']) && d.deck.matches('[a-zA-Z0-9_-]{1,128}') &&
+          writer(book(d.deck)) && delta(old,-1) && delta(d.deck,1));
+    }
+    allow get: if approved() && reader(book(resource.data.deck));
+    allow list: if approved() && page() && reader(book(resource.data.deck));
+    allow create: if approved() && fresh(request.resource.data) && valid(request.resource.data) &&
+        writer(book(request.resource.data.deck)) && delta(request.resource.data.deck,1);
+    allow update: if approved() && edit(request.resource.data);
+    allow delete: if approved() && (writer(book(resource.data.deck)) || book(resource.data.deck).owner==uid()) &&
+        delta(resource.data.deck,-1);
   }
  }
 }

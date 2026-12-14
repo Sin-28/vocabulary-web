@@ -123,3 +123,9 @@ tests/contracts.mjs
 tests/model.test.ts
 tests/session.browser.ts
 vite.config.ts
+src/Workspace.tsx
+src/library.ts
+firestore.indexes.json
+docs/decisions/ADR-009.md
+docs/project/P06_HANDOFF_KO.md
+docs/reports/P05_VALIDATION_REPORT_KO.md

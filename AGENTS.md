@@ -11,7 +11,7 @@
 
 SinVocab은 평면 단어장과 읽기 전용 오프라인을 지원한다. docs/requirements/PRODUCT_SPEC_KO.md와 docs/project/REQUIREMENTS_TRACEABILITY.md를 따른다. 스킬보다 승인된 ADR과 최신 사용자 결정이 우선한다.
 
-P02부터 docs/architecture/P02.md와 MODEL.md, DICTIONARY.md를 따른다. 권한 영역 간 검토 후 독립 복사, 신뢰 기기 7일 미만 읽기 전용, ADR-008에 따라 IPA만 허용. poc/는 격리 검증용이다. 공개 API 실호출은 일반 CI에서 제외한다.
+P02부터 docs/architecture/P02.md와 MODEL.md, DICTIONARY.md를 따른다. 권한 영역 간 검토 후 독립 복사, 신뢰 기기 7일 미만 읽기 전용, ADR-009에 따라 단어당 단어장 하나, 영어·한국어 뜻·품사·영어 예문만 허용. poc/는 격리 검증용이다. 공개 API 실호출은 일반 CI에서 제외한다.
 
 ## Graphify & Knowledge Graph Protocol
 
@@ -30,4 +30,4 @@ P02부터 docs/architecture/P02.md와 MODEL.md, DICTIONARY.md를 따른다. 권�
 - 재개 기록에 세부 단계, 다음 명령, 변경·ADR·미결 사항, 검증 시점과 그래프 최신성을 포함한다. 상세 증거는 단계별 검증 보고서에 보관한다.
 - 최종 답변은 기본 200단어 이내로 단계·상태·완료 수, 핵심 결과, 검증과 통과 수, 그래프, 브랜치·커밋·푸시, 실행 주소, 보고서, 필요한 사용자 조치와 잔여 위험 및 다음 단계를 요약한다. 실패나 보안 위험은 생략하지 않는다.
 
-P04 이후 실제 기반은 `npm run dev:firebase`와 demo Emulator에서만 검증한다. `npm run dev`의 P03 합성 화면과 분리한다. 단계 종료 전 `npm run check`에서 Rules 계약과 로그인 브라우저 회귀를 모두 확인한다. P05 범위는 소유자의 별도 Master Prompt로 결정한다.
+P04 이후 실제 기반은 `npm run dev:firebase`와 demo Emulator에서만 검증한다. `npm run dev`의 P03 합성 화면과 분리한다. 단계 종료 전 `npm run check`에서 Rules 계약과 로그인 브라우저 회귀를 모두 확인한다. P05 이후 실제 목록은 Workspace와 Library를 사용한다. P06은 소유자의 별도 지시 후 시작한다.

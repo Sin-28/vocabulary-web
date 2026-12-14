@@ -1,3 +1,4 @@
+import { Workspace } from "./Workspace";
 import { useState, useEffect, useRef } from "react";
 import { connect, type Session } from "./firebase";
 import { permitted } from "./model";
@@ -16,6 +17,7 @@ export function Foundation({
   const [route, navigate] = useState(
     location.hash.slice(1) || location.pathname.slice(1),
   );
+  const [home, resetHome] = useState(0);
   const [english, language] = useState(false);
   const [remember, rememberTab] = useState(false);
   const [night, theme] = useState(false);
@@ -59,7 +61,7 @@ export function Foundation({
   ].includes(status);
   return (
     <div className={"app" + (dark ? " dark" : "")}>
-      <main className="login">
+      <main className={allowed ? "workspace" : "login"}>
         <header>
           <strong>SinVocab</strong>
           <button
@@ -78,6 +80,14 @@ export function Foundation({
           >
             {t("theme")}
           </button>
+          {!waiting && signed && (
+            <details>
+              <summary>{en ? "Account" : "계정"}</summary>
+              <button onClick={() => client.current?.logout()}>
+                {t("logout")}
+              </button>
+            </details>
+          )}
         </header>
         <p role="status">
           {t(status)}
@@ -86,17 +96,30 @@ export function Foundation({
         {allowed ? (
           <>
             <nav>
-              <a href="#home">{t("home")}</a>
+              <a href="#home" onClick={() => resetHome((x) => x + 1)}>
+                {t("home")}
+              </a>
               {admin && <a href="#admin">{t("admin")}</a>}
             </nav>
-            <h1>{t(route === "admin" ? "admin" : "home")}</h1>
-            <button disabled>{t("soon")}</button>
+            {route === "admin" ? (
+              <h1>{t("admin")}</h1>
+            ) : (
+              state.library && (
+                <Workspace
+                  api={state.library}
+                  en={en}
+                  key={state.library.uid + ":" + home}
+                />
+              )
+            )}
           </>
         ) : (
           status === "approved" && (
             <>
               <h1>{t("denied")}</h1>
-              <a href="#home">{t("home")}</a>
+              <a href="#home" onClick={() => resetHome((x) => x + 1)}>
+                {t("home")}
+              </a>
             </>
           )
         )}
@@ -120,14 +143,6 @@ export function Foundation({
               {t("login")}
             </button>
           </>
-        )}
-        {!waiting && signed && (
-          <details>
-            <summary>{en ? "Account" : "계정"}</summary>
-            <button onClick={() => client.current?.logout()}>
-              {t("logout")}
-            </button>
-          </details>
         )}
         {!waiting && !["approved", "pending", "signedOut"].includes(status) && (
           <button onClick={() => client.current?.refresh()}>

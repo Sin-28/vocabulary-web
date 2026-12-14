@@ -1,3 +1,4 @@
+import { library } from "../src/library.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -9,14 +10,12 @@ import {
   doc,
   setDoc,
   getDoc,
-  getDocs,
-  collection,
   updateDoc,
   serverTimestamp,
   deleteDoc,
 } from "firebase/firestore";
 import { repository, converter } from "../src/repository.ts";
-test("R04 C03 W04 W05 contracts", async (t) => {
+test("R04 C03 W04 contracts", async (t) => {
   assert.equal(process.env.FIRESTORE_EMULATOR_HOST, "127.0.0.1:8080");
   const env = await initializeTestEnvironment({
     projectId: "demo-vocabulary",
@@ -31,31 +30,37 @@ test("R04 C03 W04 W05 contracts", async (t) => {
       for (const [key, value] of Object.entries(data))
         await setDoc(doc(db, key), value);
     });
-  const word = "spaces/team/words/w",
-    deck = "spaces/team/decks/d",
-    note = "users/owner/spaces/team/notes/w";
+  const word = "words/w",
+    deck = "decks/team";
+  const team = {
+    ...base,
+    owner: "owner",
+    readers: ["owner", "editor", "viewer"],
+    editors: ["editor"],
+    name: "Team",
+    description: "",
+    count: 1,
+    closing: false,
+    last: "w",
+    lastRev: 1,
+  };
   await seed({
-    "approvals/owner": { state: "approved" },
-    "approvals/editor": { state: "approved" },
-    "approvals/viewer": { state: "approved" },
-    "approvals/reject": { state: "rejected" },
-    "approvals/admin": { state: "approved" },
+    ...Object.fromEntries(
+      ["owner", "editor", "viewer", "admin"].map((x) => [
+        "approvals/" + x,
+        { state: "approved" },
+      ]),
+    ),
     "admins/admin": { enabled: true },
-    "spaces/team": { ...base, owner: "owner", shared: true, epoch: 1 },
-    "spaces/private": { ...base, owner: "owner", shared: false, epoch: 1 },
-    "spaces/private/members/editor": { role: "editor" },
-    "spaces/team/members/editor": { role: "editor" },
-    "spaces/team/members/viewer": { role: "viewer" },
+    "approvals/reject": { state: "rejected" },
+    [deck]: team,
     [word]: {
       ...base,
       term: "Test",
-      senses: [{ id: "s", ko: "시험" }],
-      refCount: 1,
+      normalized: "test",
+      deck: "team",
+      senses: [{ ko: "시험" }],
     },
-    [deck]: { ...base, name: "Deck" },
-    [deck + "/refs/w"]: { ...base, addedAt: stamp },
-    [note]: { ...base, memo: "private", star: true, tags: ["t"] },
-    "users/owner/tags/t": { ...base, name: "mine" },
   });
   const db = (uid) => env.authenticatedContext(uid).firestore();
   const owner = db("owner"),
@@ -82,59 +87,51 @@ test("R04 C03 W04 W05 contracts", async (t) => {
     await assertFails(
       setDoc(doc(viewer, "requests/other"), { state: "pending" }),
     );
-    await assertFails(
-      setDoc(doc(viewer, "spaces/team/members/viewer"), { role: "editor" }),
-    );
-    await assertFails(
-      updateDoc(doc(editor, "spaces/team"), { owner: "editor" }),
-    );
-    await assertFails(getDoc(doc(editor, "spaces/private")));
-    await assertFails(getDocs(collection(owner, "spaces/team/words")));
-  });
-  await t.test("personal isolation and referential boundaries", async () => {
-    for (const key of [
-      note,
-      "users/owner/tags/t",
-      "spaces/private",
-      deck + "/refs/w",
-    ]) {
-      assert.ok((await getDoc(doc(owner, key))).exists());
-      if (!key.includes("refs")) await assertFails(getDoc(doc(viewer, key)));
-    }
-    await assertFails(
-      setDoc(doc(editor, deck + "/refs/foreign"), {
-        ...base,
-        addedAt: serverTimestamp(),
-      }),
-    );
-    await assertFails(getDoc(doc(editor, deck + "/refs/foreign")));
+    await assertFails(updateDoc(doc(editor, deck), { owner: "editor" }));
+    await assertFails(updateDoc(doc(viewer, deck), { editors: ["viewer"] }));
+    await assertFails(getDoc(doc(owner, deck + "/refs/w")));
+    await assertFails(setDoc(doc(owner, deck + "/refs/w"), base));
     await assertFails(deleteDoc(doc(owner, word)));
   });
-  await t.test("role matrix and field constraints", async () => {
+  const lib = (client) =>
+    library(client, "owner", new globalThis.AbortController().signal);
+  const l = lib(owner);
+  await t.test("roles and invalid writes", async () => {
     assert.ok((await getDoc(doc(viewer, word))).exists());
-    await assertFails(edit(viewer, { term: "Changed" }));
+    await assertFails(edit(viewer, { term: "Changed", normalized: "changed" }));
     for (const fields of [
+      { term: null },
       { term: 1 },
       { term: "" },
-      { owner: "editor" },
-      { sid: "other" },
-      { memo: "no" },
+      { owner: "x" },
+      { deck: "other" },
+      { memo: "x" },
+      { tags: [] },
+      { ipa: "x" },
       { rev: 4 },
       { senses: [] },
+      { senses: [{ ko: "English" }] },
+      { senses: [{ ko: "뜻", example: 1 }] },
       { updatedAt: 1 },
+      { createdAt: serverTimestamp() },
     ])
       await assertFails(edit(editor, fields));
-    await edit(editor, { term: "Changed" });
-    await assertFails(edit(owner, { term: "Concurrent" }));
-    await updateDoc(doc(owner, deck), {
-      name: "Renamed",
-      rev: 2,
-      updatedAt: serverTimestamp(),
-    });
+    await edit(editor, { term: "Changed", normalized: "changed" });
+    await assertFails(
+      edit(owner, { term: "Concurrent", normalized: "concurrent" }),
+    );
+    for (const fields of [{ count: 2 }, { owner: "editor" }, { readers: [] }])
+      await assertFails(
+        updateDoc(doc(owner, deck), {
+          ...fields,
+          rev: 2,
+          updatedAt: serverTimestamp(),
+        }),
+      );
     await assertFails(
       updateDoc(doc(editor, deck), {
         name: "Denied",
-        rev: 3,
+        rev: 2,
         updatedAt: serverTimestamp(),
       }),
     );
@@ -144,12 +141,14 @@ test("R04 C03 W04 W05 contracts", async (t) => {
     async () => {
       const control = new globalThis.AbortController(),
         repo = repository(owner, control.signal);
-      const page = await repo.page("team");
-      assert.equal(page.items[0].value.term, "Changed");
-      assert.equal((await repo.page("team", page.cursor)).items.length, 0);
+      const api = library(owner, "owner", control.signal);
+      const [item] = await api.page("team");
+      assert.equal(item.term, "Changed");
+      assert.equal((await api.page("team", item.id)).length, 0);
+      const { id, ...value } = item;
+      assert.equal(id, "w");
       assert.ok(
-        converter("words").toFirestore(page.items[0].value).updatedAt instanceof
-          Timestamp,
+        converter("words").toFirestore(value).updatedAt instanceof Timestamp,
       );
       await repo.settings("owner", 0, "ko", "light");
       const result = await Promise.allSettled([
@@ -164,24 +163,251 @@ test("R04 C03 W04 W05 contracts", async (t) => {
       await assertFails(getDoc(doc(viewer, "users/owner")));
       await assertFails(setDoc(doc(editor, "users/editor"), { locale: "ko" }));
       await seed({
-        "users/owner/tags/bad": { ...base, updatedAt: 7, name: "bad" },
+        "users/owner": { ...base, updatedAt: 7, locale: "ko", theme: "dark" },
       });
       await assert.rejects(
-        repo.read({ kind: "tags", uid: "owner", key: "bad" }),
+        repo.read({ kind: "users", key: "owner" }),
         /invalid/,
       );
-      const late = repo.page("team");
+      const late = api.page("team");
       control.abort();
       await assert.rejects(late, { name: "AbortError" });
     },
   );
+  await t.test(
+    "W01–04 atomic CRUD, isolation, independent copy, race and cleanup",
+    async () => {
+      const read = async (key) => ({
+        ...(await repository(
+          owner,
+          new globalThis.AbortController().signal,
+        ).read({ kind: "decks", key })),
+        id: key,
+      });
+      const privateDeck = {
+        type: "deck",
+        id: "mine",
+        name: "Mine",
+        description: "",
+      };
+      await l.commit(privateDeck);
+      await l.commit({
+        ...privateDeck,
+        old: await read("mine"),
+        name: "Private",
+      });
+      await assertFails(lib(editor).page("mine"));
+      const original = (await l.page("team"))[0];
+      const copy = { type: "copy", old: original, deck: "mine", id: "copy" };
+      await assertFails(lib(editor).commit(copy));
+      await assertFails(lib(editor).commit({ ...copy, type: "move" }));
+      await l.commit(copy);
+      await assert.rejects(l.commit(copy));
+      const [clone] = await l.page("mine");
+      assert.ok(clone.createdAt > original.createdAt);
+      await assert.rejects(
+        lib(editor).commit({ ...copy, id: "other", old: clone, deck: "team" }),
+      );
+      const save = {
+        type: "save",
+        data: {
+          term: "New York",
+          senses: [
+            { ko: "뉴욕", example: "New York." },
+            { ko: "도시", pos: "noun" },
+          ],
+        },
+        id: "new",
+        deck: "team",
+      };
+      await lib(editor).commit(save);
+      const [added] = await l.page("team", undefined, "new york");
+      await l.commit({ ...copy, type: "move", old: added });
+      assert.equal(
+        (await l.page("mine", undefined, "new york"))[0].createdAt,
+        added.createdAt,
+      );
+      await assert.rejects(l.commit({ ...save, old: added }));
+      const changes = await Promise.allSettled(
+        [l, lib(editor)].map((client) =>
+          client.commit({ ...save, old: original }),
+        ),
+      );
+      assert.equal(changes.filter((x) => x.status === "fulfilled").length, 1);
+      await assert.rejects(l.commit({ type: "remove", old: original }));
+      await l.commit({ type: "remove", old: (await l.page("team"))[0] });
+      assert.equal((await l.page("mine"))[0].term, "Changed");
+      assert.equal((await read("mine")).count, 2);
+      await l.commit({ type: "drop", old: await read("mine") });
+      await assertFails(l.page("mine"));
+      await l.commit({ ...save, id: "w" });
+    },
+  );
+  await t.test(
+    "W01 eight full senses, malformed tail, owner verification",
+    async () => {
+      const data = {
+        term: "set",
+        senses: Array.from({ length: 8 }, (_, i) => ({
+          ko: "뜻" + i,
+          pos: "verb",
+          example: "Set it.",
+        })),
+      };
+      const save = { type: "save", deck: "team", id: "many", data };
+      await l.commit(save);
+      const [old] = await l.page("team", undefined, "set");
+      await l.commit({ ...save, old });
+      await l.commit({
+        type: "deck",
+        id: "full",
+        name: "Full",
+        description: "",
+      });
+      const move = {
+        type: "move",
+        old: (await l.page("team", undefined, "set"))[0],
+        deck: "full",
+      };
+      await l.commit(move);
+      await l.commit({ ...move, old: (await l.page("full"))[0], deck: "team" });
+      const ref = doc(owner, "words/many");
+      await assertFails(
+        updateDoc(ref, {
+          rev: 5,
+          updatedAt: serverTimestamp(),
+          senses: [...data.senses.slice(0, 7), { ko: "" }],
+        }),
+      );
+      await assertFails(
+        setDoc(doc(editor, "decks/forged"), {
+          ...team,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          count: 0,
+          last: "",
+          lastRev: 0,
+          readers: ["owner"],
+          editors: [],
+        }),
+      );
+      await assertFails(lib(viewer).commit({ ...save, id: "denied" }));
+      await assertFails(
+        lib(viewer).commit({ type: "remove", old: (await l.page("team"))[0] }),
+      );
+    },
+  );
+  await t.test(
+    "W04 concurrent move/delete, copy retry, recovery after closing lock",
+    async () => {
+      const target = {
+        type: "deck",
+        name: "Target",
+        id: "target",
+        description: "",
+      };
+      await l.commit(target);
+      const original = (await l.page("team"))[0];
+      const copy = {
+        type: "copy",
+        id: "repeat",
+        old: original,
+        deck: "target",
+      };
+      const once = async (actions) =>
+        assert.equal(
+          (await Promise.allSettled(actions.map((a) => l.commit(a)))).filter(
+            (x) => x.status === "fulfilled",
+          ).length,
+          1,
+        );
+      await once([copy, copy]);
+      await once([
+        { ...copy, type: "move" },
+        { type: "remove", old: original },
+      ]);
+      const ref = doc(owner, "decks/target");
+      const snap = (await getDoc(ref)).data();
+      assert.equal(snap.count, (await l.page("target")).length);
+      await updateDoc(ref, {
+        closing: true,
+        rev: snap.rev + 1,
+        updatedAt: serverTimestamp(),
+      });
+      await assertFails(
+        l.commit({
+          type: "save",
+          deck: "target",
+          id: "late",
+          data: { term: "late", senses: [{ ko: "늦은" }] },
+        }),
+      );
+      await l.commit({
+        type: "drop",
+        old: {
+          ...converter("decks").fromFirestore(await getDoc(ref)),
+          id: "target",
+        },
+      });
+      await assertFails(getDoc(ref));
+      await env.withSecurityRulesDisabled(async (c) => {
+        assert.equal(
+          (await getDoc(doc(c.firestore(), "words/repeat"))).exists(),
+          false,
+        );
+      });
+    },
+  );
+  await t.test("W01 required fields cannot be removed", async () => {
+    const snap = (await getDoc(doc(owner, word))).data();
+    for (const field of ["term", "senses", "normalized", "createdAt", "rev"]) {
+      const next = { ...snap, rev: snap.rev + 1, updatedAt: serverTimestamp() };
+      delete next[field];
+      await assertFails(setDoc(doc(editor, word), next));
+    }
+  });
+  await t.test("W04 edit races against deletion and movement", async () => {
+    for (const type of ["move", "remove"]) {
+      const data = { term: "race " + type, senses: [{ ko: "경합" }] };
+      const a = { type: "save", deck: "team", id: "race" + type, data };
+      await l.commit(a);
+      const [old] = await l.page("team", undefined, data.term);
+      const result = await Promise.allSettled([
+        lib(editor).commit({ ...a, old }),
+        l.commit({ type, old, deck: "full" }),
+      ]);
+      assert.equal(result.filter((x) => x.status === "fulfilled").length, 1);
+      const copies =
+        (await l.page("team", undefined, data.term)).length +
+        (await l.page("full", undefined, data.term)).length;
+      assert.equal(
+        copies,
+        type === "remove" && result[1].status === "fulfilled" ? 0 : 1,
+      );
+    }
+  });
+  await t.test("C03 role downgrade between read and write", async () => {
+    const [old] = await l.page("team");
+    const current = (await getDoc(doc(owner, deck))).data();
+    await seed({ [deck]: { ...current, editors: [] } });
+    await assertFails(
+      lib(editor).commit({
+        type: "save",
+        old,
+        data: old,
+        id: old.id,
+        deck: "team",
+      }),
+    );
+    await assertFails(lib(editor).commit({ type: "remove", old }));
+    await seed({ [deck]: current });
+  });
   await t.test("membership and approval revoked", async () => {
     await seed({
-      "spaces/team/members/editor": { role: "revoked" },
+      [deck]: { ...team, readers: ["owner"], editors: [] },
       "approvals/owner": { state: "revoked" },
     });
     for (const actor of [editor, owner])
       await assertFails(getDoc(doc(actor, word)));
-    await assertFails(getDoc(doc(owner, note)));
   });
 });

@@ -29,7 +29,7 @@ export const messages = {
   retry: ["다시 연결", "Reconnect"],
   login: ["Google로 로그인", "Sign in with Google"],
   logout: ["로그아웃", "Sign out"],
-  home: ["단어장", "Vocabulary"],
+  home: ["전체 단어", "All words"],
   soon: ["개발 중", "Coming soon"],
   admin: ["서비스 관리", "Administration"],
   theme: ["테마 변경", "Toggle theme"],

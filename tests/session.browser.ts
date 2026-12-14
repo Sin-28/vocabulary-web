@@ -6,6 +6,7 @@ test("R01 R04 authentication, switching and revocation", async ({
   page,
   context,
 }) => {
+  test.setTimeout(60000);
   const env = await initializeTestEnvironment({
     projectId: "demo-vocabulary",
     firestore: { host: "127.0.0.1", port: 8080 },
@@ -59,19 +60,122 @@ test("R01 R04 authentication, switching and revocation", async ({
         "접근 권한이 없습니다",
       );
       await page.getByRole("link").click();
-      await expect(page.getByRole("heading")).toHaveText("단어장");
+      await expect(page.getByRole("heading")).toHaveText("전체 단어");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      const click = async (name: string) =>
+        page
+          .getByRole("button", { name, exact: true })
+          .click({ timeout: 4000 });
+      const input = async (name: string, value: string) =>
+        page.getByLabel(name, { exact: true }).fill(value);
+      const select = async (name: string) =>
+        page
+          .getByRole("combobox", { name: "단어장", exact: true })
+          .selectOption({ label: name });
+      const row = (term: string) =>
+        page.locator(".entry").filter({ hasText: term });
+      for (const title of ["A", "B"]) {
+        await click("단어장 만들기");
+        await input("이름", title);
+        await click("저장");
+        await expect(page.getByRole("dialog")).toHaveCount(0);
+      }
+      await select("개인 · A (0)");
+      await click("단어장 수정");
+      await input("이름", "One");
+      await click("저장");
+      await expect(page.locator("h1")).toHaveText("One");
+      await click("단어 추가");
+      await input("영어 단어 또는 표현", "pick up");
+      await input("한국어 뜻 1", "집다");
+      await input("품사 1", "verb");
+      await input("영어 예문 1", "Pick up the phone.");
+      await click("뜻 추가");
+      await input("한국어 뜻 2", "받다");
+      await click("저장");
+      await row("pick up").click();
+      await expect(page.getByText("Pick up the phone.")).toBeVisible();
+      await row("pick up").click();
+      await row("pick up").click();
+      await click("독립 복사");
+      await page.getByLabel("저장 단어장").selectOption({ label: "B" });
+      await click("확인");
+      await click("계속");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await select("개인 · B (1)");
+      await row("pick up").click();
+      await click("수정");
+      await input("영어 단어 또는 표현", "keep");
+      await click("저장");
+      await expect(row("keep")).toBeVisible();
+      await select("전체 단어 · 2");
+      await row("pick up").click();
+      await click("삭제");
+      await click("확인");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(row("pick up")).toHaveCount(0);
+      await expect(row("keep")).toBeVisible();
+      await row("keep").click();
+      await click("이동");
+      await page.getByLabel("저장 단어장").selectOption({ label: "One" });
+      await click("확인");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await select("개인 · One (1)");
+      await expect(row("keep")).toBeVisible();
+      await select("개인 · B (0)");
+      await click("단어장 삭제");
+      await click("확인");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(row("keep")).toBeVisible();
+      const owned = (await getDocs(collection(db, "decks"))).docs.find(
+        (d) => d.data().name === "One",
+      )!;
+      await setDoc(owned.ref, {
+        ...owned.data(),
+        owner: "another",
+        readers: ["another", uid],
+        editors: [uid],
+      });
+      await expect(
+        page.getByRole("option", { name: "공동 · One (1)" }),
+      ).toHaveCount(1);
+      await row("keep").click();
+      await click("수정");
+      await setDoc(owned.ref, {
+        ...owned.data(),
+        owner: "another",
+        readers: ["another", uid],
+        editors: [],
+      });
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await row("keep").click();
+      await expect(
+        page.getByRole("button", { name: "수정", exact: true }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("button", { name: "독립 복사" }),
+      ).toBeVisible();
+      await setDoc(owned.ref, {
+        ...owned.data(),
+        owner: "another",
+        readers: ["another"],
+      });
+      await expect(row("keep")).toHaveCount(0);
+      await setDoc(owned.ref, owned.data());
+      await expect(row("keep")).toBeVisible();
       await page.getByText("English").click();
       await expect(status).toContainText("Approved");
       await page.getByText("Toggle theme").click();
       await expect(page.locator(".dark")).toBeVisible();
       await page.reload();
       await expect(status).toContainText("Approved");
+      await expect(row("keep")).toBeVisible();
       await context.setOffline(true);
       await expect(page.getByRole("heading")).toHaveCount(0);
+      await expect(row("keep")).toHaveCount(0);
       await context.setOffline(false);
       await expect(status).toContainText("Approved");
       const dbName = "sinvocab-v1-" + uid;
@@ -108,6 +212,7 @@ test("R01 R04 authentication, switching and revocation", async ({
       )!;
       const ref = doc(db, "approvals", second.id);
       await setDoc(ref, { state: "approved" });
+      await expect(page.locator(".entry")).toHaveCount(0);
       await expect(status).toContainText("승인된 사용자");
       await setDoc(ref, { state: "revoked" });
       await expect(status).toContainText("철회");

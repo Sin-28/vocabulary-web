@@ -49,10 +49,12 @@ export function Select({
 }
 export function Modal({
   title,
+  en = false,
   close,
   children,
 }: {
   title: string;
+  en?: boolean;
   close: () => void;
   children: ReactNode;
 }) {
@@ -78,7 +80,7 @@ export function Modal({
     >
       <header>
         <h2>{title}</h2>
-        <button onClick={close}>취소</button>
+        <button onClick={close}>{en ? "Cancel" : "취소"}</button>
       </header>
       {children}
     </dialog>

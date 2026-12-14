@@ -1,0 +1,24 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "decks",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "readers", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "deleted", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "words",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "deck", "order": "ASCENDING" },
+        { "fieldPath": "normalized", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "words", "fieldPath": "senses", "indexes": [] },
+    { "collectionGroup": "decks", "fieldPath": "description", "indexes": [] }
+  ]
+}

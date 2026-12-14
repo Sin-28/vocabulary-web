@@ -1,3 +1,5 @@
+[ADR-009](ADR-009.md) Accepted · 2026-12-14. ADR-002·008은 Superseded. 아래는 P04까지의 등록 이력이다.
+
 # ADR REGISTER
 
 [ADR-001](ADR-001.md) · Accepted · 2026-12-13 · 기술 결정 · R02/R04/R05. 제품 요구 결정은 REQUIREMENTS_REGISTER에서 관리한다.

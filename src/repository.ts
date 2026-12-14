@@ -2,13 +2,6 @@ import {
   Timestamp,
   serverTimestamp,
   doc,
-  collection,
-  query,
-  orderBy,
-  documentId,
-  startAfter,
-  limit,
-  getDocsFromServer,
   getDocFromServer,
   runTransaction,
   type Firestore,
@@ -17,6 +10,7 @@ import {
 } from "firebase/firestore";
 import {
   id,
+  schemas,
   decode,
   type Kind,
   type Locator,
@@ -26,53 +20,18 @@ import {
 export function path<K extends Kind>(at: Locator<K>) {
   const key = id.parse(at.key);
   const { kind } = at;
-  const space = () => {
-    if (!("sid" in at)) throw Error("invalid");
-    return "spaces/" + id.parse(at.sid);
-  };
-  const user = () => {
-    if (!("uid" in at)) throw Error("invalid");
-    return "users/" + id.parse(at.uid);
-  };
-  switch (kind) {
-    case "refs":
-      if (!("did" in at)) throw Error("invalid");
-      return space() + "/decks/" + id.parse(at.did) + "/refs/" + key;
-    case "notes":
-      return user() + "/" + space() + "/notes/" + key;
-    case "tags":
-      return user() + "/tags/" + key;
-    case "members":
-    case "decks":
-    case "words":
-      return space() + "/" + kind + "/" + key;
-    case "users":
-    case "admins":
-    case "approvals":
-    case "requests":
-    case "spaces":
-      return kind + "/" + key;
-    default:
-      throw Error("invalid");
-  }
+  if (!Object.hasOwn(schemas, kind)) throw Error("invalid");
+  return kind + "/" + key;
 }
 function times(data: DocumentData, write: boolean): DocumentData {
   const copy = { ...data };
-  for (const field of [
-    "createdAt",
-    "updatedAt",
-    "addedAt",
-    "decidedAt",
-    "fetchedAt",
-  ]) {
+  for (const field of ["createdAt", "updatedAt", "decidedAt", "fetchedAt"]) {
     if (field in copy) {
       const value = copy[field];
       if (!write && !(value instanceof Timestamp)) throw Error("invalid");
       copy[field] = write ? Timestamp.fromMillis(value) : value.toMillis();
     }
   }
-  if (Array.isArray(copy.sources))
-    copy.sources = copy.sources.map((v: DocumentData) => times(v, write));
   return copy;
 }
 export function converter<K extends Kind>(kind: K) {
@@ -97,29 +56,6 @@ export function repository(db: Firestore, signal: AbortSignal) {
   };
   return {
     ...reader,
-    async page(sid: string, after?: { stamp: Timestamp; key: string }) {
-      check();
-      const result = await getDocsFromServer(
-        query(
-          collection(db, "spaces", id.parse(sid), "words"),
-          orderBy("updatedAt"),
-          orderBy(documentId()),
-          ...(after ? [startAfter(after.stamp, id.parse(after.key))] : []),
-          limit(100),
-        ),
-      );
-      check();
-      const last = result.docs.at(-1);
-      return {
-        items: result.docs.map((row) => ({
-          key: id.parse(row.id),
-          value: converter("words").fromFirestore(row)!,
-        })),
-        cursor: last
-          ? { stamp: last.get("updatedAt") as Timestamp, key: last.id }
-          : undefined,
-      };
-    },
     async register(uid: string) {
       check();
       const ref = doc(db, "requests", id.parse(uid));

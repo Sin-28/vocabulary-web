@@ -2,7 +2,7 @@
   {
     "id": "data-management",
     "name": "data-management",
-    "description": "참조 무결성 삭제 이전 및 동기화 충돌 시 사용한다.",
+    "description": "소속 무결성 삭제 이전 및 동기화 충돌 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/data-management/SKILL.md",
     "version": "0.3.0",
@@ -12,12 +12,12 @@
     "adoption": "Adopt",
     "dependencies": [],
     "securityReview": "static text reviewed",
-    "activation": "참조 무결성 삭제 이전 및 동기화 충돌 시 사용한다.",
+    "activation": "소속 무결성 삭제 이전 및 동기화 충돌 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P02",
+    "localModifications": "SinVocab P05 ADR-009",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "ae004ba6881ce41ab7614a155b1ea0f1a34579cde0ecd869bcb7e7cdc0efc551"
+      "SKILL.md": "1e38ed7b9f83cab1484388e02b7367b68ed90abce590fbf7bf497e79c2c2331d"
     }
   },
   {
@@ -77,10 +77,10 @@
     "securityReview": "static text reviewed",
     "activation": "Rules와 멤버십 또는 관리자 권한 변경 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P02",
+    "localModifications": "SinVocab P05 ADR-009",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "f2e63debf192355f18bda54ec33f210eb4f14e9a0ee8b08b87ad2f2625c4fab7"
+      "SKILL.md": "33deb5fda96f4ad9bb3e4c789286446592d48fdec9dd7fe3f3bbe45d7beff5e3"
     }
   },
   {
@@ -162,10 +162,10 @@
     "securityReview": "static text reviewed",
     "activation": "모듈 경계 및 의존성 설계 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P02",
+    "localModifications": "SinVocab P05 ADR-009",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "62187c07511ca18a3b785627f4f36894b99732e5a780cb1085530a16db2c0f9f"
+      "SKILL.md": "09fe392b0192d6cd0c57727a800c8258efd02c889d13b7e7518f4e50a3ba907e"
     }
   },
   {
@@ -276,7 +276,7 @@
   {
     "id": "vocabulary-system",
     "name": "vocabulary-system",
-    "description": "단어 필드 검색 분류 태그 중복 처리 시 사용한다.",
+    "description": "단어 필드 검색 소속 중복 처리 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/vocabulary-system/SKILL.md",
     "version": "0.3.0",
@@ -286,18 +286,18 @@
     "adoption": "Adopt",
     "dependencies": [],
     "securityReview": "static text reviewed",
-    "activation": "단어 필드 검색 분류 태그 중복 처리 시 사용한다.",
+    "activation": "단어 필드 검색 소속 중복 처리 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "SinVocab P02",
+    "localModifications": "SinVocab P05 ADR-009",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "23b8bb959cd95c9d8cc7bd86a1fa1581121b36368f3ccd47bea6fccf39db827f"
+      "SKILL.md": "566c57d83fad55a7c28228cbe938657aaa0760cfaabd830683a5b54e5cd66b7a"
     }
   },
   {
     "id": "dictionary-automation",
     "name": "dictionary-automation",
-    "description": "단어 추가 공급원 파싱, 출처 권리, IPA 검증 시 사용한다.",
+    "description": "단어 추가 공급원 파싱, 출처 권리, 네 필드 검증 시 사용한다.",
     "sourceRepository": "local",
     "sourcePath": ".agents/skills/dictionary-automation/SKILL.md",
     "version": "0.4.0",
@@ -307,12 +307,12 @@
     "adoption": "Adopt",
     "dependencies": ["vocabulary-system"],
     "securityReview": "static text reviewed",
-    "activation": "단어 추가 공급원 파싱, 출처 권리, IPA 검증 시 사용한다.",
+    "activation": "단어 추가 공급원 파싱, 출처 권리, 네 필드 검증 시 사용한다.",
     "lastVerified": "2026-12-14",
-    "localModifications": "P03 IPA-only policy and prototype validation",
+    "localModifications": "SinVocab P05 ADR-009",
     "updatePolicy": "manual review",
     "sha256": {
-      "SKILL.md": "8b82339f80a8c08feb3b0c9f0b3f75f2f4c796062f9f69a590b8f1c98be5c1f5"
+      "SKILL.md": "c8389d2cb5a359511ccd06a06fb0eadb4bcbd7ef8ada3ad9cf96374b69c61ae0"
     }
   }
 ]

@@ -1,3 +1,5 @@
+> P05 [ADR-009](ADR-009.md)가 ADR-004의 제안 전체와 ADR-003의 필드 정책을 대체한다. 아래는 P04까지의 기록이다.
+
 # P02 결정 기록 · 2026-12-14
 
 근거는 [측정](../reports/P02_VALIDATION_REPORT_KO.md)과 [데이터 사전](../architecture/MODEL.md)이다.
