@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-P10.13 BLOCKED · 15/28 완료. [운영](https://sinvocab.web.app)과 GitHub main에 16e37d0 반영. 배포·푸시·병합 승인 완료. [검증 및 복구](docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md) · 2026-12-15 01:48 KST 52/52, 운영 9/9. git status -sb → scripts/knowledge.sh --check → npm run validate. 소유자 로그인과 본인 UID 대조 후 관리자 지정·운영 스모크 검증을 이어간다. 최초 신청자 자동 승인 금지. 스킬 작업 트리 변경 유지. P11 미착수.
+P10 COMPLETE · 28/28 · [운영](https://sinvocab.web.app) 9914304 · [출시 검증과 한계](docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md) · 2026-12-15 02:14 KST 52/52, 운영 자산 9/9. [P11 인계](docs/project/P11_HANDOFF_KO.md) · 별도 요청 전 미착수.
 
 ## 과거 인계
 

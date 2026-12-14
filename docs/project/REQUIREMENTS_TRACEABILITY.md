@@ -109,4 +109,4 @@ O01 R02–04 N01 → tests/session.browser.ts의 저장 동의·미동의·재�
 
 P10 R01–05 운영 검증은 [출시 현황](../reports/P10_PRODUCTION_RELEASE_REPORT_KO.md)에서 별도 추적한다.
 
-P10 O01·R01–04 → scripts/verify-release.mjs 및 [운영 검증](../reports/P10_PRODUCTION_RELEASE_REPORT_KO.md). 인증 이후 항목은 별도 미검증이다.
+P10 O01·R01–04 → scripts/verify-release.mjs 및 [운영 검증](../reports/P10_PRODUCTION_RELEASE_REPORT_KO.md). Safari 관리자·단어 CRUD·사전·검색·익명 거부·연결 복구 확인. 추가 계정 협업과 신뢰 기기 열람은 demo에서 검증했다.

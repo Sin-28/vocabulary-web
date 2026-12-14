@@ -2,8 +2,8 @@
   "projectName": "SinVocab",
   "projectVersion": "0.1.0",
   "currentPhase": "P10",
-  "currentSubphase": "P10.13",
-  "phaseStatus": "BLOCKED",
+  "currentSubphase": "P10.28",
+  "phaseStatus": "COMPLETE",
   "completedTasks": [
     "P10.01",
     "P10.02",
@@ -17,12 +17,7 @@
     "P10.10",
     "P10.11",
     "P10.12",
-    "P10.23",
-    "P10.24",
-    "P10.25"
-  ],
-  "inProgressTasks": [],
-  "pendingTasks": [
+    "P10.13",
     "P10.14",
     "P10.15",
     "P10.16",
@@ -32,19 +27,26 @@
     "P10.20",
     "P10.21",
     "P10.22",
+    "P10.23",
+    "P10.24",
+    "P10.25",
     "P10.26",
     "P10.27",
     "P10.28"
   ],
-  "blockedTasks": ["P10.13"],
-  "validationStatus": "BLOCKED",
+  "inProgressTasks": [],
+  "pendingTasks": [],
+  "blockedTasks": [],
+  "validationStatus": "PASS",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
     "CI billing and real devices unverified",
     "CLI overrides validated only for local emulators",
     "Cold sync requires paging across days at scale",
     "Semantic coverage not independently verified",
-    "DESIGN_REVIEW_PENDING"
+    "DESIGN_REVIEW_PENDING",
+    "Safari 삭제 직후 일시 잠금, 다시 연결로 복구",
+    "운영 추가 계정과 신뢰 기기 저장 후 열람 미검증"
   ],
   "technicalDecisions": [
     "ADR-001",
@@ -58,9 +60,9 @@
     "ADR-009 independent deck words, four fields, atomic counts",
     "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab"
   ],
-  "lastSuccessfulTest": "2026-12-15 KST npm run check 52/52, HTTPS 9/9, Rules match, indexes READY 5/5, offline lock PASS",
-  "lastVerifiedCommit": "16e37d0be5c6e1569a3bb6df30dec1985b50196a",
-  "requiredUserActions": ["소유자 Google 로그인 후 본인 UID 확인"],
-  "nextRecommendedAction": "P10.13 PRODUCTION_VERIFICATION_PENDING · 최초 관리자 계정 대조 · docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md",
-  "lastUpdated": "2026-12-14T16:49:21.892Z"
+  "lastSuccessfulTest": "2026-12-15 KST npm run check 52/52, HTTPS 9/9, Rules match, indexes READY 5/5, offline lock PASS, Safari Google login, admin, CRUD, dictionary, reconnect, anonymous 403",
+  "lastVerifiedCommit": "9914304b0c7f3d0abe0b07a944be315740f715e1",
+  "requiredUserActions": [],
+  "nextRecommendedAction": "P11 별도 요청 시 docs/project/P11_HANDOFF_KO.md 확인",
+  "lastUpdated": "2026-12-14T17:14:42.706Z"
 }

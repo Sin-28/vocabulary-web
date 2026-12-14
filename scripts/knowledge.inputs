@@ -149,4 +149,5 @@ scripts/release-build.mjs
 scripts/verify-release.mjs
 docs/reports/P09_VALIDATION_REPORT_KO.md
 docs/project/P10_HANDOFF_KO.md
+docs/project/P11_HANDOFF_KO.md
 docs/reports/P10_PRODUCTION_RELEASE_REPORT_KO.md
