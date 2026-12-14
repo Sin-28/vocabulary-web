@@ -31,7 +31,7 @@
 | 23  | PASS | Playwright 16건, 기존 2건 포함                                                   |
 | 24  | PASS | 비교 화면을 직접 검토해 두 차례 수정 후 재확인                                   |
 | 25  | PASS | npm run dev, 계정·초기화·검토 절차와 비교 PNG                                    |
-| 26  | 진행 | 코드·검증 기록과 인계 작성, 원격 확인 후 종료                                    |
+| 26  | PASS | 코드 521f004 원격 일치 확인 및 P04 인계                                          |
 
 ## 검증 기록
 
@@ -52,4 +52,6 @@
 
 ## Git
 
-codex/p03-prototype 작업 브랜치. main 변경·강제 푸시·운영 배포 없음. 검증된 코드 커밋과 원격 확인은 종료 기록에 남긴다.
+codex/p03-prototype 작업 브랜치. main 변경·강제 푸시·운영 배포 없음. 코드 [521f004](https://github.com/Sin-28/vocabulary-web/commit/521f004a7f033f1d06de4d84a27fdc1349b7f709)를 일반 푸시 후 git ls-remote로 일치를 확인했다. iCloud 객체 지연으로 임시 복제에서도 동일한 트리와 커밋을 확인했다. 이후 종료 기록 커밋은 별도다.
+
+기술 단계 COMPLETE · 26/26. DESIGN_REVIEW_PENDING. 최종 입력은 108파일이며 그래프 재검사 통과. 번들의 audio 문자열은 React DOM 내부 요소 처리이며 제품 호출은 없다.
