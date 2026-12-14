@@ -102,3 +102,7 @@ R01·R04·C03·W04의 관리자·구성원 경계는 tests/contracts.mjs, 별도
 ## P08 검증 연결
 
 O01 R02–04 N01 → tests/session.browser.ts의 저장 동의·미동의·재접속·만료·로그아웃, tests/prototype.spec.ts의 증분 반영, tests/app.spec.ts의 정적 캐시·설치 검사. [결과](../reports/P08_VALIDATION_REPORT_KO.md)
+
+## P09 출시 검증
+
+[후보 검증](../reports/P09_VALIDATION_REPORT_KO.md) · D01–02 재시도 및 저장은 tests/prototype.spec.ts, O01 업데이트는 scripts/verify-release.mjs, R02 빌드 격리는 scripts/release-build.mjs에 연결한다.

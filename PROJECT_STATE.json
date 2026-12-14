@@ -2,11 +2,11 @@
   "projectName": "SinVocab",
   "projectVersion": "0.1.0",
   "currentPhase": "P09",
-  "currentSubphase": "P09.02",
-  "phaseStatus": "IN_PROGRESS",
-  "completedTasks": ["P09.01"],
-  "inProgressTasks": ["P09.02"],
-  "pendingTasks": [
+  "currentSubphase": "P09.36",
+  "phaseStatus": "COMPLETE",
+  "completedTasks": [
+    "P09.01",
+    "P09.02",
     "P09.03",
     "P09.04",
     "P09.05",
@@ -42,8 +42,10 @@
     "P09.35",
     "P09.36"
   ],
+  "inProgressTasks": [],
+  "pendingTasks": [],
   "blockedTasks": [],
-  "validationStatus": "NOT RUN",
+  "validationStatus": "PASS",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
     "CI billing and real devices unverified",
@@ -63,9 +65,9 @@
     "P04 · demo Auth and Firestore, shared memory only, optional trusted tab session · docs/architecture/P02.md",
     "ADR-009 independent deck words, four fields, atomic counts"
   ],
-  "lastSuccessfulTest": "2026-12-14 npm run check 51/51 · demo isolated ports · docs/reports/P08_VALIDATION_REPORT_KO.md",
-  "lastVerifiedCommit": "cfefa1c83d2900380c14dcc17b3a297697a64d5c",
+  "lastSuccessfulTest": "2026-12-14 npm run check 52/52 · demo isolated ports · docs/reports/P09_VALIDATION_REPORT_KO.md",
+  "lastVerifiedCommit": "02ef1c32920efb13cc0079349f2c04b746c711b7",
   "requiredUserActions": ["DESIGN_REVIEW_PENDING"],
-  "nextRecommendedAction": "P09.02 → P10 · docs/project/RELEASE_P05_P10_KO.txt · codex/p05-vocabulary",
-  "lastUpdated": "2026-12-14T12:43:30.797Z"
+  "nextRecommendedAction": "P10.01 → P10.03 · docs/project/RELEASE_P05_P10_KO.txt · codex/p05-vocabulary",
+  "lastUpdated": "2026-12-14T12:54:02.389Z"
 }

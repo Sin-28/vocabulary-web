@@ -34,3 +34,5 @@ P06 39/39 · [사전·검색 검증](docs/reports/P06_VALIDATION_REPORT_KO.md) �
 P07 36/36 · [검증](docs/reports/P07_VALIDATION_REPORT_KO.md) · [P08 인계](docs/project/P08_HANDOFF_KO.md).
 
 P08 38/38 · [검증](docs/reports/P08_VALIDATION_REPORT_KO.md) · [P09 인계](docs/project/P09_HANDOFF_KO.md).
+
+P09 36/36 · [검증](docs/reports/P09_VALIDATION_REPORT_KO.md) · [P10 인계](docs/project/P10_HANDOFF_KO.md).
