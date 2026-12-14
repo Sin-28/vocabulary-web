@@ -41,6 +41,6 @@ P00–03 기술 완료, P03 디자인 검토 대기. 로컬·원격 codex/p03-pr
 
 ## P04.30 동기화
 
-BLOCKED · 첨부 요청 Part I §3은 일반 작업 브랜치 푸시를 승인했으나 자동 승인 검토가 AGENTS.md의 별도 지시 요건을 이유로 codex/p04-foundation 외부 푸시를 거부했다. 공개 저장소에 기록이 게시되므로 명시적 브랜치 지시를 받은 뒤 재개한다. 원격 커밋 검증은 NOT RUN이다. 로컬 구현·검증은 PASS, 단계 전체는 PARTIAL 29/30이다.
+PASS · 최초 자동 승인 거부 후 소유자가 codex/p04-foundation 푸시를 명시 승인했다. 일반 푸시 후 git ls-remote 결과가 로컬 7112a33d46ff1fae791dbc6ee81ba8b7e09b0a78과 일치했다. P04 COMPLETE · 30/30.
 
 로컬 구현 커밋 c1eb060 · 47개 파일. 검증 후 상태 기록 커밋은 별도다.
