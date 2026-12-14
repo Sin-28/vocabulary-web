@@ -26,3 +26,5 @@ P00·P01·P02 COMPLETE. P04부터 인증·기본 거부와 로컬 저장 경계�
 P03 기술 검증 COMPLETE · 디자인 검토 대기. P04는 소유자 Master Prompt에 따라 진행한다.
 
 P04 COMPLETE · 30/30. Firebase 기반의 [검사 범위](docs/reports/P04_VALIDATION_REPORT_KO.md)와 [P05 인계](docs/project/P05_HANDOFF_KO.md)를 따른다. P05는 소유자 Master Prompt로 착수했다.
+
+P05 COMPLETE · 35/35. [검증](docs/reports/P05_VALIDATION_REPORT_KO.md) · [P06 인계](docs/project/P06_HANDOFF_KO.md). 다음 Master Prompt 대기.

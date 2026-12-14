@@ -2,8 +2,8 @@
   "projectName": "SinVocab",
   "projectVersion": "0.1.0",
   "currentPhase": "P05",
-  "currentSubphase": "P05.34",
-  "phaseStatus": "IN_PROGRESS",
+  "currentSubphase": "P05.35",
+  "phaseStatus": "COMPLETE",
   "completedTasks": [
     "P05.01",
     "P05.02",
@@ -37,12 +37,14 @@
     "P05.30",
     "P05.31",
     "P05.32",
-    "P05.33"
+    "P05.33",
+    "P05.34",
+    "P05.35"
   ],
-  "inProgressTasks": ["P05.34"],
-  "pendingTasks": ["P05.35"],
+  "inProgressTasks": [],
+  "pendingTasks": [],
   "blockedTasks": [],
-  "validationStatus": "NOT RUN",
+  "validationStatus": "PASS",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
     "CI billing and real devices unverified",
@@ -62,9 +64,9 @@
     "P04 · demo Auth and Firestore, shared memory only, optional trusted tab session · docs/architecture/P02.md",
     "ADR-009 independent deck words, four fields, atomic counts"
   ],
-  "lastSuccessfulTest": "2026-12-14 KST · targeted Rules 16/16 and session 2/2",
-  "lastVerifiedCommit": "7112a33d46ff1fae791dbc6ee81ba8b7e09b0a78",
+  "lastSuccessfulTest": "2026-12-14 18:16 KST npm run check 43/43 · Graphify 131 inputs OK",
+  "lastVerifiedCommit": "9c70b632fd62f018ca2fc04c6d68bcf22322a50f",
   "requiredUserActions": ["DESIGN_REVIEW_PENDING"],
-  "nextRecommendedAction": "P05 검증과 인계 · docs/reports/P05_VALIDATION_REPORT_KO.md",
-  "lastUpdated": "2026-12-14T09:15:18.717Z"
+  "nextRecommendedAction": "P06 Master Prompt 대기 · docs/project/P06_HANDOFF_KO.md",
+  "lastUpdated": "2026-12-14T11:17:49.912Z"
 }

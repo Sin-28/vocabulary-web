@@ -8,3 +8,5 @@
 4. 부분 검색·소속 필터·createdAt 정렬은 현재 ID 순 페이지와 구분한다. 허가 목록별 읽기, 복합 색인, 다수 소형 목록의 비용과 철회 중 검색 격리를 검사한다. 오프라인 변경 큐 금지. P07 공동 관리와 P08 동기화는 별도 범위다.
 
 재개는 git status -sb, scripts/knowledge.sh --check, npm run validate, npm run check 순이다. DESIGN_REVIEW_PENDING 유지.
+
+P05 완료 기준은 코드 9c70b63, npm run check 43/43 PASS다. Vitest 12, 화면·성능 13, Rules·계약 16, 세션 2다. 운영 측정과 실기기·Firefox·WebKit 검증은 미실시다.

@@ -51,3 +51,23 @@ tests/prototype.spec.ts에서 Chromium 개발 Preview의 생성과 첫 40행 표
 - 무결성·보안 측면에서 ID 재사용 후 오래된 제출을 막기 위해 생성 시각까지 확인한다. 강등 때 편집 창을 폐기한다. 직접 입력만 지원하므로 외부 콘텐츠 권리 정보의 실제 이전은 P06에 검증한다. 단어장 구성원 UID 배열은 같은 단어장 구성원에게 보인다. P07에서 구성원 표시 정책을 확인한다.
 - 테스트와 유지보수 측면에서 이전 기능만 검증하던 시나리오를 교체하고 기존 승인·세션·설정 충돌과 오프라인 잠금을 유지했다. 초기 포트 격리 오류는 로컬 실행 권한으로 재검사했다. 폼과 본문 제목의 잘못된 테스트 선택자를 분리하고 잠금 파일 포맷을 정리했다.
 - 8개 뜻을 모두 채운 단어의 이동 검사에서 Rules 표현식 상한을 재현했다. 이동은 deck·rev·updatedAt 이외 변경을 diff로 거부하고 내용 생성·수정 때만 의미 전체를 검증하도록 분리했다. 8개 뜻 생성·편집·왕복 이동과 잘못된 마지막 뜻 거부를 포함해 Rules 16/16, 세션 2/2 재통과했다.
+
+## P05.34–35 최종 결과
+
+2026-12-14 18:16 KST · COMPLETE 35/35. 코드 9c70b63, codex/p05-vocabulary. 로컬 커밋과 [다음 단계 인계](../project/P06_HANDOFF_KO.md)를 분리했다. Push·main 병합·운영 배포 없음. DESIGN_REVIEW_PENDING 유지.
+
+| 검사                                     | 결과    | 근거                                                                                                |
+| ---------------------------------------- | ------- | --------------------------------------------------------------------------------------------------- |
+| npm run validate                         | PASS    | 상태·기준선·15개 스킬 무결성, 시크릿 검사, 로컬 문서 링크, 요구 25개 및 TC 60개 구조                |
+| npm run check                            | PASS    | 43/43, 종료 코드 0                                                                                  |
+| TypeScript·ESLint·Prettier·프로덕션 빌드 | PASS    | check:local                                                                                         |
+| 단위·통합                                | PASS    | Vitest 12                                                                                           |
+| Chromium·axe·반응형·성능                 | PASS    | Playwright 13, 첫 40행 제한, 5개 규모 모두 4회 목록 요청. 최종 10만 건 표본 첫 표시 63ms, 펼침 22ms |
+| Rules·저장소·Auth·Hosting                | PASS    | demo Emulator Node 16. 허용·거부 양방향 및 오류 복구                                                |
+| 승인·세션·실제 CRUD·브라우저 격리        | PASS    | Emulator Chromium 2                                                                                 |
+| 의존성 감사·git diff --check             | PASS    | 알려진 취약점 0건, 공백 오류 없음                                                                   |
+| Graphify                                 | PASS    | 131개 검토 입력, Workspace → Editor와 Foundation·Prototype 연결 확인, 로컬 캐시만 사용              |
+| Firefox·WebKit                           | NOT RUN | 설치된 엔진은 Chromium headless만 확인                                                              |
+| 운영 OAuth·실기기·배포·사전 실호출       | NOT RUN | P05 외부 검증 범위 제외                                                                             |
+
+CLI가 url.parse 폐기와 향후 Java 25 요구를 경고했다. 현행 로컬 검증은 통과했다. 대규모 합성 성능 수치를 운영 지연 보장으로 사용하지 않는다. 공유 역할 UI, 실제 외부 자료, 오프라인 단어 동기화는 후속 단계 범위다.

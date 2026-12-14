@@ -45,3 +45,5 @@ Graphify 로컬 탐색, 검토 입력 목록, 세션별 최신성 검사 및 복
 ## 2026-12-14 · P05
 
 ADR-009로 독립 소속과 네 필드로 전환. 승인 후 목록, 다중 뜻, 이동·복사·삭제 복구, 서버 수량 검증과 demo 회귀 추가. 이전 P03 화면은 Git 이력에 보존한다.
+
+P05 COMPLETE 35/35 · 9c70b63 · npm run check 43/43 PASS. DESIGN_REVIEW_PENDING.
