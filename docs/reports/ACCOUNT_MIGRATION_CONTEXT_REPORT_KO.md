@@ -24,7 +24,7 @@
 
 ## 2026-12-18 원격 인계 체크포인트
 
-- P10 기준 커밋 `ca782d1`은 GitHub `main`과 일치한다. 현재 로컬 변경은 `codex/p10-account-handoff` 별도 브랜치로 보존하고 GitHub에 동기화한다. 기본 `main` 병합과 운영 배포는 하지 않는다.
+- P10 기준 커밋 `ca782d1`은 GitHub `main`과 일치한다. 현재 로컬 변경은 `codex/p10-account-handoff`의 `816518c`에 보존했다. 322개 파일·약 9.9만 줄을 포함하는 전체 브랜치 push는 자동 승인 검토에서 공개 범위가 충분히 특정되지 않았다는 이유로 거부되었다. 원격 `main`이나 다른 브랜치는 바뀌지 않았다. 후속 코드는 검증 완료 전 `main` 병합·운영 배포하지 않는다.
 - `npm run validate`: PASS (46개 스킬, 비밀 검사, 요구사항 25개·시나리오 60개·로컬 링크).
 - `scripts/knowledge.sh --check`: PASS (156 입력, 801 노드, 1,360 관계). `git diff --check`: PASS.
 - 2026-12-18 14:23 UTC에 실행한 `npm run check`는 validate를 통과한 뒤 `eslint .`에서 5분간 무출력 상태였다. 재현 후 수동 중단(exit 130). ESLint 판정과 format, Vitest, build, E2E, Rules/Auth/Firestore Emulator 및 audit은 미완료다. `PROJECT_STATE.json`의 `lastVerifiedCommit`은 검증된 기존 P10 스냅샷 `9914304...`를 유지한다.

@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-새 계정 이전 절차와 작업 맥락은 [Context Summary](CONTEXT_SUMMARY_KO.md)에 기록했다. ChatGPT 대화 내보내기는 참고자료용이며 계정/Project 완전 이전이 아니다. P10 기준 `ca782d1`은 `main`에 있으며 현재 작업은 `codex/p10-account-handoff` 원격 체크포인트에 보존한다. 미검증 로그인 복구를 `main`에 합치거나 운영 배포하지 않는다. Firebase IAM 변경도 실행하지 않는다.
+새 계정 이전 절차와 작업 맥락은 [Context Summary](CONTEXT_SUMMARY_KO.md)에 기록했다. ChatGPT 대화 내보내기는 참고자료용이며 계정/Project 완전 이전이 아니다. P10 기준 `ca782d1`은 GitHub `main`에 있으며 현재 작업은 로컬 `codex/p10-account-handoff` (`816518c`)에 보존했다. 전체 브랜치 push는 자동 검토에서 막혔으며 공개 범위 승인을 기다린다. 미검증 로그인 복구를 `main`에 합치거나 운영 배포하지 않는다. Firebase IAM 변경도 실행하지 않는다.
 
 이전 문서 검증: Graphify 156/801/1,360, JSON, `git diff --check`, `npm run validate` PASS. 2026-12-18 재검사는 `eslint .`가 5분 무출력 대기해 종료 코드 130으로 중단했다. format, unit, build, E2E, Rules/Auth Emulator 및 audit는 미실행. 상세 [검증 보고](docs/reports/ACCOUNT_MIGRATION_CONTEXT_REPORT_KO.md); 원인을 확인한 뒤 전체 check를 재실행한다.
 

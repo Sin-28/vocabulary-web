@@ -63,6 +63,6 @@
   "lastSuccessfulTest": "2026-12-15 KST npm run check 52/52, HTTPS 9/9, Rules match, indexes READY 5/5, offline lock PASS, Safari Google login, admin, CRUD, dictionary, reconnect, anonymous 403",
   "lastVerifiedCommit": "9914304b0c7f3d0abe0b07a944be315740f715e1",
   "requiredUserActions": [],
-  "nextRecommendedAction": "P10 기준은 main에 동기화됨. codex/p10-account-handoff에서 계정 인계 문서와 후속 수정 이어가기; eslint 무출력 차단 원인 확인 후 npm run check 재실행; 로그인 복구는 격리 demo Emulator 검증 후에도 운영 반영 별도 승인 대기; P11은 별도 요청 시 docs/project/P11_HANDOFF_KO.md 확인",
+  "nextRecommendedAction": "P10 기준은 GitHub main에 동기화됨. 로컬 codex/p10-account-handoff(816518c)는 전체 push가 자동 승인 검토에서 차단되어 사용자 공개 범위 결정 대기; eslint 무출력 원인 확인 후 npm run check 재실행; 로그인 복구는 격리 demo Emulator 검증 후에도 운영 반영 별도 승인 대기; P11은 별도 요청 시 docs/project/P11_HANDOFF_KO.md 확인",
   "lastUpdated": "2026-12-18T14:26:57.000Z"
 }

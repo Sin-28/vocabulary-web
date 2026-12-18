@@ -90,4 +90,4 @@ P10.01–02 · 후보와 대상 확인. 운영 변경 없음.
 
 ## 2026-12-18 · P10 계정 인계 체크포인트
 
-P10 기준 `ca782d1`을 바탕으로 현재 변경을 `codex/p10-account-handoff`에 보존하고 GitHub와 동기화한다. 기본 `main` 병합과 운영 배포는 하지 않는다. 전체 `npm run check`는 ESLint 무출력 5분 후 중단(exit 130); [검증 현황](docs/reports/ACCOUNT_MIGRATION_CONTEXT_REPORT_KO.md).
+P10 기준 `ca782d1`을 바탕으로 현재 변경을 로컬 `codex/p10-account-handoff` (`816518c`)에 보존했다. 전체 브랜치 push는 자동 승인 검토에서 공개 범위 미특정으로 거부되어 원격 변경은 없다. 기본 `main` 병합과 운영 배포는 하지 않는다. 전체 `npm run check`는 ESLint 무출력 5분 후 중단(exit 130); [검증 현황](docs/reports/ACCOUNT_MIGRATION_CONTEXT_REPORT_KO.md).
