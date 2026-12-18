@@ -1,0 +1,30 @@
+# 새 계정 이전 Context Summary 검증 · 2026-12-18 KST
+
+## 변경
+
+- 루트 `CONTEXT_SUMMARY_KO.md`에 ChatGPT 대화/Project, 코드 작업 폴더, GitHub 저장소, Firebase 권한의 이전 방법과 현재 작업 인계 맥락을 기록했다.
+- `NEXT_TASKS_KO.md`, `PROJECT_STATE.json`, `CHANGELOG.md`에 인계 링크와 실행 제한을 반영했다. `scripts/knowledge.inputs`에 요약 및 본 보고서를 추가했다.
+- 이 작업은 문서 작성이다. 외부 계정·권한·저장소·운영 서비스를 변경하거나 push/deploy하지 않았다.
+
+## 확인 결과
+
+- `PROJECT_STATE.json` 파싱: PASS.
+- `git diff --check`: PASS, 출력된 공백 오류 없음.
+- `scripts/knowledge.sh`: PASS · 155 입력, 794 노드, 1,351 관계. 뒤이어 `scripts/knowledge.sh --check`: PASS (`OK`).
+- 검증 보고서까지 그래프 입력에 반영한 최종 상태: 156 입력, 799 노드, 1,358 관계. 최종 `scripts/knowledge.sh --check`: PASS (`OK`).
+- 첫 단독 `npm run validate`는 스킬 검사 중 무출력 대기 후 수동 중단(exit 130). 이후 `npm run check` 두 회의 validate 구간은 통과했다. 최종 문서 상태에서 단독 `npm run validate`도 PASS: 상태·기준선·46개 스킬, 비밀 검사, 요구사항 25개·시나리오 60개·로컬 링크.
+- 같은 `npm run check`의 `eslint .` 단계는 7분 이상 무출력 대기했다. 2026-12-18 13:13 UTC에 수동 중단(exit 130). ESLint 성공/실패 결과를 얻지 못했다.
+- 최종 문서 반영 후 `npm run check`를 재시도했다. `validate`는 재통과했으며 같은 `eslint .` 단계가 약 3분 무출력 대기했다. 2026-12-18 13:17 UTC에 수동 중단(exit 130). 검사를 건너뛰거나 범위를 줄이지 않았다.
+
+## 미실행 및 다음 확인
+
+`format:check`, Vitest, build, Chromium E2E, Security Rules, Auth/Firestore Foundation, `npm audit`는 ESLint 이후 실행되지 않았다. 저장소 파일 동기화가 안정적일 때 `npm run check` 전체를 재실행한다. 검사 범위를 줄이거나 검사를 약화하지 않는다.
+
+로그인 연결 복구 후속의 전체 Emulator 검사도 별도 격리 demo 환경에서 필요하다. 운영 배포·Safari 실기기 확인은 별도 승인 및 검증 대기 상태다.
+
+## 2026-12-18 원격 인계 체크포인트
+
+- P10 기준 커밋 `ca782d1`은 GitHub `main`과 일치한다. 현재 로컬 변경은 `codex/p10-account-handoff` 별도 브랜치로 보존하고 GitHub에 동기화한다. 기본 `main` 병합과 운영 배포는 하지 않는다.
+- `npm run validate`: PASS (46개 스킬, 비밀 검사, 요구사항 25개·시나리오 60개·로컬 링크).
+- `scripts/knowledge.sh --check`: PASS (156 입력, 801 노드, 1,360 관계). `git diff --check`: PASS.
+- 2026-12-18 14:23 UTC에 실행한 `npm run check`는 validate를 통과한 뒤 `eslint .`에서 5분간 무출력 상태였다. 재현 후 수동 중단(exit 130). ESLint 판정과 format, Vitest, build, E2E, Rules/Auth/Firestore Emulator 및 audit은 미완료다. `PROJECT_STATE.json`의 `lastVerifiedCommit`은 검증된 기존 P10 스냅샷 `9914304...`를 유지한다.
