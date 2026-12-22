@@ -1,3 +1,5 @@
+import { Account } from "./Account";
+import { Lookup } from "./LookupPanel";
 import { Administration } from "./Community";
 import { Brand, Icon } from "./ui";
 import { Workspace, OfflineList } from "./Workspace";
@@ -100,6 +102,16 @@ export function Foundation({
           {!waiting && signed && (
             <details>
               <summary>{en ? "Account" : "계정"}</summary>
+              {state.account && (
+                <a
+                  href="#account"
+                  onClick={(e) =>
+                    e.currentTarget.closest("details")?.removeAttribute("open")
+                  }
+                >
+                  {en ? "Profile" : "프로필"}
+                </a>
+              )}
               <button onClick={() => client.current?.logout()}>
                 {t("logout")}
               </button>
@@ -124,7 +136,13 @@ export function Foundation({
                 </a>
               </nav>
             )}
-            {route === "admin" ? (
+            {route === "account" && state.account ? (
+              <Account
+                account={state.account}
+                en={en}
+                key={state.account.user.uid}
+              />
+            ) : route === "admin" ? (
               <>
                 <h1>{t("admin")}</h1>
                 {state.sharing && (
@@ -137,14 +155,16 @@ export function Foundation({
               </>
             ) : (
               state.library && (
-                <Workspace
-                  api={state.library}
-                  sharing={state.sharing}
-                  shelf={state.shelf}
-                  dark={dark}
-                  en={en}
-                  key={state.library.uid + ":" + home}
-                />
+                <Lookup.Provider value={state.lookup!}>
+                  <Workspace
+                    api={state.library}
+                    sharing={state.sharing}
+                    shelf={state.shelf}
+                    dark={dark}
+                    en={en}
+                    key={state.library.uid + ":" + home}
+                  />
+                </Lookup.Provider>
               )
             )}
           </>

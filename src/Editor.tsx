@@ -199,8 +199,12 @@ export function Editor({
                       }
                       {...(senses.length < 8
                         ? {
-                            pick: (c: import("./dictionary").Candidate) => {
+                            pick: (
+                              c: import("./dictionary").Candidate,
+                              lemma: string,
+                            ) => {
                               if (!c.ko) return;
+                              setTerm(lemma);
                               const item = { ...c, ko: c.ko };
                               set(
                                 senses.length === 1 &&

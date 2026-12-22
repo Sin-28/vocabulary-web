@@ -1,5 +1,5 @@
 import { sharing } from "../src/sharing.ts";
-import { library } from "../src/library.ts";
+import { library, ensureDeck } from "../src/library.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -96,6 +96,42 @@ test("R04 C03 W04 contracts", async (t) => {
   });
   const lib = (client) =>
     library(client, "owner", new globalThis.AbortController().signal);
+  await t.test("W05 concurrent defaults and last owned deck", async () => {
+    const signal = new globalThis.AbortController().signal;
+    const ids = await Promise.all([
+      ensureDeck(viewer, "viewer", signal, false),
+      ensureDeck(viewer, "viewer", signal, false),
+    ]);
+    const key = ids.find(Boolean);
+    assert.ok(key);
+    assert.equal(await ensureDeck(viewer, "viewer", signal, false), "");
+    const ref = doc(viewer, "decks", key);
+    await assertFails(
+      updateDoc(ref, { closing: true, rev: 2, updatedAt: serverTimestamp() }),
+    );
+    await assertFails(setDoc(doc(viewer, "anchors/viewer"), { deck: "team" }));
+    const api = library(viewer, "viewer", signal);
+    await api.commit({
+      type: "deck",
+      id: "extra",
+      name: "Extra",
+      description: "",
+    });
+    const drops = await Promise.allSettled(
+      [key, "extra"].map(async (id) =>
+        api.commit({
+          type: "drop",
+          old: {
+            ...converter("decks").fromFirestore(
+              await getDoc(doc(viewer, "decks", id)),
+            ),
+            id,
+          },
+        }),
+      ),
+    );
+    assert.equal(drops.filter((x) => x.status === "fulfilled").length, 1);
+  });
   const l = lib(owner);
   await t.test("roles and invalid writes", async () => {
     assert.ok((await getDoc(doc(viewer, word))).exists());
@@ -332,6 +368,14 @@ test("R04 C03 W04 contracts", async (t) => {
       const ref = doc(owner, "decks/target");
       const snap = (await getDoc(ref)).data();
       assert.equal(snap.count, (await l.page("target")).length);
+      await assertFails(
+        updateDoc(ref, {
+          closing: true,
+          rev: snap.rev + 1,
+          updatedAt: serverTimestamp(),
+        }),
+      );
+      await setDoc(doc(owner, "anchors/owner"), { deck: "team" });
       await updateDoc(ref, {
         closing: true,
         rev: snap.rev + 1,

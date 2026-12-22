@@ -113,7 +113,7 @@ export function Workspace({
   }, [savedWord]);
   const [term, setTerm] = useState("");
   const [books, list] = useState<Deck[]>();
-  const [selected, choose] = useState("");
+  const [selected, choose] = useState(api.initial ?? "");
   const [rows, show] = useState<Word[]>([]);
   const [edit, open] = useState<Selection>();
   const [error, fail] = useState<Status>();
@@ -293,11 +293,14 @@ export function Workspace({
             manual={() => open({ type: "save", seed: term })}
             {...(active.some((b) => writable(b, api.uid))
               ? {
-                  pick: (c: import("./dictionary").Candidate) => {
+                  pick: (
+                    c: import("./dictionary").Candidate,
+                    lemma: string,
+                  ) => {
                     if (c.ko)
                       open({
                         type: "save",
-                        seed: term,
+                        seed: lemma,
                         candidate: { ...c, ko: c.ko },
                       });
                   },
@@ -446,11 +449,24 @@ export function Workspace({
                   )}
                   <button
                     className="danger"
+                    disabled={
+                      !book.closing &&
+                      !active.some(
+                        (x) => x.owner === api.uid && x.id !== book.id,
+                      )
+                    }
                     onClick={() => open({ type: "drop", book })}
                   >
                     {book.closing
                       ? t("삭제 재개", "Resume deletion")
-                      : t("단어장 삭제", "Delete deck")}
+                      : !active.some(
+                            (x) => x.owner === api.uid && x.id !== book.id,
+                          )
+                        ? t(
+                            "최소 하나의 단어장은 유지해야 합니다.",
+                            "Keep at least one deck.",
+                          )
+                        : t("단어장 삭제", "Delete deck")}
                   </button>
                 </>
               )}

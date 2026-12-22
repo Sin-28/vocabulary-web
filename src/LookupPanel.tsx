@@ -1,5 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { issues, lookup, type Candidate, type Result } from "./dictionary";
+import { useState, useContext, createContext, useRef } from "react";
+import { client, input, type Candidate, type Entry } from "./dictionary";
+export const Lookup = createContext(client(async () => "", true));
 export function Credit({ origin, en }: { origin: string; en: boolean }) {
   const [lang, rev] = origin.split("-");
   return (
@@ -33,51 +34,38 @@ export function Dictionary({
   en: boolean;
   value: string;
   set: (s: string) => void;
-  pick?: (c: Candidate) => void;
+  pick?: (c: Candidate, lemma: string) => void;
   manual: () => void;
 }) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
-  const [results, show] = useState<Result[]>([]);
+
+  const lookup = useContext(Lookup);
+  const [result, show] = useState<Entry | null>();
+  const [error, warn] = useState("");
   const [busy, wait] = useState(false);
-  const cache = useRef(new Map<string, { at: number; result: Result }>());
-  const current = useRef<AbortController | null>(null);
-  useEffect(() => () => current.current?.abort(), []);
-  const term = value.normalize().trim().replace(/\s+/g, " ");
-  const valid = /^[a-zA-Z][a-zA-Z ’'-]{0,119}$/.test(term);
-  async function run() {
-    if (!valid || (current.current && !current.current.signal.aborted && busy))
-      return;
-    const controller = new AbortController();
-    current.current = controller;
+  const seq = useRef(0);
+  const term = value.trim().replace(/ +/g, " ");
+  const valid = input.safeParse({ term }).success;
+  async function run(refresh = false) {
+    if (busy || !valid) return;
+    const n = ++seq.current;
     wait(true);
-    const data = await Promise.all(
-      (["free", "ko", "en"] as const).map(async (source) => {
-        const key = source + ":" + term;
-        const hit = cache.current.get(key);
-        if (navigator.onLine && hit && Date.now() - hit.at < 60000)
-          return hit.result;
-        const result = await lookup(source, term, controller.signal);
-        if (!controller.signal.aborted && !result.error && source !== "free") {
-          if (cache.current.size >= 12)
-            cache.current.delete(cache.current.keys().next().value!);
-          cache.current.set(key, { at: Date.now(), result });
-        }
-        return result;
-      }),
-    );
-    if (!controller.signal.aborted) {
-      show(
-        data.map((row) =>
-          row.error && row.error !== "offline"
-            ? {
-                ...row,
-                items:
-                  results.find((x) => x.source === row.source)?.items ?? [],
-              }
-            : row,
-        ),
-      );
-      wait(false);
+    warn("");
+    try {
+      const data = await lookup(term, refresh);
+      if (n === seq.current) show(data);
+    } catch (e) {
+      if (n === seq.current)
+        warn(
+          e instanceof Error && e.message === "429"
+            ? t("오늘의 AI 한도를 소진했습니다.", "Daily AI limit reached.")
+            : t(
+                "AI 조회 실패 · 직접 입력할 수 있습니다.",
+                "AI unavailable. Enter manually.",
+              ),
+        );
+    } finally {
+      if (n === seq.current) wait(false);
     }
   }
   return (
@@ -88,8 +76,9 @@ export function Dictionary({
           placeholder="ephemeral"
           value={value}
           onChange={(e) => {
-            current.current?.abort();
-            show([]);
+            seq.current++;
+            warn("");
+            show(undefined);
             wait(false);
             set(e.target.value);
           }}
@@ -101,74 +90,72 @@ export function Dictionary({
           }}
         />
       </label>
+
       <p>
         {t(
-          "조회 시 검색어를 외부 사전 3곳에 보냅니다.",
-          "Lookup sends this term to three external dictionaries.",
+          "검색어만 AI에 전송합니다. 생성된 뜻과 예문을 확인한 뒤 저장하세요.",
+          "Only the term goes to AI. Review generated meanings and examples before saving.",
         )}
       </p>
       <button
         type="button"
         disabled={busy || !valid}
-        onClick={() => void run()}
+        onClick={() => void run(result !== undefined)}
       >
         {busy
           ? t("조회 중…", "Searching…")
-          : results.length
-            ? t("다시 시도", "Retry")
-            : t("사전 조회", "Look up")}
+          : result !== undefined
+            ? t("AI 재생성", "Regenerate")
+            : t("AI 사전 조회", "AI lookup")}
       </button>
-      {results.length > 0 && (
+      <button type="button" onClick={manual}>
+        {t("직접 입력", "Manual entry")}
+      </button>
+      <p role="status">
+        {error || (result === null ? t("검색 결과 없음", "No match") : null)}
+      </p>
+      {result && (
         <>
-          <button type="button" onClick={manual}>
-            {t("직접 입력", "Manual entry")}
-          </button>
-          <p role="status">
-            {t(
-              "후보의 뜻과 누락된 항목을 확인하세요.",
-              "Review each candidate and fill missing fields.",
-            )}
-          </p>
-          {results.map(({ source, items, error }) => (
-            <div key={source}>
-              <strong>
-                {source === "free" ? "Free Dictionary" : source + " Wiktionary"}
-              </strong>
-              {error && <p>{issues[error][en ? 1 : 0]}</p>}
-              {source === "free" && items.length > 0 && (
-                <p>
-                  {t(
-                    "참고 전용 · 저장 제외",
-                    "Reference only · excluded from saving",
-                  )}{" "}
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={
-                      "https://api.dictionaryapi.dev/api/v2/entries/en/" +
-                      encodeURIComponent(term)
-                    }
-                  >
-                    Free Dictionary
-                  </a>
-                </p>
-              )}
-              {items.map((c, i) => (
-                <article key={i}>
-                  <p>
-                    {c.pos} {c.ko}
-                  </p>
-                  {c.example && <p lang="en">{c.example}</p>}
-                  {c.origin && (
-                    <>
-                      <Credit origin={c.origin} en={en} />
+          <h2>
+            {result.lemma} · {result.ipa}
+          </h2>
+          {result.entries.map((part, i) => (
+            <div key={i}>
+              <h3>
+                {part.partOfSpeech} · {part.ipa}
+              </h3>
+              {part.senses.map((s, j) => (
+                <article key={j}>
+                  <strong>{s.meaning}</strong>
+                  <p>{s.usage}</p>
+                  {s.patterns.map((p, k) => (
+                    <p key={k}>
+                      {p.pattern} — {p.meaning}
+                    </p>
+                  ))}
+                  {s.examples.map((x, k) => (
+                    <div key={k}>
+                      <p lang="en">{x.sentence}</p>
+                      <p>{x.translation}</p>
                       {pick && (
-                        <button type="button" onClick={() => pick(c)}>
-                          {t("뜻 선택", "Select meaning")}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            pick(
+                              {
+                                ko: s.meaning,
+                                pos: part.partOfSpeech,
+                                example: x.sentence,
+                              },
+                              result.lemma,
+                            )
+                          }
+                        >
+                          {t("이 뜻과 예문 선택", "Select meaning and example")}
                         </button>
                       )}
-                    </>
-                  )}
+                    </div>
+                  ))}
                 </article>
               ))}
             </div>

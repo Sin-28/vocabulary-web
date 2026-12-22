@@ -51,6 +51,8 @@ export function library(
   }
   async function mutate(a: Action) {
     check();
+    const survivor = a.type === "drop" ? await owned(db, uid, a.old.id) : "";
+    if (a.type === "drop" && !survivor) throw Error("last deck");
     await runTransaction(
       db,
       async (tx) => {
@@ -65,6 +67,15 @@ export function library(
           }
           check();
           if (a.type === "drop") {
+            const remaining = await tx.get(deck(survivor));
+            if (
+              !remaining.exists() ||
+              remaining.data().owner !== uid ||
+              remaining.data().closing ||
+              remaining.data().deleted
+            )
+              throw Error("conflict");
+            tx.set(doc(db, "anchors", uid), { deck: survivor });
             tx.update(
               deck(a.old.id),
               a.old.closing
@@ -93,7 +104,10 @@ export function library(
                 name: data.name,
                 description: data.description,
               });
-            else tx.set(deck(a.id), { ...data, ...fresh });
+            else {
+              tx.set(deck(a.id), { ...data, ...fresh });
+              tx.set(doc(db, "anchors", uid), { deck: a.id });
+            }
           }
           return;
         }
@@ -279,4 +293,59 @@ export function library(
       await mutate({ type: "drop", old });
     },
   };
+}
+async function owned(db: Firestore, uid: string, exclude = "") {
+  let cursor = "";
+  for (;;) {
+    const rows = await getDocsFromServer(
+      query(
+        collection(db, "decks"),
+        where("readers", "array-contains", uid),
+        where("deleted", "==", false),
+        orderBy(documentId()),
+        ...(cursor ? [startAfter(cursor)] : []),
+        limit(200),
+      ),
+    );
+    const found = rows.docs.find(
+      (d) => d.id !== exclude && d.data().owner === uid && !d.data().closing,
+    );
+    if (found) return found.id;
+    if (rows.size < 200) return "";
+    cursor = rows.docs.at(-1)!.id;
+  }
+}
+export async function ensureDeck(
+  db: Firestore,
+  uid: string,
+  signal: AbortSignal,
+  en: boolean,
+) {
+  signal.throwIfAborted();
+  if (await owned(db, uid)) return "";
+  const ref = doc(db, "anchors", uid);
+  const target = doc(collection(db, "decks"));
+  return runTransaction(db, async (tx) => {
+    const anchor = await tx.get(ref);
+    signal.throwIfAborted();
+    if (anchor.exists()) return id.parse(anchor.data().deck);
+    const time = serverTimestamp();
+    tx.set(target, {
+      owner: uid,
+      readers: [uid],
+      editors: [],
+      name: en ? "My deck" : "내 단어장",
+      description: "",
+      count: 0,
+      last: "",
+      lastRev: 0,
+      closing: false,
+      rev: 1,
+      createdAt: time,
+      updatedAt: time,
+      deleted: false,
+    });
+    tx.set(ref, { deck: target.id });
+    return target.id;
+  });
 }

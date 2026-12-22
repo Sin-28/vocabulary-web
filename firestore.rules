@@ -50,6 +50,17 @@ service cloud.firestore {
       next(request.resource.data,['locale','theme','rev','updatedAt']);
   }
   function uid(){return request.auth.uid;}
+  function activeOwned(k){
+    let d=getAfter(/databases/$(db)/documents/decks/$(k)).data;
+    return d.owner==uid() && d.closing==false && d.deleted==false;
+  }
+  match /anchors/{person}{
+    allow get: if self(person) && approved();
+    allow create,update: if self(person) && approved() &&
+      request.resource.data.keys().hasOnly(['deck']) &&
+      request.resource.data.deck.matches('[a-zA-Z0-9_-]{1,128}') &&
+      activeOwned(request.resource.data.deck);
+  }
   function book(k){return get(/databases/$(db)/documents/decks/$(k)).data;}
   function reader(b){return uid() in b.readers && !b.deleted && (!b.closing || b.owner==uid());}
   function writer(b){return reader(b) && !b.closing && (uid()==b.owner || uid() in b.editors);}
@@ -103,6 +114,7 @@ service cloud.firestore {
     function manage(d){
       let b=resource.data;
       return b.owner==uid() && title(d) &&
+        (!d.closing || activeOwned(getAfter(/databases/$(db)/documents/anchors/$(request.auth.uid)).data.deck)) &&
         next(d,['name','description','closing','deleted','rev','updatedAt']) &&
         ((!b.closing && d.closing is bool && !d.deleted) ||
           (b.closing && b.count==0 && d.closing && d.deleted && d.readers==b.readers));

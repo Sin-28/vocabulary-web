@@ -3,7 +3,7 @@
   "projectVersion": "0.1.0",
   "currentPhase": "P10",
   "currentSubphase": "P10.28",
-  "phaseStatus": "COMPLETE",
+  "phaseStatus": "BLOCKED",
   "completedTasks": [
     "P10.01",
     "P10.02",
@@ -36,8 +36,8 @@
   ],
   "inProgressTasks": [],
   "pendingTasks": [],
-  "blockedTasks": [],
-  "validationStatus": "PASS",
+  "blockedTasks": ["P10 후속 Worker 배포 및 실제 모델 검증"],
+  "validationStatus": "BLOCKED",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
     "CI billing and real devices unverified",
@@ -58,11 +58,15 @@
     "R05 local Graphify workflow · docs/reports/GRAPHIFY.md",
     "P04 · demo Auth and Firestore, shared memory only, optional trusted tab session · docs/architecture/P02.md",
     "ADR-009 independent deck words, four fields, atomic counts",
-    "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab"
+    "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab",
+    "ADR-010 AI lookup, Firebase Auth nickname, active owned deck anchor"
   ],
-  "lastSuccessfulTest": "2026-12-15 KST npm run check 52/52, HTTPS 9/9, Rules match, indexes READY 5/5, offline lock PASS, Safari Google login, admin, CRUD, dictionary, reconnect, anonymous 403",
+  "lastSuccessfulTest": "2026-12-22 23:20 KST isolated demo npm run check 67/67, release-probe, Wrangler dry-run",
   "lastVerifiedCommit": "9914304b0c7f3d0abe0b07a944be315740f715e1",
-  "requiredUserActions": [],
-  "nextRecommendedAction": "모든 고유 브랜치 이력을 통합한 main(e20fb56)은 origin/main과 동기화됨; eslint 무출력 원인을 확인하고 npm run check 재실행; 로그인 복구는 격리 demo Emulator 검증 후에도 운영 반영 별도 승인 대기; P11은 별도 요청 시 docs/project/P11_HANDOFF_KO.md 확인",
-  "lastUpdated": "2026-12-22T10:41:50.000Z"
+  "requiredUserActions": [
+    "Cloudflare 로그인 및 무료 플랜 확인",
+    "Firebase 운영 반영 별도 승인"
+  ],
+  "nextRecommendedAction": "docs/reports/AI_ACCOUNT_KO.md · Worker 무료 플랜 확인과 인증 후 배포, Firebase 운영 승인 별도",
+  "lastUpdated": "2026-12-22T14:20:56.168Z"
 }

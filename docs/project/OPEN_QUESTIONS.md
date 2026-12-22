@@ -11,7 +11,7 @@ P01 필수 질문은 해소됐다. 아래는 P02 설계 담당자가 근거·대
 
 ## Dictionary Research & Evaluation · P02
 
-[D01 제품 명세](../requirements/PRODUCT_SPEC_KO.md)의 Free Dictionary API, 한국어 Wiktionary API, 영어 Wiktionary API가 검증 대상이다. 자체 DB와 혼합형 DB, 독립 사전 검색은 제외한다. 단어 추가 화면에서만 병렬 조회할 때의 CORS, 키·서버 없는 무료 호출, 부분 실패, 출처별 의미 정렬·중복 제거와 사용자 확인 후 Firebase 저장을 검토한다.
+D01은 AI 사전으로 변경했다. Worker 배포 및 운영 실호출이 남았다.
 
 표본별로 각 API와 통합 결과의 필드 충족률(유효값이 있는 건수 / 대상 건수)을 기록한다. 불확실하거나 부적합한 데이터는 수동 입력으로 남긴다. 아래 항목은 공급원별로 확인한다.
 

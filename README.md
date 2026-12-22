@@ -40,3 +40,7 @@ Node 24.14.0, npm 11.9.0, Java 21에서 npm ci → npx --no-install playwright i
 신뢰하는 개인 기기에서 이 탭의 로그인 유지와 기기 저장을 선택하면 열람한 단어 중 최대 2천 개를 7일 미만 읽을 수 있다. 오프라인에서는 권한 철회를 즉시 확인할 수 없다. 공용 기기에서는 로그인 유지를 선택하지 않는다. 업데이트 알림이 나오면 작업을 저장하고 앱 탭을 모두 닫은 뒤 다시 연다.
 
 로컬 전체 검사는 demo-vocabulary 전용이다. 운영 후보는 검사가 끝난 뒤에만 `node scripts/release-build.mjs`와 `node scripts/verify-release.mjs`로 별도 생성·확인한다. 일반 빌드와 전체 검사는 dist를 덮어쓴다. 두 스크립트는 배포하지 않는다.
+
+## P10 이후 변경
+
+[AI 검색과 Worker 배포](docs/architecture/DICTIONARY.md) · [계정과 최소 단어장 정책](docs/architecture/MODEL.md). 계정 메뉴의 프로필 또는 /account에서 닉네임을 변경한다. 새 승인 계정은 빈 개인 단어장으로 시작한다. 개발 환경에서는 실제 AI 요청을 보내지 않는다.

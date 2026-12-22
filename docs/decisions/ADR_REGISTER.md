@@ -9,3 +9,5 @@
 [ADR-003~007](P02_ADRS.md) · P02 기술 결정과 조건
 
 [ADR-008](ADR-008.md) · Accepted · P03 사용자 결정 · D02 IPA 전용
+
+[ADR-010](../architecture/DICTIONARY.md) · 2026-12-22 사용자 요청으로 이전 사전 공급원 결정을 대체한다. AI 검색 결과 8항목 중 ADR-009의 네 필드를 저장한다. [프로필과 소유권](../architecture/MODEL.md)은 Auth 표시 이름과 Firestore 활성 소유 포인터를 기준으로 한다.

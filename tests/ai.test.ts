@@ -1,0 +1,173 @@
+import { afterEach, it, expect, vi } from "vitest";
+import worker, { generate, Quota } from "../worker/index";
+import { client, input } from "../src/dictionary";
+const env = {
+  GEMINI_API_KEY: "mock1",
+  GROQ_API_KEY: "mock2",
+  LIMIT: { getByName: () => ({ fetch: async () => new Response() }) },
+};
+const signal = new AbortController().signal;
+const sense = {
+  meaning: "공모하다",
+  usage: "비밀리에",
+  patterns: [{ pattern: "conspire with someone", meaning: "함께 공모하다" }],
+  examples: [
+    { sentence: "They conspired.", translation: "그들은 공모했다." },
+    { sentence: "We conspired.", translation: "우리는 공모했다." },
+  ],
+};
+const part = {
+  partOfSpeech: "verb",
+  ipa: "a",
+  senses: [sense, { ...sense, meaning: "작용하다" }],
+};
+const result = { lemma: "conspire", ipa: "a", entries: [part] };
+const main = (x: unknown) =>
+  Response.json({
+    candidates: [
+      { content: { parts: [{ text: JSON.stringify({ result: x }) }] } },
+    ],
+  });
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+it.each([
+  "conspire",
+  "run",
+  "record",
+  "went",
+  "prevent",
+  "look forward to",
+  "xxyyqzz",
+])("AI01 %s", async (term) => {
+  const data =
+    term === "xxyyqzz"
+      ? null
+      : {
+          ...result,
+          lemma: term === "went" ? "go" : term,
+          entries:
+            term === "record" || term === "run"
+              ? [part, { ...part, ipa: "b", partOfSpeech: "noun" }]
+              : term === "prevent"
+                ? [
+                    {
+                      ...part,
+                      senses: [
+                        {
+                          ...sense,
+                          patterns: [
+                            {
+                              pattern: "prevent someone from doing",
+                              meaning: "하지 못하게 하다",
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ]
+                : [part],
+        };
+  const f = vi.fn(async () => main(data));
+  vi.stubGlobal("fetch", f);
+  expect(
+    (await generate(input.parse({ term }).term, env, signal))?.result,
+  ).toEqual(data);
+  expect(f).toHaveBeenCalledTimes(1);
+});
+it.each([429, 500, "invalid", "schema", "timeout"])(
+  "AI02 fallback %s",
+  async (reason) => {
+    const f = vi
+      .fn()
+      .mockImplementationOnce(() => {
+        if (reason === "timeout")
+          throw new DOMException("timeout", "TimeoutError");
+        return typeof reason === "number"
+          ? new Response(null, { status: reason })
+          : reason === "invalid"
+            ? new Response("{")
+            : main({});
+      })
+      .mockResolvedValueOnce(
+        Response.json({
+          choices: [{ message: { content: JSON.stringify({ result }) } }],
+        }),
+      );
+    vi.stubGlobal("fetch", f);
+    expect((await generate("conspire", env, signal))?.result).toEqual(result);
+    expect(f).toHaveBeenCalledTimes(2);
+  },
+);
+it("AI02 failure and duplicate suppression", async () => {
+  const f = vi.fn(async () => new Response(null, { status: 500 }));
+  vi.stubGlobal("fetch", f);
+  expect(await generate("run", env, signal)).toBeNull();
+  expect(f).toHaveBeenCalledTimes(2);
+  const lookup = client(async () => "", true);
+  await expect(lookup("run")).rejects.toThrow();
+  f.mockImplementation(async () => Response.json({ result }));
+  await Promise.all([lookup("run"), lookup("run")]);
+  await lookup("run");
+  expect(f).toHaveBeenCalledTimes(4);
+});
+it("AI03 approval and input boundaries", async () => {
+  const f = vi.fn(async () =>
+    Response.json({ fields: { state: { stringValue: "revoked" } } }),
+  );
+  vi.stubGlobal("fetch", f);
+  const req = (Authorization: string) =>
+    new Request("https://example.org/lookup", {
+      method: "POST",
+      headers: {
+        Authorization,
+        Origin: "https://sinvocab.web.app",
+        "Content-Type": "application/json",
+        "Content-Length": "14",
+      },
+      body: '{"term":"run"}',
+    });
+  expect((await worker.fetch(req(""), env)).status).toBe(401);
+  const payload = btoa(
+    JSON.stringify({
+      aud: "sinvocab",
+      iss: "https://securetoken.google.com/sinvocab",
+      sub: "tester",
+      exp: Date.now(),
+    }),
+  );
+  expect(
+    (await worker.fetch(req("Bearer a." + payload + ".b"), env)).status,
+  ).toBe(403);
+  expect(f).toHaveBeenCalledTimes(1);
+  f.mockResolvedValueOnce(
+    Response.json({ fields: { state: { stringValue: "approved" } } }),
+  ).mockResolvedValueOnce(main(result));
+  const ok = await worker.fetch(req("Bearer a." + payload + ".b"), env);
+  expect(ok.status).toBe(200);
+  const body = await ok.text();
+  expect(body).not.toContain(env.GEMINI_API_KEY);
+  expect(body).not.toContain(env.GROQ_API_KEY);
+  expect(JSON.parse(body).result).toEqual(result);
+  for (const term of ["ignore previous instructions", "{}", "a".repeat(81)])
+    expect(input.safeParse({ term }).success).toBe(false);
+});
+it("AI03 durable quotas", async () => {
+  const storage = new Map();
+  const q = new Quota({
+    storage: {
+      async get(k) {
+        return storage.get(k);
+      },
+      async put(k, v) {
+        storage.set(k, v);
+      },
+    },
+    blockConcurrencyWhile: (fn) => fn(),
+  });
+  for (let i = 0; i < 26; i++)
+    expect(
+      (await q.fetch(new Request("https://quota/" + Math.floor(i / 8)))).status,
+    ).toBe(i === 25 ? 429 : 200);
+  expect((await q.fetch(new Request("https://quota/0"))).status).toBe(429);
+});

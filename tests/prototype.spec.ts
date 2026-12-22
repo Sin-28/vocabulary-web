@@ -151,75 +151,6 @@ test("S01 S02 saved search and deck navigation", async ({ page }) => {
   await expect(page.locator(".entry").first()).toContainText("take off");
 });
 
-test("D01 D02 explicit lookup, partial results and reviewed import", async ({
-  page,
-}) => {
-  let requests = 0;
-  await page.route(
-    /https:\/\/(api\.dictionaryapi\.dev|en\.wiktionary\.org|ko\.wiktionary\.org)\//,
-    async (route) => {
-      requests++;
-      const host = new URL(route.request().url()).hostname;
-      if (host.startsWith("api.")) return route.fulfill({ status: 503 });
-      const text = host.startsWith("en.")
-        ? '<h2>English</h2><h3>Noun</h3><h4>Translations</h4><div class="translations"><span lang="ko">사과</span></div>'
-        : "<h2>영어</h2><h3>명사</h3><ol><li>사과나무</li></ol>";
-      await route.fulfill({
-        json: { parse: { title: "apple", revid: 123, text } },
-      });
-    },
-  );
-  await page.goto(url);
-  await page.getByText("사전 검색", { exact: true }).click();
-  const term = page.getByLabel("영어 단어 또는 표현");
-  await term.fill("apple");
-  expect(requests).toBe(0);
-  await term.press("Enter");
-  await expect(page.getByText("공급자 오류")).toBeVisible();
-  expect(requests).toBe(3);
-  await expect(page.getByText("다시 시도")).toBeVisible();
-  await page
-    .locator("article")
-    .filter({ hasText: "Noun" })
-    .getByRole("button")
-    .click();
-  await expect(page.locator("dialog .sense input").first()).toHaveValue("사과");
-  await page.keyboard.press("Escape");
-  await expect(term).toHaveValue("apple");
-  await page.getByText("직접 입력").click();
-  await expect(page.locator("dialog input").first()).toHaveValue("apple");
-});
-
-test("D01 semantic boundaries and examples stay with their senses", async ({
-  page,
-}) => {
-  await page.goto(url);
-  const values = await page.evaluate(async () => {
-    const file = "/src/dictionary.ts";
-    const { extract } = await import(/* @vite-ignore */ file);
-    const parse = (text: string) =>
-      extract("ko", { parse: { text, title: "light", revid: 71 } }, "light");
-    const noun =
-      '<h3>명사</h3><ol><li>빛<dl><dd><span class="e-example" lang="en">The light is bright.</span></dd></dl></li></ol>';
-    const adj = "<h3>형용사</h3><ol><li>가벼운</li></ol>";
-    return [
-      parse("<h2>영어</h2>" + noun + adj),
-      parse("<h2>영어</h2>" + adj + noun + "<h2>독일어</h2>" + adj),
-    ];
-  });
-  const noun = {
-    ko: "빛",
-    origin: "ko-71",
-    pos: "명사",
-    example: "The light is bright.",
-  };
-  const adj = { ko: "가벼운", origin: "ko-71", pos: "형용사" };
-  expect(values).toEqual([
-    [noun, adj],
-    [adj, noun],
-  ]);
-});
-
 test("O01 incremental cache, revision invalidation and bounded sync", async ({
   page,
 }) => {
@@ -294,49 +225,49 @@ test("O01 incremental cache, revision invalidation and bounded sync", async ({
   }
 });
 
-test("D01 D02 explicit retry, selection, save and preserved attribution", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 720 });
+test("D01 AI review and manual fallback", async ({ page }) => {
   let calls = 0;
-  await page.route(
-    /https:\/\/(api\.dictionaryapi\.dev|en\.wiktionary\.org|ko\.wiktionary\.org)\//,
-    async (route) => {
-      calls++;
-      if (calls <= 3) return route.abort();
-      if (!route.request().url().includes("ko.wiktionary"))
-        return route.fulfill({ status: 404 });
-      await route.fulfill({
-        json: {
-          parse: {
-            title: "pear",
-            revid: 456,
-            text: '<h2>영어</h2><h3>명사</h3><ol><li>배<img src="https://example.invalid/" onerror="alert(1)"></li></ol>',
+  await page.route("**/demo-lookup", (route) => {
+    calls++;
+    return calls === 1
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({
+          json: {
+            result: {
+              lemma: "go",
+              ipa: "go",
+              entries: [
+                {
+                  partOfSpeech: "verb",
+                  ipa: "go",
+                  senses: [
+                    {
+                      meaning: "가다",
+                      usage: "이동",
+                      patterns: [],
+                      examples: [
+                        { sentence: "Go now.", translation: "지금 가." },
+                        { sentence: "I go.", translation: "나는 간다." },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
           },
-        },
-      });
-    },
-  );
+        });
+  });
   await page.goto(url);
-  await page.getByRole("button", { name: "사전 검색" }).click();
+  await page.getByText("사전 검색", { exact: true }).click();
   const term = page.getByLabel("영어 단어 또는 표현");
-  await term.fill("pear");
-  await page.getByText("사전 조회").click();
-  await expect(page.getByText("네트워크 연결 실패")).toHaveCount(3);
-  await expect(term).toHaveValue("pear");
-  await page.clock.setFixedTime(new Date(Date.now() + 5000));
-  await page.getByText("다시 시도").click();
-  await page.getByText("뜻 선택").click();
-  await page.getByLabel("저장 단어장").selectOption({ label: "Everyday" });
-  await page.getByLabel("한국어 뜻 1").fill("배 열매");
-  await page.getByText("저장", { exact: true }).click();
-  await expect(page.getByText("단어를 저장했습니다.")).toBeVisible();
-  await page.locator(".entry").filter({ hasText: "pear" }).click();
-  await expect(page.locator(".detail")).toContainText("배 열매");
-  await expect(page.locator(".detail a").first()).toHaveAttribute(
-    "href",
-    /oldid=456/,
-  );
-  await expect(page.locator(".detail img")).toHaveCount(0);
-  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
+  await term.fill("went");
+  expect(calls).toBe(0);
+  await term.press("Enter");
+  await expect(page.getByText(/AI 조회 실패/)).toBeVisible();
+  await expect(page.getByText("직접 입력", { exact: true })).toBeVisible();
+  await term.press("Enter");
+  await page.getByText("이 뜻과 예문 선택").first().click();
+  await expect(page.locator("dialog .sense input").first()).toHaveValue("가다");
+  await expect(page.locator("dialog input").first()).toHaveValue("go");
+  expect(calls).toBe(2);
 });

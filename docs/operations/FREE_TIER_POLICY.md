@@ -8,3 +8,5 @@
 - [GitHub Free](https://docs.github.com/en/billing/reference/product-usage-included) public 표준 hosted runner 실행 무료, larger runner 제외. [과금 기준](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 저장소별 캐시 10 GB, 공유 연산 잔액과 초과 지출 차단 확인 전 실행 금지. 초과 시 계정 설정에 따라 과금 위험이 있어 로컬로 전환한다.
 
 P02에서 [용량 모델](CAPACITY.md)과 [공급원별 정책](../architecture/DICTIONARY.md)을 적용한다. 기본 Google 로그인만 사용하고 Identity Platform 업그레이드를 전제하지 않는다. [Spark 정책](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)상 초과 서비스가 제한될 수 있다. Firestore 일일 초기화와 Hosting 월 제한을 구분한다. Actions는 수동 차단 유지, 실행 0회.
+
+추가 AI 검색은 [Worker 무료 운영 지침](../architecture/DICTIONARY.md)을 따른다. 한도 초과 시 수동 입력을 유지하고 결제 플랜으로 전환하지 않는다.

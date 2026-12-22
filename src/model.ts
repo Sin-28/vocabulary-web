@@ -99,6 +99,7 @@ export function permitted(
   if (!approved || !online) return false;
   switch (route) {
     case "":
+    case "account":
     case "home":
       return true;
     case "admin":

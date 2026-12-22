@@ -60,11 +60,33 @@ test("R01 R04 authentication, switching and revocation", async ({
         "접근 권한이 없습니다",
       );
       await page.getByRole("link").click();
-      await expect(page.getByRole("heading")).toHaveText("전체 단어");
+      await expect(page.getByRole("heading")).toHaveText("내 단어장");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+      await expect(
+        page.getByText("최소 하나의 단어장은 유지해야 합니다."),
+      ).toBeDisabled();
+      await page.locator("header summary").click();
+      await page.getByText("프로필", { exact: true }).click();
+      await expect(page.locator("h1")).toHaveText("계정");
+      const nick = page.getByLabel("닉네임");
+      await nick.fill("   ");
+      await expect(
+        page.getByRole("button", { name: "저장", exact: true }),
+      ).toBeDisabled();
+      await nick.fill("학습자 A");
+      await page.getByRole("button", { name: "저장", exact: true }).click();
+      await expect(
+        page.getByText("저장했습니다.", { exact: true }),
+      ).toBeVisible();
+      await page.getByText("돌아가기", { exact: true }).click();
+      await page.locator("header summary").click();
+      await page.getByText("프로필", { exact: true }).click();
+      await expect(nick).toHaveValue("학습자 A");
+      await page.getByText("돌아가기", { exact: true }).click();
       const click = async (name: string) =>
         page
           .getByRole("button", { name, exact: true })
@@ -338,7 +360,7 @@ test("C03 administrator and two verified accounts share then revoke", async ({
         .filter({ hasText: email })
         .getByRole("button", { name: "승인", exact: true })
         .click();
-      await expect(guest.locator("h1")).toHaveText("전체 단어");
+      await expect(guest.locator("h1")).toHaveText("내 단어장");
       await owner.getByRole("link", { name: "전체 단어" }).click();
       await owner.getByText("단어장 만들기", { exact: true }).click();
       await owner.getByLabel("이름", { exact: true }).fill("Shared");
@@ -349,6 +371,9 @@ test("C03 administrator and two verified accounts share then revoke", async ({
       await owner.locator(".community summary").click();
       await owner.getByLabel("초대할 Google 이메일").fill(email);
       await owner.getByRole("button", { name: "초대", exact: true }).click();
+      await guest
+        .getByRole("combobox", { name: "단어장", exact: true })
+        .selectOption({ label: "전체 단어 · 0" });
       await guest.locator(".community summary").click();
       await guest.getByText("수락", { exact: true }).click();
       await guest

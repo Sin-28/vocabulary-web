@@ -85,6 +85,7 @@ export function repository(db: Firestore, signal: AbortSignal) {
         async (tx) => {
           const old = converter("users").fromFirestore(await tx.get(ref));
           check();
+          if (old && rev === 0) return;
           if ((old?.rev ?? 0) !== rev) throw Error("conflict");
           const data = decode("users", {
             locale,

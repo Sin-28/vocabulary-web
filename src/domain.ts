@@ -11,6 +11,7 @@ export type Action =
   | { type: "remove"; old: Word };
 export type SortedPage = { rows: Word[]; next: () => Promise<SortedPage> };
 export interface Library {
+  initial?: string;
   sorted(
     deck: string,
     sort: import("./search").Sort,

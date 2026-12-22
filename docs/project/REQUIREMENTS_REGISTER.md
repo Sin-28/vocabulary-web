@@ -21,14 +21,14 @@
 | W05 | CONFIRMED        | 전체 단어 기본 목록·복수 행 펼치기                                                                         |
 | S01 | CONFIRMED        | §15–17 전체 검색·이동                                                                                      |
 | S02 | CONFIRMED        | §18–19 필터·정렬                                                                                           |
-| D01 | CONFIRMED        | §20–22 및 후속 지시. 단어 추가 전용 검색 버튼·Enter로만 3개 API 병렬 자동 입력, 검토 후 저장과 수동 대안   |
-| D02 | CONFIRMED        | 사전 후보도 W01 네 필드로 제한                                                                             |
+| D01 | CONFIRMED        | 추가 요청에 따라 명시적 AI 사전 조회, 실패 시 수동 입력                                                    |
+| D02 | CONFIRMED        | AI 결과 8항목 검토 후 W01 네 필드 저장                                                                     |
 | O01 | CONFIRMED        | §28–29 신뢰 기기 마지막 서버 확인부터 7일간 읽기 전용                                                      |
 | N01 | CONFIRMED        | §31 응답성과 전송량 최적화                                                                                 |
 | U01 | PROPOSED         | 선택 설명, 단어장 필터, 양방향 정렬과 접근성                                                               |
 | T01 | TECHNICAL_REVIEW | §12–13,19,23–24,27–31,44 P02 결정 목록 전체                                                                |
 | F01 | DEFERRED         | 오프라인 사전과 추가 입력 UX 연구                                                                          |
-| X01 | EXCLUDED         | §7,9–10,15,18–19,27–28,36 초기 제외 목록 전체 및 자체 사전 DB·독립 사전 검색                               |
+| X01 | EXCLUDED         | §7,9–10,15,18–19,27–28,36 초기 제외 목록 전체 및 자체 사전 DB                                              |
 
 CONFIRMED 사용자 확정, PROVISIONAL 현재 허용하되 변경 가능, PROPOSED 미승인 기본안, DEFERRED 후속 결정·개발, EXCLUDED 초기 제외, TECHNICAL_REVIEW 후속 기술 판단.
 

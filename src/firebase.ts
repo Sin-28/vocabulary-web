@@ -1,3 +1,6 @@
+import { client as aiClient } from "./dictionary";
+import { updateProfile, type User } from "firebase/auth";
+import { ensureDeck } from "./library";
 import { shelf, forget, type Offline, type Shelf } from "./offline";
 import { sharing, type Sharing } from "./sharing";
 import { library } from "./library";
@@ -58,6 +61,8 @@ const globalClient = globalThis as typeof globalThis & {
   sinClient?: ReturnType<typeof init>;
 };
 export type Session = {
+  account?: { user: User; save: (displayName: string) => Promise<void> };
+  lookup?: ReturnType<typeof aiClient>;
   offline?: Offline;
   shelf?: Shelf | undefined;
   library?: ReturnType<typeof library>;
@@ -235,12 +240,27 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
           }
           if (signal.aborted || current !== revision) return;
           if (!value || value.deleted) return lock("invalid");
+          const initial = await ensureDeck(
+            db,
+            uid,
+            signal,
+            value.locale === "en",
+          );
+          if (signal.aborted || current !== revision) return;
           profile = value;
           watch("admins", (admin) => {
             if (current !== revision || !profile) return;
             clearTimeout(timer);
             show("approved", {
-              library: library(db, uid, signal),
+              library: { ...library(db, uid, signal), initial },
+              account: {
+                user,
+                save: async (displayName) => {
+                  signal.throwIfAborted();
+                  await updateProfile(user, { displayName });
+                },
+              },
+              lookup: aiClient(() => user.getIdToken(), settings.emulator),
               shelf: storage,
               sharing: sharing(db, uid, email, signal),
               profile,
