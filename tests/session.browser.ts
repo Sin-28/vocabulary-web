@@ -72,6 +72,39 @@ test("R01 R04 authentication, switching and revocation", async ({
       await page.locator("header summary").click();
       await page.getByText("프로필", { exact: true }).click();
       await expect(page.locator("h1")).toHaveText("계정");
+      await expect(page.getByText("AI 잔여량")).toHaveCount(0);
+      await page.route("**/demo-usage", (route) =>
+        route.fulfill({
+          json: {
+            personal: 6,
+            global: 21,
+            geminiCalls: 4,
+            reference: { limit: 20, used: 10, calls: 2, at: Date.now() },
+            groq: {
+              status: 200,
+              requests: 97,
+              requestLimit: 100,
+              tokens: 7120,
+              tokenLimit: 8000,
+              at: Date.now(),
+            },
+            canTest: true,
+            test: null,
+          },
+        }),
+      );
+      await setDoc(admin, { enabled: true });
+      await expect(page.locator(".meter-value")).toHaveText([
+        "8 / 20",
+        "97 / 100",
+      ]);
+      await page.getByText("대체 호출 점검").click();
+      await expect(page.getByText("Groq 실제 호출")).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(320);
+      await setDoc(admin, { enabled: false });
+      await expect(page.getByText("AI 잔여량")).toHaveCount(0);
       const nick = page.getByLabel("닉네임");
       await nick.fill("   ");
       await expect(

@@ -1,3 +1,4 @@
+import { loadUsage, type Usage, type Command } from "./usage";
 import { client as aiClient } from "./dictionary";
 import { updateProfile, type User } from "firebase/auth";
 import { ensureDeck } from "./library";
@@ -61,7 +62,11 @@ const globalClient = globalThis as typeof globalThis & {
   sinClient?: ReturnType<typeof init>;
 };
 export type Session = {
-  account?: { user: User; save: (displayName: string) => Promise<void> };
+  account?: {
+    usage?: (action: Command) => Promise<Usage>;
+    user: User;
+    save: (displayName: string) => Promise<void>;
+  };
   lookup?: ReturnType<typeof aiClient>;
   offline?: Offline;
   shelf?: Shelf | undefined;
@@ -254,6 +259,18 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
             show("approved", {
               library: { ...library(db, uid, signal), initial },
               account: {
+                ...(admin?.enabled === true
+                  ? {
+                      usage: (action: Command) => {
+                        signal.throwIfAborted();
+                        return loadUsage(
+                          () => user.getIdToken(),
+                          settings.emulator,
+                          action,
+                        );
+                      },
+                    }
+                  : {}),
                 user,
                 save: async (displayName) => {
                   signal.throwIfAborted();

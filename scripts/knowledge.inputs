@@ -158,3 +158,5 @@ worker/wrangler.json
 src/Account.tsx
 tests/ai.test.ts
 docs/reports/AI_ACCOUNT_KO.md
+src/usage.ts
+src/UsagePanel.tsx

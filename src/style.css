@@ -685,3 +685,56 @@ fieldset textarea {
 .community button {
   margin: 0.25rem;
 }
+.ai-usage {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.ai-usage .meter-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ai-usage article {
+  margin: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.ai-usage h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.ai-usage h3 {
+  font-size: 1.05rem;
+}
+.ai-usage p,
+.ai-usage small {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.ai-usage .meter-value {
+  font-size: 1.5rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0.25rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.ai-usage a {
+  display: inline-block;
+  color: var(--accent);
+  padding: 10px 0;
+}
+.ai-usage details {
+  margin-top: 0.5rem;
+}
+.ai-usage form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.ai-usage input {
+  width: 100%;
+}

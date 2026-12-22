@@ -1,0 +1,62 @@
+import { z } from "zod";
+const count = z.number().int().nonnegative();
+export const baseline = z
+  .strictObject({
+    action: z.literal("baseline"),
+    limit: count.min(1).max(10000000),
+    used: count,
+  })
+  .refine((x) => x.used <= x.limit);
+export const command = z.union([
+  baseline,
+  z.strictObject({ action: z.enum(["view", "test"]) }),
+]);
+export type Command = z.infer<typeof command>;
+export const snapshot = z.strictObject({
+  at: count,
+  status: count,
+  requests: count.nullable(),
+  requestLimit: count.nullable(),
+  tokens: count.nullable(),
+  tokenLimit: count.nullable(),
+});
+export const usage = z.strictObject({
+  personal: count,
+  global: count,
+  canTest: z.boolean(),
+  geminiCalls: count,
+  reference: z
+    .strictObject({ limit: count, used: count, at: count, calls: count })
+    .nullable(),
+  groq: snapshot.nullable(),
+  test: z
+    .strictObject({
+      ok: z.boolean(),
+      tokens: count.nullable(),
+      lemma: z.string().max(120),
+      meaning: z.string().max(500),
+    })
+    .nullable(),
+});
+export type Usage = z.infer<typeof usage>;
+export async function loadUsage(
+  token: () => Promise<string>,
+  demo: boolean,
+  action: Command,
+) {
+  const res = await fetch(
+    demo ? "/demo-usage" : "https://vocabulary-ai.ssmbest123.workers.dev/usage",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: demo ? "" : "Bearer " + (await token()),
+      },
+      body: JSON.stringify(command.parse(action)),
+      signal: AbortSignal.timeout(33000),
+      cache: "no-store",
+    },
+  );
+  if (!res.ok) throw Error(String(res.status));
+  return usage.parse(await res.json());
+}

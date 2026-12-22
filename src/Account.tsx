@@ -1,3 +1,4 @@
+import { UsagePanel } from "./UsagePanel";
 import { useState } from "react";
 import type { Session } from "./firebase";
 export function Account({
@@ -96,6 +97,7 @@ export function Account({
         <dt>{t("최근 로그인", "Last sign-in")}</dt>
         <dd>{date(user.metadata.lastSignInTime)}</dd>
       </dl>
+      {account.usage && <UsagePanel load={account.usage} en={en} />}
       <a href="#home">{t("돌아가기", "Home")}</a>
     </section>
   );

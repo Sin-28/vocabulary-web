@@ -30,3 +30,11 @@ npx wrangler@4 deploy --config worker/wrangler.json --keep-vars
 ```
 
 Firebase Rules와 Hosting 반영은 별도 승인 후 진행한다. 새 앱보다 먼저 Rules를 적용한다. 운영 반영 후 승인 계정으로 went 한 건만 검색해 go와 품사·예문, Worker 응답 meta를 확인한다. 토큰을 콘솔이나 파일로 복사하지 않는다. 일반 CI와 demo는 외부 모델을 호출하지 않는다.
+
+## 관리자 잔여량 · AI05
+
+계정 프로필에서만 POST /usage를 호출한다. 기존 Firebase 승인 확인 후 본인 admins/{uid}.enabled가 true인지 Worker가 매번 재검증한다. 상태 조회(view)와 기준값 저장(baseline)은 생성 API를 호출하지 않는다. 관리자별 사용 기록과 검색어는 응답에 넣지 않는다. 관리자끼리 같은 공급자 기준값을 공유한다.
+
+- [Gemini 한도](https://aistudio.google.com/docs/rate-limits)는 프로젝트 단위다. 키만으로 남은 양을 읽을 수 없어 관리자가 [AI Studio](https://aistudio.google.com/rate-limit)의 해당 프로젝트·모델 RPD 한도와 사용량을 입력한다. 이후 이 Worker에서 허용한 일반 검색 시도를 차감한 추정치다. 타 앱 사용, 실패, 집계 지연으로 차이가 생길 수 있다. 미국 태평양 시간 자정 이후 만료한다.
+- [Groq 응답 헤더](https://console.groq.com/docs/rate-limits)는 조직의 일일 남은 요청 수와 분당 남은 토큰이다. 호출 시각과 함께 저장해 마지막 관측치로 표시한다. 헤더 미제공 시 빈 값이며 실시간 잔액으로 간주하지 않는다. 각 공급자의 결제 상태는 별도로 확인한다.
+- 관리자의 명시적 대체 점검(test)은 고정 입력 prevent로 주 모델 오류 503을 모의한 뒤 동일한 대체 경로에서 실제 Groq를 호출한다. UTC 하루 서비스 전체 1회, 기존 전체 한도 25회에 포함한다. 개인 검색 8회와 분리하며 실패도 차감한다. 사용자가 임의의 모델이나 입력을 전달할 수 없다. 일반 조회는 계속 Gemini 성공 시 종료한다.

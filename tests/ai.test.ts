@@ -200,3 +200,107 @@ it("AI04 both provider schemas preserve the pattern property and every required 
     expect(pattern).toEqual({ type: "string" });
   }
 });
+it("AI05 admin-only snapshots and single fixed Groq check share the service cap", async () => {
+  const store = new Map();
+  const quota = new Quota({
+    storage: {
+      async get(k) {
+        return store.get(k);
+      },
+      async put(k, v) {
+        store.set(k, v);
+      },
+    },
+    blockConcurrencyWhile: (fn) => fn(),
+  });
+  const stub = {
+    fetch: (url: string, init?: RequestInit) =>
+      quota.fetch(new Request(url, init)),
+  };
+  const config = { ...env, LIMIT: { getByName: () => stub } };
+  const jwt = btoa(
+    JSON.stringify({
+      sub: "staff",
+      exp: Date.now(),
+      iss: "https://securetoken.google.com/sinvocab",
+      aud: "sinvocab",
+    }),
+  );
+  const post = (action: object) =>
+    worker.fetch(
+      new Request("https://example.org/usage", {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer a." + jwt + ".b",
+          Origin: "https://sinvocab.web.app",
+          "Content-Type": "application/json",
+          "Content-Length": "30",
+        },
+        body: JSON.stringify(action),
+      }),
+      config,
+    );
+  let admin = false;
+  const f = vi.fn(async (url: string) => {
+    if (url.endsWith("/approvals/staff"))
+      return Response.json({ fields: { state: { stringValue: "approved" } } });
+    if (url.endsWith("/admins/staff"))
+      return Response.json({ fields: { enabled: { booleanValue: admin } } });
+    if (url !== "https://api.groq.com/openai/v1/chat/completions")
+      throw Error("unexpected endpoint");
+    return Response.json(
+      {
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                result: { ...result, lemma: "prevent" },
+              }),
+            },
+          },
+        ],
+        usage: { total_tokens: 490 },
+      },
+      {
+        headers: {
+          "x-ratelimit-remaining-requests": "98",
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-tokens": "2100",
+          "x-ratelimit-limit-tokens": "8000",
+        },
+      },
+    );
+  });
+  vi.stubGlobal("fetch", f);
+  for (const action of ["view", "baseline", "test"])
+    expect((await post({ action })).status).toBe(403);
+  admin = true;
+  expect((await post({ action: "test", term: "override" })).status).toBe(400);
+  expect((await post({ action: "baseline", limit: 2, used: 3 })).status).toBe(
+    400,
+  );
+  const base = await (
+    await post({ action: "baseline", used: 3, limit: 20 })
+  ).json();
+  expect(base.reference.calls).toBe(0);
+  await stub.fetch("https://quota/staff");
+  const check = await (await post({ action: "test" })).json();
+  expect(check).toMatchObject({
+    personal: 7,
+    global: 23,
+    geminiCalls: 1,
+    canTest: false,
+    test: { ok: true, lemma: "prevent", tokens: 490 },
+    groq: { requests: 98, requestLimit: 100, tokens: 2100, tokenLimit: 8000 },
+  });
+  expect((await post({ action: "test" })).status).toBe(429);
+  expect(await (await post({ action: "view" })).json()).toMatchObject({
+    groq: { requests: 98 },
+    global: 23,
+  });
+  expect(
+    f.mock.calls.filter(([url]) => !url.includes("firestore.googleapis.com")),
+  ).toHaveLength(1);
+  admin = false;
+  expect((await post({ action: "view" })).status).toBe(403);
+});
