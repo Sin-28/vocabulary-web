@@ -1,5 +1,7 @@
 # CHANGELOG
 
+2026-12-23 · AI05 관리자 잔여량과 서비스 공용 대체 점검 운영 반영. 실제 Groq 200 및 Gemini 프로젝트 한도 확인.
+
 2026-12-23 · Worker 문법 패턴 필드 복구, 운영 Gemini 200 및 697토큰 확인. 임시 진단 제거.
 
 2026-12-23 · sinvocab Rules와 Hosting 8780301dfffec6ac 배포 완료. Worker 20e649fd 배포 및 인증 경계 검증 완료.

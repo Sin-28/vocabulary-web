@@ -3,7 +3,7 @@
   "projectVersion": "0.1.0",
   "currentPhase": "P10",
   "currentSubphase": "P10.28",
-  "phaseStatus": "BLOCKED",
+  "phaseStatus": "COMPLETE",
   "completedTasks": [
     "P10.01",
     "P10.02",
@@ -36,8 +36,8 @@
   ],
   "inProgressTasks": [],
   "pendingTasks": [],
-  "blockedTasks": ["공급자별 실제 무료 잔여량 및 Groq 운영 성공 확인"],
-  "validationStatus": "BLOCKED",
+  "blockedTasks": [],
+  "validationStatus": "PASS",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
     "CI billing and real devices unverified",
@@ -61,11 +61,9 @@
     "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab",
     "ADR-010 AI lookup, Firebase Auth nickname, active owned deck anchor"
   ],
-  "lastSuccessfulTest": "2026-12-23 KST npm run check 68/68, Gemini 200 697 tokens, Worker e3f39968 401/403/204",
-  "lastVerifiedCommit": "96b4a8f726c71ed2397226d338f48c3cc41d6a07",
-  "requiredUserActions": [
-    "AI Studio 및 Groq Console 무료 사용량 조회 권한 확인"
-  ],
-  "nextRecommendedAction": "Gemini 운영 실호출 성공. 공급자별 무료 사용량 확인과 자연 발생 대체 호출 점검. docs/reports/AI_ACCOUNT_KO.md",
-  "lastUpdated": "2026-12-22T16:32:33.469Z"
+  "lastSuccessfulTest": "2026-12-23 KST npm run check 69/69, Groq live fallback 200, admin allowance refresh, HTTPS 9/9, Spark billing disabled",
+  "lastVerifiedCommit": "ea1d4145377f5d3daf647592af33da7958f1b47e",
+  "requiredUserActions": [],
+  "nextRecommendedAction": "AI05 운영 검증 완료. Gemini 기준값은 태평양 시간 자정 이후 필요 시 관리자 프로필에서 다시 입력한다. docs/reports/AI_ACCOUNT_KO.md",
+  "lastUpdated": "2026-12-22T16:45:50.473Z"
 }

@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-P10 후속 · [운영 검증 보고](docs/reports/AI_ACCOUNT_KO.md). 96b4a8f Worker 배포 및 실제 Gemini 200 확인. scripts/knowledge.sh --check 후 AI Studio·Groq 무료 사용량 확인. 사용자 한도 8회, 추가 강제 조회 없이 자연 발생 대체 호출 점검. 아래는 이전 기록이다.
+P10 후속 AI05 완료 · [운영 검증 보고](docs/reports/AI_ACCOUNT_KO.md). ea1d414 배포 및 69/69 통과. Groq 대체 호출 성공. Gemini는 태평양 시간 자정 이후 관리자 기준값 갱신이 필요하다. 재개 시 scripts/knowledge.sh --check. 아래는 이전 기록이다.
 
 새 계정 이전 절차와 작업 맥락은 [Context Summary](CONTEXT_SUMMARY_KO.md)에 기록했다. ChatGPT 대화 내보내기는 참고자료용이며 계정/Project 완전 이전이 아니다. 모든 고유 브랜치 이력을 통합한 `main`은 `e20fb56`으로 GitHub와 일치한다. 전체 검사에서 ESLint가 멈춰 미완료인 로그인 복구 후속은 격리 demo Emulator 검증과 `npm run check` 재실행이 필요하다. Firebase IAM 변경과 운영 배포는 실행하지 않는다.
 
