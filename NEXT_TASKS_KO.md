@@ -1,6 +1,6 @@
 # SinVocab 다음 작업
 
-P10 후속 · [검증 보고](docs/reports/AI_ACCOUNT_KO.md). 2026-12-22 격리 demo 검사 67/67 및 Worker dry-run 통과. 다음 명령은 npx wrangler@4 login. 무료 플랜과 인증 확인 후 [배포 절차](docs/architecture/DICTIONARY.md)를 따른다. 운영 Rules·Hosting 별도 승인. 그래프는 scripts/knowledge.sh --check로 재확인한다. 아래는 이전 기록이다.
+P10 후속 · [운영 검증 보고](docs/reports/AI_ACCOUNT_KO.md). 2026-12-23 KST Firebase Rules와 Hosting 3098299 배포·검증 완료. Wrangler OAuth 시도 후 미인증. 다음 명령은 npx wrangler@4 login. Worker와 실제 호출 승인됨. [무료 플랜 확인과 배포](docs/architecture/DICTIONARY.md) 후 승인 계정 실호출·사용량 검증. 그래프는 scripts/knowledge.sh --check로 확인한다. 아래는 이전 기록이다.
 
 새 계정 이전 절차와 작업 맥락은 [Context Summary](CONTEXT_SUMMARY_KO.md)에 기록했다. ChatGPT 대화 내보내기는 참고자료용이며 계정/Project 완전 이전이 아니다. 모든 고유 브랜치 이력을 통합한 `main`은 `e20fb56`으로 GitHub와 일치한다. 전체 검사에서 ESLint가 멈춰 미완료인 로그인 복구 후속은 격리 demo Emulator 검증과 `npm run check` 재실행이 필요하다. Firebase IAM 변경과 운영 배포는 실행하지 않는다.
 

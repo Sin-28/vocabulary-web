@@ -1,6 +1,6 @@
 # P10 후속 · AI 사전, 프로필, 소유 단어장
 
-2026-12-22 · 로컬 구현 · 운영 검증 대기. 기준 78ecec2, codex/ai-account. 기존 P10 28개 완료 기록을 유지한다.
+2026-12-22 · Firebase 운영 배포 완료 · Worker 인증 대기. 기준 78ecec2, codex/ai-account. 기존 P10 28개 완료 기록을 유지한다.
 
 ## 변경과 판단
 
@@ -16,6 +16,13 @@
 - R04는 Google Emulator의 320px 계정 수정·재진입, 잘못된 입력 차단 및 이메일 사용자 합성 렌더링을 포함한다. 실제 Google 이미지 실패, 이메일 실로그인, 다른 기기 전파, 독립 계정 화면의 전체 테마·해상도 조합은 미검증이다.
 - W05는 빈 계정, 동시 초기화, 재시도, 공동 단어장 제외, 직접 삭제 잠금 거부, 두 단어장 동시 삭제를 확인한다. 실기기 네트워크 절단 중 초기화는 미검증이다. 승인 전과 오프라인에는 초기화를 하지 않는다.
 
-Wrangler whoami 결과 미인증이다. Worker, Firebase, GitHub에 배포·푸시하지 않았다. 운영 적용 전 무료 계정과 기존 Worker 설정을 확인하고 Worker 인증 후 배포한다. Firebase Rules와 Hosting은 별도 승인 대상이다. 기존 운영 웹에는 아직 이번 변경이 없다.
+초기 로컬 검증 당시 Wrangler는 미인증이었다. 이후 사용자 요청으로 Worker와 Firebase 운영 배포 및 실제 AI 호출 검증을 승인받았다.
 
-최종 2026-12-22 23:20 KST · 격리 복사본 npm run check PASS. 단위·통합 28, Playwright 18, Rules·계약 18, 로그인 3, 총 67건 통과. 타입·린트·포맷·Vite 빌드 통과. npm audit 0건. 클라이언트 번들에서 이전 API 주소, 모델 직접 호출 주소와 Secret 이름이 없음을 확인했다. 운영 Firebase 설정을 주입한 출시 빌드는 수행하지 않았다.
+최종 2026-12-22 23:20 KST · 격리 복사본 npm run check PASS. 단위·통합 28, Playwright 18, Rules·계약 18, 로그인 3, 총 67건 통과. 타입·린트·포맷·Vite 빌드 통과. npm audit 0건. 클라이언트 번들에서 이전 API 주소, 모델 직접 호출 주소와 Secret 이름이 없음을 확인했다. 운영 빌드는 아래 후속 검증에서 수행했다.
+
+## 2026-12-23 KST 운영 배포
+
+- 3098299의 git archive와 npm ci --offline으로 분리한 출시 후보. scripts/release-build.mjs로 sinvocab 웹 앱 구성 확인 후 9개 파일 935439 bytes, SHA256 e4d91422ce87420dc761b7cf48433a42beece870cbb844d03c6b6f843a773e39. poc/release-probe.mjs, scripts/verify-release.mjs 통과. 기존 67건 회귀는 이전 실행 결과다.
+- Firestore Rules a454b70e-4ec0-4555-bd5a-250ed4bfafe4 → da6be3fc-7619-4856-83b2-608e12f4754f. 운영 원문 일치, 익명 anchors 합성 경로 GET 403. Hosting 99474b1ff941860c → 8780301dfffec6ac. https://sinvocab.web.app 파일 9/9와 루트·/account 200 및 바이트 일치. 색인과 사용자 데이터 변경 없음. 복구 시 이전 Hosting 버전과 Rules를 함께 검토한다. 이전 Rules는 마지막 단어장 보호가 없다.
+- Cloud Billing API 기본 조회에서 배포 전후 결제 연결·활성화 모두 false. 2026-12-23 01:17 KST 무렵 Monitoring 직전 24시간 Firestore 읽기 33, 쓰기 5, 삭제 시계열 미제공. 일일 청구 기준 및 월간 전송량과 다르다.
+- Worker 익명 요청이 200과 기본 예제 응답을 반환했다. Wrangler OAuth 로그인 시도 후 whoami 미인증. ID 토큰은 전송하지 않았다. 운영 AI 조회는 아직 사용 불가하다. [배포 절차](../architecture/DICTIONARY.md)에 따라 인증과 무료 플랜 확인 후 기존 Secret을 유지해 배포하고 익명 401, 승인 계정 went → go 및 사용량을 확인한다. 운영 로그인 후 프로필과 기본 단어장 검증도 남았다. GitHub push 없음.

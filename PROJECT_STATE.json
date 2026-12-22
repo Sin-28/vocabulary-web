@@ -61,12 +61,12 @@
     "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab",
     "ADR-010 AI lookup, Firebase Auth nickname, active owned deck anchor"
   ],
-  "lastSuccessfulTest": "2026-12-22 23:20 KST isolated demo npm run check 67/67, release-probe, Wrangler dry-run",
-  "lastVerifiedCommit": "9914304b0c7f3d0abe0b07a944be315740f715e1",
+  "lastSuccessfulTest": "2026-12-23 KST sinvocab Rules match, Hosting HTTPS 9/9 + home + account, anonymous anchor 403, Spark billing disabled",
+  "lastVerifiedCommit": "3098299607695ca95c821db78d54ac6af035bd20",
   "requiredUserActions": [
-    "Cloudflare 로그인 및 무료 플랜 확인",
-    "Firebase 운영 반영 별도 승인"
+    "Cloudflare 로그인 및 AI 무료 플랜 확인",
+    "승인된 운영 사용자 로그인"
   ],
-  "nextRecommendedAction": "docs/reports/AI_ACCOUNT_KO.md · Worker 무료 플랜 확인과 인증 후 배포, Firebase 운영 승인 별도",
-  "lastUpdated": "2026-12-22T14:20:56.168Z"
+  "nextRecommendedAction": "npx wrangler@4 login 후 Worker 배포와 모델 실호출·사용량 검증. Firebase 운영 배포 완료. docs/reports/AI_ACCOUNT_KO.md",
+  "lastUpdated": "2026-12-22T16:18:06.184Z"
 }
