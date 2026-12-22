@@ -738,3 +738,29 @@ fieldset textarea {
 .ai-usage input {
   width: 100%;
 }
+.workspace .session:has(.ai-remaining) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.ai-remaining {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent);
+  padding: 4px 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 370px) {
+  .ai-remaining {
+    padding: 3px 6px;
+    gap: 3px;
+    font-size: 0.75rem;
+  }
+}

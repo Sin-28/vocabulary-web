@@ -184,6 +184,9 @@ it("AI03 durable quotas", async () => {
     groq: { requests: 94, requestLimit: 100, at: Date.now() },
   });
   expect(await view()).toMatchObject({ geminiLeft: 467, groqLeft: 89 });
+  expect(await (await send("internal/remaining")).json()).toEqual({
+    percent: 97.5,
+  });
   for (let i = 0; i < 467; i++)
     expect((await send("reserve/gemini")).status).toBe(200);
   expect((await send("reserve/gemini")).status).toBe(429);
@@ -192,6 +195,9 @@ it("AI03 durable quotas", async () => {
   for (let i = 0; i < 89; i++)
     expect((await send("reserve/groq")).status).toBe(200);
   expect((await send("reserve/groq")).status).toBe(429);
+  expect(await (await send("internal/remaining")).json()).toEqual({
+    percent: 0,
+  });
   expect((await send("internal/admin", { action: "test" })).status).toBe(429);
   vi.useFakeTimers();
   try {
@@ -286,9 +292,9 @@ it("AI05 admin-only snapshots and single fixed Groq check share the Groq budget"
       aud: "sinvocab",
     }),
   );
-  const post = (action: object) =>
+  const post = (action: object, path = "usage") =>
     worker.fetch(
-      new Request("https://example.org/usage", {
+      new Request("https://example.org/" + path, {
         method: "POST",
         headers: {
           Authorization: "Bearer a." + jwt + ".b",
@@ -332,6 +338,10 @@ it("AI05 admin-only snapshots and single fixed Groq check share the Groq budget"
     );
   });
   vi.stubGlobal("fetch", f);
+  const summary = await post({}, "remaining");
+  expect(summary.status).toBe(200);
+  expect(await summary.json()).toEqual({ percent: 100 });
+  expect((await post({ action: "test" }, "remaining")).status).toBe(400);
   for (const action of ["view", "baseline", "test"])
     expect((await post({ action })).status).toBe(403);
   admin = true;

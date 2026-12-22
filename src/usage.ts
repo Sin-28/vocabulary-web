@@ -61,3 +61,28 @@ export async function loadUsage(
   if (!res.ok) throw Error(String(res.status));
   return usage.parse(await res.json());
 }
+export async function loadPercent(
+  token: () => Promise<string>,
+  demo: boolean,
+  signal: AbortSignal,
+) {
+  const res = await fetch(
+    demo
+      ? "/demo-remaining"
+      : "https://vocabulary-ai.ssmbest123.workers.dev/remaining",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: demo ? "" : "Bearer " + (await token()),
+      },
+      body: "{}",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+      cache: "no-store",
+    },
+  );
+  if (!res.ok) throw Error("usage");
+  return z
+    .strictObject({ percent: z.number().min(0).max(100) })
+    .parse(await res.json()).percent;
+}

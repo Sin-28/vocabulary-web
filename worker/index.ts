@@ -101,6 +101,13 @@ export class Quota {
           ),
         );
       }
+      if (key === "/internal/remaining") {
+        const capacity = usable(geminiLimit) + usable(groqLimit);
+        const percent = capacity
+          ? Math.round((1000 * (geminiLeft() + groqLeft)) / capacity) / 10
+          : 0;
+        return Response.json({ percent });
+      }
       function takeGroq() {
         attempts.push(now);
         if (data.groqBalance) data.groqBalance.left--;
@@ -326,7 +333,7 @@ export default {
         "https://sinvocab.web.app",
         "https://sinvocab.firebaseapp.com",
       ].includes(origin ?? "") ||
-      !["/lookup", "/usage"].includes(path)
+      !["/lookup", "/usage", "/remaining"].includes(path)
     )
       return new Response(null, { status: 403 });
     const headers = {
@@ -391,6 +398,27 @@ export default {
       }
     } catch {
       return fail(401);
+    }
+    if (path === "/remaining") {
+      if (
+        !z.strictObject({}).safeParse(await req.json().catch(() => null))
+          .success
+      )
+        return fail(400);
+      try {
+        const res = await env.LIMIT.getByName("global").fetch(
+          "https://quota/internal/remaining",
+        );
+        if (!res.ok) return fail(503);
+        const percent = z
+          .number()
+          .min(0)
+          .max(100)
+          .parse((await res.json()).percent);
+        return Response.json({ percent }, { headers });
+      } catch {
+        return fail(503);
+      }
     }
     if (path === "/usage") {
       const parsed = command.safeParse(await req.json().catch(() => null));

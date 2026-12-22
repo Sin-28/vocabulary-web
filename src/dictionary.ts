@@ -46,7 +46,11 @@ export const input = z.strictObject({
     ),
 });
 export type Entry = z.infer<typeof entry>;
-export function client(token: () => Promise<string>, demo: boolean) {
+export function client(
+  token: () => Promise<string>,
+  demo: boolean,
+  onAttempt?: () => void,
+) {
   const cache = new Map<string, Entry | null>();
   const pending = new Map<string, Promise<Entry | null>>();
   return async (term: string, refresh = false) => {
@@ -81,6 +85,7 @@ export function client(token: () => Promise<string>, demo: boolean) {
       return await job;
     } finally {
       pending.delete(key);
+      onAttempt?.();
     }
   };
 }

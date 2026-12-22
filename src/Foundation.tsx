@@ -8,6 +8,75 @@ import { connect, type Session } from "./firebase";
 import { permitted } from "./model";
 import { translate, type Status } from "./messages";
 
+function Remaining({ read, en }: { read: () => Promise<number>; en: boolean }) {
+  const [percent, set] = useState<number | null | undefined>();
+  useEffect(() => {
+    let version = 0,
+      last = 0;
+    function update() {
+      const current = ++version;
+      last = Date.now();
+      void Promise.resolve()
+        .then(read)
+        .then(
+          (n) => {
+            if (current === version) set(n);
+          },
+          () => {
+            if (current === version) set(null);
+          },
+        );
+    }
+    function resume() {
+      if (!document.hidden && Date.now() - last >= 60000) update();
+    }
+    update();
+    window.addEventListener("sinvocab:usage", update);
+    document.addEventListener("visibilitychange", resume);
+    return () => {
+      version++;
+      window.removeEventListener("sinvocab:usage", update);
+      document.removeEventListener("visibilitychange", resume);
+    };
+  }, [read]);
+  const value =
+    percent == null ? (percent === null ? "—" : "…") : percent + "%";
+  const label = en ? "AI left" : "AI 잔여";
+  return (
+    <span
+      className="ai-remaining"
+      title={
+        en
+          ? "Estimated combined Gemini and Groq search allowance"
+          : "Gemini와 Groq의 검색 가능 횟수를 합산한 추정 잔여율"
+      }
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          opacity=".18"
+        />
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          pathLength="100"
+          strokeDasharray={String(percent ?? 0) + " 100"}
+          transform="rotate(-90 12 12)"
+        />
+      </svg>
+      {label} <b>{value}</b>
+    </span>
+  );
+}
 export function Foundation({
   settings,
 }: {
@@ -119,8 +188,17 @@ export function Foundation({
           )}
         </header>
         <p className="session" role="status">
-          {t(status)}
-          {connection && " · " + t(connection)}
+          <span>
+            {t(status)}
+            {connection && " · " + t(connection)}
+          </span>
+          {allowed && (route === "" || route === "home") && state.remaining && (
+            <Remaining
+              read={state.remaining}
+              en={en}
+              key={state.account?.user.uid}
+            />
+          )}
         </p>
         {state.offline ? (
           <OfflineList data={state.offline} />

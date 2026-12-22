@@ -1,4 +1,4 @@
-import { loadUsage, type Usage, type Command } from "./usage";
+import { loadPercent, loadUsage, type Usage, type Command } from "./usage";
 import { client as aiClient } from "./dictionary";
 import { updateProfile, type User } from "firebase/auth";
 import { ensureDeck } from "./library";
@@ -62,6 +62,7 @@ const globalClient = globalThis as typeof globalThis & {
   sinClient?: ReturnType<typeof init>;
 };
 export type Session = {
+  remaining?: () => Promise<number>;
   account?: {
     usage?: (action: Command) => Promise<Usage>;
     user: User;
@@ -277,7 +278,22 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
                   await updateProfile(user, { displayName });
                 },
               },
-              lookup: aiClient(() => user.getIdToken(), settings.emulator),
+              remaining: () => {
+                signal.throwIfAborted();
+                return loadPercent(
+                  () => user.getIdToken(),
+                  settings.emulator,
+                  signal,
+                );
+              },
+              lookup: aiClient(
+                () => user.getIdToken(),
+                settings.emulator,
+                () => {
+                  if (!signal.aborted)
+                    window.dispatchEvent(new Event("sinvocab:usage"));
+                },
+              ),
               shelf: storage,
               sharing: sharing(db, uid, email, signal),
               profile,

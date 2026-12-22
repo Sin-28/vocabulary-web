@@ -121,3 +121,4 @@ P10 O01·R01–04 → scripts/verify-release.mjs 및 [운영 검증](../reports/
 - D01–02 · AI04는 Gemini와 Groq의 모든 필수 키 및 문법 pattern 속성 보존을 확인한다. [실호출 결과](../reports/AI_ACCOUNT_KO.md).
 - R04·D01 AI05 · tests/ai.test.ts에서 관리자 전용 상태·기준값·고정 대체 점검과 공유 한도, tests/session.browser.ts에서 320px 화면의 추정값과 관리자 권한 철회 시 숨김을 검증한다.
 - D01·AI06 · tests/ai.test.ts는 기존 카운터 무시, 95% 경계와 만료, 공급자별 차감 및 대체 전환을 검증한다. tests/session.browser.ts는 개인 한도 제거와 공급자별 검색 가능 횟수 표시를 확인한다.
+- D01·R04 AI07 · tests/ai.test.ts에서 0%, 97.5%, 100% 및 일반 사용자 응답 필드 제한을 확인한다. tests/session.browser.ts에서 320px 홈 표시와 프로필 전환 시 숨김을 확인한다.

@@ -40,6 +40,9 @@ test("R01 R04 authentication, switching and revocation", async ({
         .docs)
         prior.add(r.id);
     });
+    await page.route("**/demo-remaining", (route) =>
+      route.fulfill({ json: { percent: 97.5 } }),
+    );
     await page.goto("/#admin");
     await page.getByRole("checkbox").check();
     await login();
@@ -61,6 +64,7 @@ test("R01 R04 authentication, switching and revocation", async ({
       );
       await page.getByRole("link").click();
       await expect(page.getByRole("heading")).toHaveText("내 단어장");
+      await expect(page.locator(".ai-remaining")).toContainText("97.5%");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
@@ -72,6 +76,7 @@ test("R01 R04 authentication, switching and revocation", async ({
       await page.locator("header summary").click();
       await page.getByText("프로필", { exact: true }).click();
       await expect(page.locator("h1")).toHaveText("계정");
+      await expect(page.locator(".ai-remaining")).toHaveCount(0);
       await expect(page.getByText("AI 잔여량")).toHaveCount(0);
       await page.route("**/demo-usage", (route) =>
         route.fulfill({
@@ -110,6 +115,7 @@ test("R01 R04 authentication, switching and revocation", async ({
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
       await setDoc(admin, { enabled: false });
+      await expect(page.locator(".ai-remaining")).toHaveCount(0);
       await expect(page.getByText("AI 잔여량")).toHaveCount(0);
       const nick = page.getByLabel("닉네임");
       await nick.fill("   ");
