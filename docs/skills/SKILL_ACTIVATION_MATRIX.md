@@ -15,3 +15,5 @@
 - 세션 중단 재개 및 단계 종료 → $project-handoff (연관 경계가 변할 때만 project-governance)
 - 공유 필드 독자 변경 → $firestore-document-review
 - 단어 추가 자동 입력·출처 → $dictionary-automation
+
+디자인 외부 스킬은 [AGENTS의 역할과 우선순위](../../AGENTS.md)에 따라 명시 호출만 허용한다. 전용 design-system이 우선한다.

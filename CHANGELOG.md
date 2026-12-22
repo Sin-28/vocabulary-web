@@ -77,3 +77,17 @@ P10.01–02 · 후보와 대상 확인. 운영 변경 없음.
 ## 2026-12-15 · P10
 
 운영 Rules·색인·Hosting 배포, 잘못된 온라인 신호 대응과 재검사, GitHub main 병합. 소유자 대조 후 최초 관리자 지정. Safari 장기 폴링 적용 및 운영 CRUD·사전·재연결 확인. P10 정식 출시.
+
+## 2026-12-15 · 로그인 연결 복구
+
+로그인 후 Firestore 응답 시간 초과가 나면 ‘다시 연결’에서 SDK 네트워크를 재시작한 뒤 승인·설정 구독을 다시 확인한다. [재현·검증과 한계](docs/reports/LOGIN_RECONNECT_FOLLOWUP_KO.md). 운영 배포는 별도 승인 대기.
+
+## 2026-12-18 · 계정 이전 인계
+
+새 ChatGPT/Codex 계정에서 이어갈 Context Summary를 추가했다. 계정별 대화·코드·GitHub·Firebase 이전 절차와 현재 미커밋 작업 및 검증 대기를 기록했다. 외부 push, 소유권 이전, Firebase 권한 변경은 수행하지 않았다.
+
+[문서 검증 보고](docs/reports/ACCOUNT_MIGRATION_CONTEXT_REPORT_KO.md). Graphify와 정적 문서 검증 통과. 전체 `npm run check`는 `eslint .`의 장시간 무출력 대기로 중단했으며 나머지 회귀 검사는 미실행.
+
+## 2026-12-18 · P10 계정 인계 체크포인트
+
+P10 기준 `ca782d1`을 바탕으로 현재 변경을 로컬 `codex/p10-account-handoff` (`816518c`)에 보존했다. 전체 브랜치 push는 자동 승인 검토에서 공개 범위 미특정으로 거부되어 원격 변경은 없다. 기본 `main` 병합과 운영 배포는 하지 않는다. 전체 `npm run check`는 ESLint 무출력 5분 후 중단(exit 130); [검증 현황](docs/reports/ACCOUNT_MIGRATION_CONTEXT_REPORT_KO.md).

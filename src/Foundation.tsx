@@ -184,7 +184,7 @@ export function Foundation({
           </>
         )}
         {!waiting && !["approved", "pending", "signedOut"].includes(status) && (
-          <button onClick={() => client.current?.refresh()}>
+          <button onClick={() => client.current?.reconnect()}>
             {t("retry")}
           </button>
         )}

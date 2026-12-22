@@ -45,6 +45,19 @@ const skills = json("skills.lock.json");
 const list = (p) => fs.readdirSync(p).sort();
 assert.deepEqual(skills.map((s) => s.id).sort(), list(".agents/skills"));
 assert(skills.length >= 14);
+function skillFiles(root, prefix = "") {
+  return list(root).flatMap((name) => {
+    const path = root + "/" + name;
+    const stat = fs.lstatSync(path);
+    if (stat.isDirectory()) {
+      const nested = skillFiles(path, prefix + name + "/");
+      assert(nested.length, path);
+      return nested;
+    }
+    assert(stat.isFile(), path);
+    return [prefix + name];
+  });
+}
 for (const s of skills) {
   for (const key of "id name description sourceRepository sourcePath version license location compatibility adoption securityReview activation lastVerified localModifications updatePolicy".split(
     " ",
@@ -60,7 +73,7 @@ for (const s of skills) {
   assert(!fs.lstatSync(s.location).isSymbolicLink());
   const external = s.sourceRepository !== "local";
   if (external) assert(/^[a-f0-9]{40}$/.test(s.version) && s.sha256.LICENSE);
-  assert.deepEqual(Object.keys(s.sha256).sort(), list(s.location));
+  assert.deepEqual(Object.keys(s.sha256).sort(), skillFiles(s.location).sort());
   for (const [file, digest] of Object.entries(s.sha256)) {
     const p = s.location + "/" + file;
     assert(fs.lstatSync(p).isFile());

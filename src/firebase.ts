@@ -17,6 +17,8 @@ import {
 import {
   initializeFirestore,
   connectFirestoreEmulator,
+  disableNetwork,
+  enableNetwork,
   onSnapshot,
   doc,
   memoryLocalCache,
@@ -280,10 +282,25 @@ export function connect(settings: Settings, emit: (s: Session) => void) {
   }
   channel.onmessage = () => void logout(false);
   const offline = () => void refresh();
+  async function reconnect() {
+    if (disposed || loggingOut) return;
+    if (navigator.onLine) {
+      show("initializing", { connection: "checking" });
+      try {
+        await disableNetwork(db);
+        await enableNetwork(db);
+      } catch (e) {
+        if (!disposed) lock(failure(e));
+        return;
+      }
+    }
+    await refresh();
+  }
   window.addEventListener("online", refresh);
   window.addEventListener("offline", offline);
   return {
     refresh,
+    reconnect,
     logout,
     async login(remember: boolean) {
       if (busy) return;
