@@ -94,4 +94,4 @@ P10 기준 `ca782d1`을 바탕으로 현재 변경을 로컬 `codex/p10-account-
 
 ## 2026-12-22 · 브랜치 통합
 
-사용자 지시에 따라 로컬 `main`에 인계 브랜치와 이미 포함된 과거 브랜치 이력을 통합했다. 결과 `69dbb45`; 원격 `main`에는 아직 push하지 않았다. 병합 후 `npm run check`도 ESLint 무출력 5분 뒤 종료 코드 130으로 중단했다. 로그인 복구 후속의 format, unit, build, E2E, Rules/Auth Emulator 및 audit은 미실행.
+사용자 지시에 따라 로컬 `main`에 인계 브랜치와 이미 포함된 과거 브랜치 이력을 통합했다. merge `69dbb45`, 기록 `f52dbf5`; `origin/main` push는 자동 검토에서 공개 payload 불특정 사유로 거부됐고 원격은 `ca782d1` 그대로다. 병합 후 `npm run check`도 ESLint 무출력 5분 뒤 종료 코드 130으로 중단했다. 로그인 복구 후속의 format, unit, build, E2E, Rules/Auth Emulator 및 audit은 미실행.

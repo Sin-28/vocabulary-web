@@ -7,7 +7,7 @@
 - 제품: SinVocab, 소수 승인 사용자용 개인·공동 영어 단어장. 운영 사이트는 [sinvocab.web.app](https://sinvocab.web.app).
 - 소스 저장소: [Sin-28/vocabulary-web](https://github.com/Sin-28/vocabulary-web), Public. Firebase 프로젝트 ID는 `sinvocab`, Spark 무료 요금제를 유지한다.
 - P10 정식 출시는 2026-12-15 완료(28/28). `PROJECT_STATE.json`의 마지막 검증 커밋은 `9914304b0c7f3d0abe0b07a944be315740f715e1`; 당시 `npm run check` 52/52, 운영 HTTPS 자산 9/9 통과. P11은 별도 요청 전 미착수.
-- P10 기준 `ca782d1`은 GitHub `main`에 있었다. 2026-12-22 사용자 지시로 로컬 `main`에 `codex/p10-account-handoff`와 과거 브랜치 이력을 통합해 `69dbb45`를 만들었다. 현재 로컬 `main`은 `origin/main`보다 3커밋 앞서며 원격 push는 아직 확인되지 않았다.
+- P10 기준 `ca782d1`은 GitHub `main`에 있었다. 사용자 지시로 로컬 `main`에 `codex/p10-account-handoff`와 과거 브랜치 이력을 통합했다. 로컬 `main`은 `f52dbf5`이며 `origin/main`보다 4커밋 앞서 있다. 원격 push는 자동 검토에서 거부돼 GitHub `main`은 `ca782d1` 그대로다. 전체 payload 공개에 대한 명시 승인이 필요하다.
 - 통합에는 로그인 연결 복구(`src/Foundation.tsx`, `src/firebase.ts`), 인계 보고·추적표·상태 문서, 검증/스킬 목록, `.agents/skills/` 아래 디자인 스킬과 `.agents/references/`가 포함된다. `npm run check`에서 ESLint가 5분 무출력 후 중단돼 후속 수정은 완전히 검증되지 않았다. 운영 배포 전 격리 Emulator 전체 검증이 필요하다. 새 기기에서 이어갈 때는 현재 로컬 `main`을 보안 경로로 복사해야 하며, 계정 전환 중 `reset --hard`, `clean`, 덮어쓰기 checkout을 하지 않는다.
 - 로그인 연결 복구 후속은 로컬 코드에 반영되었지만, 격리 Emulator에서 전체 `npm run check`가 아직 통과하지 않았다. 기존 demo Emulator 포트 점유 때문에 Rules·세션 회귀 및 audit이 미실행이며, 운영 반영과 Safari 실기기 검증도 대기 중이다. 상세 증거는 [후속 보고](docs/reports/LOGIN_RECONNECT_FOLLOWUP_KO.md)에 있다.
 - 현재 `scripts/knowledge.sh --check`는 156개 입력, 803 노드, 1,362 관계에서 PASS다. `npm run validate`도 통과했다. 전체 회귀는 `eslint .`가 5분 무출력 후 종료 코드 130으로 중단돼 완료하지 못했다. 상세 결과는 [보고서](docs/reports/ACCOUNT_MIGRATION_CONTEXT_REPORT_KO.md)에 기록한다.

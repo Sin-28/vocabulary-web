@@ -63,6 +63,6 @@
   "lastSuccessfulTest": "2026-12-15 KST npm run check 52/52, HTTPS 9/9, Rules match, indexes READY 5/5, offline lock PASS, Safari Google login, admin, CRUD, dictionary, reconnect, anonymous 403",
   "lastVerifiedCommit": "9914304b0c7f3d0abe0b07a944be315740f715e1",
   "requiredUserActions": [],
-  "nextRecommendedAction": "로컬 main(69dbb45)은 모든 고유 브랜치 커밋을 포함하며 origin/main보다 3커밋 앞섬; npm run check의 eslint 무출력 원인을 확인하고 재실행한 뒤 원격 main 반영; 로그인 복구는 격리 demo Emulator 검증 후에도 운영 반영 별도 승인 대기; P11은 별도 요청 시 docs/project/P11_HANDOFF_KO.md 확인",
-  "lastUpdated": "2026-12-22T10:31:44.000Z"
+  "nextRecommendedAction": "로컬 main(f52dbf5)은 모든 고유 브랜치 커밋을 포함하며 origin/main보다 4커밋 앞섬; 전체 공개 push는 자동 검토 거부로 정확한 payload 승인 대기; npm run check의 eslint 무출력 원인을 확인하고 재실행; 로그인 복구는 격리 demo Emulator 검증 후에도 운영 반영 별도 승인 대기; P11은 별도 요청 시 docs/project/P11_HANDOFF_KO.md 확인",
+  "lastUpdated": "2026-12-22T10:33:38.000Z"
 }
