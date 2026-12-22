@@ -1,6 +1,6 @@
 # P10 후속 · AI 사전, 프로필, 소유 단어장
 
-2026-12-22 · Firebase와 Worker 운영 배포 완료 · 승인 계정 실호출 대기. 기준 78ecec2, codex/ai-account. 기존 P10 28개 완료 기록을 유지한다.
+2026-12-22 · Firebase와 Worker 운영 배포 완료 · 승인 계정 Gemini 실호출 확인. 기준 78ecec2, codex/ai-account. 기존 P10 28개 완료 기록을 유지한다.
 
 ## 변경과 판단
 
@@ -26,4 +26,13 @@
 - Firestore Rules a454b70e-4ec0-4555-bd5a-250ed4bfafe4 → da6be3fc-7619-4856-83b2-608e12f4754f. 운영 원문 일치, 익명 anchors 합성 경로 GET 403. Hosting 99474b1ff941860c → 8780301dfffec6ac. https://sinvocab.web.app 파일 9/9와 루트·/account 200 및 바이트 일치. 색인과 사용자 데이터 변경 없음. 복구 시 이전 Hosting 버전과 Rules를 함께 검토한다. 이전 Rules는 마지막 단어장 보호가 없다.
 - Cloud Billing API 기본 조회에서 배포 전후 결제 연결·활성화 모두 false. 2026-12-23 01:17 KST 무렵 Monitoring 직전 24시간 Firestore 읽기 33, 쓰기 5, 삭제 시계열 미제공. 일일 청구 기준 및 월간 전송량과 다르다.
 - Cloudflare OAuth 완료 후 대상 ssmbest123과 기존 Secret 두 개를 확인했다. Workers 관련 유료 구독 항목은 조회되지 않았다. 기존 기본 예제 973cfa8a-91f5-4490-a81c-23cfceb82c44에서 20e649fd-0d90-4888-8085-f227e45f4353으로 --keep-vars 배포했다. SQLite Quota 바인딩 및 Secret 두 개 보존 확인. Wrangler에서 미리보기 URL 기본 활성화 안내가 있었다. 최초 Durable Object 마이그레이션으로 이전 버전 복귀 전 호환성 확인이 필요하다.
-- https://vocabulary-ai.ssmbest123.workers.dev/lookup 운영 POST 익명 401, 다른 출처 403, 허용 출처 OPTIONS 204 확인. 승인된 SinVocab 로그인 후 went 조회와 실제 공급자 무료 사용량 검증이 남았다. GitHub push 없음.
+- https://vocabulary-ai.ssmbest123.workers.dev/lookup 운영 POST 익명 401, 다른 출처 403, 허용 출처 OPTIONS 204 확인. 후속 실호출 결과는 아래에 기록했다. GitHub push 없음.
+
+## 2026-12-23 KST 실호출과 수정
+
+운영 승인 계정으로 검색만 수행했다. 별도 저장·수정은 없었다. went 첫 조회 실패 후 재시도에서 go, /ɡoʊ/, 동사 두 의미와 예문 네 개를 확인했다. prevent 조회에서 503이 재현됐다. 공급자용 스키마 변환이 정규식 키워드 pattern을 제외할 때 properties 내부 문법 필드까지 누락시키고 required에 남기는 문제를 확인했다. 96b4a8f에서 속성 이름을 보존했다. 모든 실패가 이 문제 때문인지는 확인되지 않았다.
+
+- 사용자 승인 범위에서 임시 진단 적용. 검색어·사용자 정보·인증값·응답 원문을 진단 코드로 출력하지 않았다. 수정 후 prevent의 목적어 + from + 동명사, record의 명사 /ˈrɛkərd/와 동사 /rɪˈkɔrd/, look forward to의 명사·동명사 패턴 모두 성공했다. 일부 뜻 병합과 어색한 번역은 사용자 검토가 필요하다.
+- look forward to 요청은 승인·한도·Gemini 각각 200, 697토큰, Worker 6301ms. 이 요청에서 Groq 전환 없음. 전체 테스트의 합산 토큰은 알 수 없다. 캐시 확인 외 실제 검색 시도 8회로 당일 사용자 제한 8회에 도달할 수 있다. 별도 초기화하지 않았다. Groq 성공 경로는 모의 검증이며 실제 공급자별 결제 상태·잔여 무료량은 각 콘솔 확인이 필요하다.
+- 임시 진단 제거 후 Worker e3f39968-cf74-43d8-bc3b-98e75effa2f7 배포. 익명 401, 외부 출처 403, 허용 출처 OPTIONS 204, 두 Secret 유지 확인. 최종 교체 후 유료 전환이나 추가 생성 요청 없음. Firebase 재배포 불필요.
+- 격리 demo 복사본 npm run check 68/68 통과. Vitest 29, 화면 18, Rules·계약 18, 로그인 3. 타입·린트·빌드 통과, audit 0건. Firebase CLI의 향후 Java 25 요구 예고와 의존성 url.parse 폐기 예정 경고가 남았다.

@@ -36,7 +36,7 @@
   ],
   "inProgressTasks": [],
   "pendingTasks": [],
-  "blockedTasks": ["P10 후속 승인 계정 AI 실호출 및 무료 사용량 검증"],
+  "blockedTasks": ["공급자별 실제 무료 잔여량 및 Groq 운영 성공 확인"],
   "validationStatus": "BLOCKED",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
@@ -61,9 +61,11 @@
     "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab",
     "ADR-010 AI lookup, Firebase Auth nickname, active owned deck anchor"
   ],
-  "lastSuccessfulTest": "2026-12-23 KST sinvocab Rules match, Hosting HTTPS 9/9 + home + account, anonymous anchor 403, Spark billing disabled; Worker POST 401/403, OPTIONS 204",
-  "lastVerifiedCommit": "3098299607695ca95c821db78d54ac6af035bd20",
-  "requiredUserActions": ["SinVocab 승인 계정 로그인 및 공급자 무료 플랜 확인"],
-  "nextRecommendedAction": "Worker 배포 완료. 운영 승인 사용자로 went 검색, 모델 응답 및 사용량 확인. docs/reports/AI_ACCOUNT_KO.md",
-  "lastUpdated": "2026-12-22T16:21:48.707Z"
+  "lastSuccessfulTest": "2026-12-23 KST npm run check 68/68, Gemini 200 697 tokens, Worker e3f39968 401/403/204",
+  "lastVerifiedCommit": "96b4a8f726c71ed2397226d338f48c3cc41d6a07",
+  "requiredUserActions": [
+    "AI Studio 및 Groq Console 무료 사용량 조회 권한 확인"
+  ],
+  "nextRecommendedAction": "Gemini 운영 실호출 성공. 공급자별 무료 사용량 확인과 자연 발생 대체 호출 점검. docs/reports/AI_ACCOUNT_KO.md",
+  "lastUpdated": "2026-12-22T16:32:33.469Z"
 }

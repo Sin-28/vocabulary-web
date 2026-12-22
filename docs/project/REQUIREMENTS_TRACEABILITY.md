@@ -118,3 +118,4 @@ P10 O01·R01–04 → scripts/verify-release.mjs 및 [운영 검증](../reports/
 - D01–02 · tests/ai.test.ts AI01–03과 tests/prototype.spec.ts에서 공통 구조, 실패 전환, 캐시, 검토 편집을 확인한다. P02 실호출 도구는 폐기했다.
 - R04 · tests/session.browser.ts에서 승인 후 프로필 진입과 닉네임 저장·재진입을 확인한다.
 - W05 · tests/contracts.mjs에서 동시 초기화, 타인 소유 포인터 거부, 마지막 삭제 차단과 동시 삭제를 검증한다.
+- D01–02 · AI04는 Gemini와 Groq의 모든 필수 키 및 문법 pattern 속성 보존을 확인한다. [실호출 결과](../reports/AI_ACCOUNT_KO.md).

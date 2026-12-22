@@ -1,5 +1,7 @@
 # CHANGELOG
 
+2026-12-23 · Worker 문법 패턴 필드 복구, 운영 Gemini 200 및 697토큰 확인. 임시 진단 제거.
+
 2026-12-23 · sinvocab Rules와 Hosting 8780301dfffec6ac 배포 완료. Worker 20e649fd 배포 및 인증 경계 검증 완료.
 
 2026-12-22 · [P10 후속](docs/reports/AI_ACCOUNT_KO.md) AI 검색, 프로필, 활성 소유 단어장 보장. 로컬 검사 완료, 배포 대기.
