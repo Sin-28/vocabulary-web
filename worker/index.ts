@@ -13,8 +13,10 @@ type Env = {
 };
 type State = {
   day: string;
-  users: Record<string, number>;
-  total: number;
+  geminiLimit?: number;
+  groqLimit?: number;
+  groqAttempts?: number[];
+  groqBalance?: { at: number; left: number };
   tested?: boolean;
   pt?: string;
   calls?: number;
@@ -29,8 +31,14 @@ const pacific = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
   dateStyle: "short",
 });
-const daily = 8,
-  globalCap = 25;
+// Verified free project and organization ceilings. Never increase from an untrusted input.
+const geminiCeiling = 500,
+  groqCeiling = 100;
+const usable = (remaining: number) =>
+  Math.floor((Math.max(0, remaining) * 95) / 100);
+const windowMs = 86400000;
+class Exhausted extends Error {}
+
 export class Quota {
   constructor(
     private ctx: {
@@ -43,36 +51,91 @@ export class Quota {
       const key = new URL(req.url).pathname,
         day = new Date().toISOString().slice(0, 10);
       const old = await this.ctx.storage.get("limits");
-      const data: State =
-        old?.day === day
-          ? old
-          : { ...old, day, users: {}, total: 0, tested: false };
+      // Migrate only provider counters. Legacy UID and service counters no longer apply.
       const pt = pacific.format(new Date());
-      if (pt !== data.pt) {
-        data.pt = pt;
-        data.calls = 0;
-        data.reference = null;
+      const sameDay = old?.pt === pt;
+      const now = Date.now();
+      const geminiLimit = Math.min(
+        geminiCeiling,
+        old?.geminiLimit ?? old?.reference?.limit ?? geminiCeiling,
+      );
+      const groqLimit = Math.min(
+        groqCeiling,
+        old?.groqLimit ?? old?.groq?.requestLimit ?? groqCeiling,
+      );
+      const attempts = (old?.groqAttempts ?? []).filter(
+        (at) => at > now - windowMs,
+      );
+      const data: State = {
+        day,
+        pt,
+        tested: old?.day === day && !!old.tested,
+        calls: sameDay ? (old?.calls ?? 0) : 0,
+        reference: sameDay ? (old?.reference ?? null) : null,
+        geminiLimit,
+        groqLimit,
+        groqAttempts: attempts,
+        groq: old?.groq ?? null,
+      };
+      const prior =
+        old?.groqBalance ??
+        (old?.groq?.requests != null
+          ? { at: old.groq.at, left: usable(old.groq.requests) }
+          : null);
+      if (prior && prior.at > now - windowMs) data.groqBalance = prior;
+      const groqLeft = Math.max(
+        0,
+        Math.min(
+          usable(groqLimit) - attempts.length,
+          data.groqBalance?.left ?? Infinity,
+        ),
+      );
+      function geminiLeft() {
+        const r = data.reference;
+        const spent = data.calls ?? 0;
+        return Math.max(
+          0,
+          Math.min(
+            usable(data.geminiLimit ?? geminiCeiling) - spent,
+            r ? usable(r.limit - r.used) - (spent - r.calls) : Infinity,
+          ),
+        );
+      }
+      function takeGroq() {
+        attempts.push(now);
+        if (data.groqBalance) data.groqBalance.left--;
       }
       const save = () => this.ctx.storage.put("limits", data);
       if (key === "/internal/groq") {
         const record = snapshot.parse(await req.json());
         if (record.at >= (data.groq?.at ?? 0)) {
           data.groq = record;
+          if (record.requestLimit != null)
+            data.groqLimit = Math.min(groqCeiling, record.requestLimit);
+          if (record.requests != null) {
+            // An out-of-order response must not refund parallel reservations.
+            const reserve = Math.ceil(
+              ((data.groqLimit ?? groqCeiling) * 5) / 100,
+            );
+            const left = Math.max(0, record.requests - reserve);
+            if (!data.groqBalance || left < data.groqBalance.left)
+              data.groqBalance = { at: record.at, left };
+          }
           await save();
         }
         return new Response(null);
       }
-      if (key.startsWith("/internal/admin/")) {
-        const uid = key.slice("/internal/admin".length);
+      if (key === "/internal/admin") {
         const action = command.parse(await req.json());
         if (action.action === "test") {
-          if (data.tested || data.total >= globalCap)
+          if (data.tested || !groqLeft)
             return new Response(null, { status: 429 });
           data.tested = true;
-          data.total++;
+          takeGroq();
           await save();
         }
         if (action.action === "baseline") {
+          data.geminiLimit = Math.min(action.limit, geminiCeiling);
           data.reference = {
             limit: action.limit,
             used: action.used,
@@ -82,21 +145,23 @@ export class Quota {
           await save();
         }
         return Response.json({
-          personal: Math.max(0, daily - (data.users[uid] ?? 0)),
-          global: Math.max(0, globalCap - data.total),
-          canTest: !data.tested && data.total < globalCap,
+          geminiLeft: geminiLeft(),
+          groqLeft: groqLeft - (action.action === "test" ? 1 : 0),
+          geminiLimit: data.geminiLimit ?? geminiCeiling,
+          canTest: !data.tested && groqLeft > 0,
           geminiCalls: data.calls ?? 0,
           reference: data.reference ?? null,
           groq: data.groq ?? null,
           test: null,
         } satisfies Usage);
       }
-      const n = data.users[key] ?? 0;
-      if (n >= daily || data.total >= globalCap)
-        return new Response(null, { status: 429 });
-      data.users[key] = n + 1;
-      data.total++;
-      data.calls = (data.calls ?? 0) + 1;
+      if (key === "/reserve/gemini") {
+        if (!geminiLeft()) return new Response(null, { status: 429 });
+        data.calls = (data.calls ?? 0) + 1;
+      } else if (key === "/reserve/groq") {
+        if (!groqLeft) return new Response(null, { status: 429 });
+        takeGroq();
+      } else return new Response(null, { status: 404 });
       await save();
       return new Response(null);
     });
@@ -156,7 +221,18 @@ export async function generate(
   probe = false,
 ) {
   const user = JSON.stringify({ term });
+  let attempted = false;
   for (const main of [true, false]) {
+    if (deadline.aborted) break;
+    // The fixed admin probe already reserved one Groq call atomically.
+    if (!probe) {
+      const slot = await env.LIMIT.getByName("global").fetch(
+        "https://quota/reserve/" + (main ? "gemini" : "groq"),
+      );
+      if (slot.status === 429) continue;
+      if (!slot.ok) throw Error("quota");
+    }
+    attempted = true;
     const model = main ? "gemini-3.5-flash-lite" : "openai/gpt-oss-120b";
     const url = main
       ? "https://generativelanguage.googleapis.com/v1beta/models/" +
@@ -238,6 +314,7 @@ export async function generate(
       if (deadline.aborted) break;
     }
   }
+  if (!attempted && !deadline.aborted) throw new Exhausted();
   return null;
 }
 export default {
@@ -321,7 +398,7 @@ export default {
       try {
         const quota = env.LIMIT.getByName("global");
         const read = (action: unknown) =>
-          quota.fetch("https://quota/internal/admin/" + uid, jsonPost(action));
+          quota.fetch("https://quota/internal/admin", jsonPost(action));
         const state = await read(parsed.data);
         if (!state.ok) return fail(state.status);
         if (parsed.data.action !== "test")
@@ -349,14 +426,10 @@ export default {
     const parsed = input.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return fail(400);
     try {
-      const limit = await env.LIMIT.getByName("global").fetch(
-        "https://quota/" + uid,
-      );
-      if (!limit.ok) return fail(429);
       const data = await generate(parsed.data.term, env, deadline);
       return data ? Response.json(data, { headers }) : fail(503);
-    } catch {
-      return fail(503);
+    } catch (e) {
+      return fail(e instanceof Exhausted ? 429 : 503);
     }
   },
 };

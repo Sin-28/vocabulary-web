@@ -76,8 +76,9 @@ test("R01 R04 authentication, switching and revocation", async ({
       await page.route("**/demo-usage", (route) =>
         route.fulfill({
           json: {
-            personal: 6,
-            global: 21,
+            geminiLimit: 20,
+            geminiLeft: 7,
+            groqLeft: 92,
             geminiCalls: 4,
             reference: { limit: 20, used: 10, calls: 2, at: Date.now() },
             groq: {
@@ -95,6 +96,11 @@ test("R01 R04 authentication, switching and revocation", async ({
       );
       await setDoc(admin, { enabled: true });
       await expect(page.locator(".meter-value")).toHaveText([
+        "검색 가능 7회",
+        "검색 가능 92회",
+      ]);
+      await expect(page.getByText("내 검색", { exact: false })).toHaveCount(0);
+      await expect(page.locator(".provider-value")).toHaveText([
         "8 / 20",
         "97 / 100",
       ]);

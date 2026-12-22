@@ -86,27 +86,23 @@ export function UsagePanel({
         <>
           <p>
             {t(
-              "오늘 남은 앱 요청 · UTC 자정 초기화",
-              "App requests left · resets at midnight UTC",
+              "모든 사용자가 함께 사용합니다. 공급자별 요청량의 약 5%를 남깁니다. Gemini가 소진되거나 실패하면 Groq로 전환합니다.",
+              "Shared by all users. About 5% is reserved per provider. Groq takes over when Gemini fails or runs out.",
             )}
           </p>
-          <div className="meter-title">
-            <strong>
-              {t("내 검색", "Mine")} {data.personal} / 8
-            </strong>
-            <strong>
-              {t("서비스 전체", "Service")} {data.global} / 25
-            </strong>
-          </div>
           <article>
             <h3>Gemini 3.5 Flash-Lite</h3>
+            <p className="meter-value">
+              {t("검색 가능", "Available")} {data.geminiLeft}
+              {t("회", " requests")}
+            </p>
             <strong>
               {t(
                 "프로젝트 일일 요청 추정 잔여량",
                 "Estimated daily project requests left",
               )}
             </strong>
-            <p className="meter-value">
+            <p className="provider-value">
               {r
                 ? amount(
                     Math.max(
@@ -115,7 +111,10 @@ export function UsagePanel({
                     ),
                     r.limit,
                   )
-                : t("기준값 필요", "Baseline needed")}
+                : amount(
+                    Math.max(0, data.geminiLimit - data.geminiCalls),
+                    data.geminiLimit,
+                  )}
             </p>
             {r && (
               <p>
@@ -126,8 +125,8 @@ export function UsagePanel({
             )}
             <p>
               {t(
-                "AI Studio에서 확인한 값에서 이후 앱 요청만 뺍니다. 다른 앱의 사용은 제외되며 미국 태평양 시간 자정에 기준값이 만료됩니다.",
-                "Subtracts only subsequent app attempts. Excludes other apps. Expires at midnight Pacific.",
+                "미국 태평양 시간 자정에 초기화됩니다. 기준값 입력 전에는 앱 사용량으로만 추정하며, 다른 앱의 사용은 자동 반영되지 않습니다.",
+                "Resets at midnight Pacific. Only app attempts are counted automatically.",
               )}
             </p>
             <a
@@ -182,10 +181,14 @@ export function UsagePanel({
           </article>
           <article>
             <h3>Groq · GPT-OSS 120B</h3>
+            <p className="meter-value">
+              {t("검색 가능", "Available")} {data.groqLeft}
+              {t("회", " requests")}
+            </p>
             <strong>
               {t("조직 일일 요청 잔여량", "Organization daily requests left")}
             </strong>
-            <p className="meter-value">
+            <p className="provider-value">
               {g ? amount(g.requests, g.requestLimit) : "—"}
             </p>
             {g && (
@@ -198,8 +201,8 @@ export function UsagePanel({
             )}
             <p>
               {t(
-                "마지막 응답 시점의 값입니다. — 표시는 제공된 수치가 없다는 뜻입니다.",
-                "Last response snapshot. A dash indicates unavailable data.",
+                "공급자 수치는 마지막 응답 기준입니다. 검색 가능 횟수는 최근 24시간의 호출도 반영합니다. — 표시는 제공된 수치가 없다는 뜻입니다.",
+                "Last response snapshot. Availability also reflects attempts over 24 hours. A dash indicates unavailable data.",
               )}
             </p>
             <a
@@ -213,8 +216,8 @@ export function UsagePanel({
               <summary>{t("대체 호출 점검", "Fallback check")}</summary>
               <p>
                 {t(
-                  "Gemini 장애를 모의하고 prevent를 Groq에 실제로 요청합니다. 서비스 전체에서 UTC 하루 1회, 전체 한도 1회를 사용합니다.",
-                  "Simulates Gemini failure and sends prevent to Groq. Once per UTC day across the service, using one shared request.",
+                  "Gemini 장애를 모의하고 prevent를 Groq에 실제로 요청합니다. UTC 하루 한 번만 점검할 수 있으며 Groq 1회를 사용합니다.",
+                  "Simulates Gemini failure and sends prevent to Groq. Once per UTC day across the service, using one Groq request.",
                 )}
               </p>
               <button

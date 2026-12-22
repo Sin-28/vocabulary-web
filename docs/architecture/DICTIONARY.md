@@ -18,7 +18,7 @@ worker/prompt.ts의 공통 17개 지시와 src/dictionary.ts의 Zod 구조를 �
 
 ## 무료 운영과 배포
 
-[Gemini 무료 티어](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite#pricing), [Groq 무료 한도](https://console.groq.com/docs/rate-limits)와 [구조화 출력](https://console.groq.com/docs/structured-outputs), [Workers Free SQLite Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/)를 기준으로 한다. UTC 하루 사용자 8회, 전체 25회로 단일 Quota 객체에서 직렬 집계한다. 실패도 차감한다. 한 요청당 두 공급자 각각 최대 1회, 출력 4096 토큰, 각각 12초, 공통 30초 신호를 적용한다. 무료 한도는 계정별로 다르며 승인 문서 조회는 AI 제한보다 먼저 발생한다. 결제 비활성 및 무료 플랜 확인 전에는 운영 전환하지 않는다.
+[Gemini 무료 티어](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite#pricing), [Groq 무료 한도](https://console.groq.com/docs/rate-limits)와 [구조화 출력](https://console.groq.com/docs/structured-outputs), [Workers Free SQLite Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/)를 기준으로 한다. AI06의 공급자별 공용 한도를 단일 Quota 객체에서 직렬 집계한다. 실패도 차감한다. 한 요청당 두 공급자 각각 최대 1회, 출력 4096 토큰, 각각 12초, 공통 30초 신호를 적용한다. 무료 한도는 계정별로 다르며 승인 문서 조회는 AI 제한보다 먼저 발생한다. 결제 비활성 및 무료 플랜 확인 전에는 운영 전환하지 않는다.
 
 저장소 루트에서 기존 vocabulary-ai 소유 계정으로 실행한다. 기존 Secret GEMINI_API_KEY와 GROQ_API_KEY의 이름만 확인하고 재등록하지 않는다. 기존 Durable Object 마이그레이션 이력이 있다면 기존 태그와 충돌 여부를 먼저 확인한다.
 
@@ -35,6 +35,14 @@ Firebase Rules와 Hosting 반영은 별도 승인 후 진행한다. 새 앱보�
 
 계정 프로필에서만 POST /usage를 호출한다. 기존 Firebase 승인 확인 후 본인 admins/{uid}.enabled가 true인지 Worker가 매번 재검증한다. 상태 조회(view)와 기준값 저장(baseline)은 생성 API를 호출하지 않는다. 관리자별 사용 기록과 검색어는 응답에 넣지 않는다. 관리자끼리 같은 공급자 기준값을 공유한다.
 
-- [Gemini 한도](https://aistudio.google.com/docs/rate-limits)는 프로젝트 단위다. 키만으로 남은 양을 읽을 수 없어 관리자가 [AI Studio](https://aistudio.google.com/rate-limit)의 해당 프로젝트·모델 RPD 한도와 사용량을 입력한다. 이후 이 Worker에서 허용한 일반 검색 시도를 차감한 추정치다. 타 앱 사용, 실패, 집계 지연으로 차이가 생길 수 있다. 미국 태평양 시간 자정 이후 만료한다.
+- [Gemini 한도](https://aistudio.google.com/docs/rate-limits)는 프로젝트 단위다. 키만으로 남은 양을 읽을 수 없어 관리자가 [AI Studio](https://aistudio.google.com/rate-limit)의 해당 프로젝트·모델 RPD 한도와 사용량을 입력한다. 이후 이 Worker의 Gemini 호출 시도를 차감한 추정치다. 타 앱 사용, 실패, 집계 지연으로 차이가 생길 수 있다. 미국 태평양 시간 자정에 사용량 기준값만 만료된다. 이후 마지막 확인 한도와 앱 호출 수로 추정한다.
 - [Groq 응답 헤더](https://console.groq.com/docs/rate-limits)는 조직의 일일 남은 요청 수와 분당 남은 토큰이다. 호출 시각과 함께 저장해 마지막 관측치로 표시한다. 헤더 미제공 시 빈 값이며 실시간 잔액으로 간주하지 않는다. 각 공급자의 결제 상태는 별도로 확인한다.
-- 관리자의 명시적 대체 점검(test)은 고정 입력 prevent로 주 모델 오류 503을 모의한 뒤 동일한 대체 경로에서 실제 Groq를 호출한다. UTC 하루 서비스 전체 1회, 기존 전체 한도 25회에 포함한다. 개인 검색 8회와 분리하며 실패도 차감한다. 사용자가 임의의 모델이나 입력을 전달할 수 없다. 일반 조회는 계속 Gemini 성공 시 종료한다.
+- 관리자의 명시적 대체 점검(test)은 고정 입력 prevent로 주 모델 오류 503을 모의한 뒤 동일한 대체 경로에서 실제 Groq를 호출한다. 운영 점검은 UTC 하루 한 번으로 제한하고 Groq 공용 한도에서 1회를 차감한다. 실패도 차감한다. 사용자가 임의의 모델이나 입력을 전달할 수 없다. 일반 조회는 계속 Gemini 성공 시 종료한다.
+
+## 공급자별 공용 검색 한도 · AI06
+
+모든 승인 계정은 같은 잔여량을 사용한다. 사용자별 차감이나 별도의 앱 전체 상한을 두지 않는다. 한 사용자가 전부 소진할 수 있다. 기존 사용자별 카운터는 참조하지 않고 다음 집계 쓰기에서 제거한다. 관리자 패널은 공급자 집계와 앱에서 실제로 허용할 추가 호출 횟수를 구분한다.
+
+- Gemini는 미국 태평양 시간 하루 기준 최대 500건 중 475건이다. 관리자가 입력한 한도가 더 낮으면 그 한도를 사용한다. 기준값이 있으면 입력 시 잔여량의 95%를 내림하고 이후 시도를 빼며 일일 상한도 지킨다. 예를 들어 492건이 남은 시점에 467건을 허용한다.
+- Groq는 최근 24시간 기준 최대 100건 중 95건이다. 기존 헤더의 94건은 최초 적용 시 89건으로 계산한다. 새 응답의 조직 한도가 낮으면 상한을 낮추고, 응답상 잔여량에서 일일 한도의 5%를 남긴 값이 더 작으면 그 값을 적용한다. 동시 요청이나 늦게 도착한 헤더로 횟수를 돌려주지 않는다. 분당 요청·토큰 한도는 공급자가 추가로 적용한다.
+- 모델을 호출하기 직전에 각각 한 건을 예약한다. 캐시 적중은 차감하지 않는다. Gemini 한도 소진 시 Gemini 호출 없이 Groq로 넘어간다. Gemini 실패 후 Groq까지 호출하면 양쪽에서 각각 한 건씩 차감한다. 양쪽이 모두 소진되면 429와 수동 입력을 제공한다. 실제 외부 사용량과 집계 지연에 따라 5% 여유가 정확히 보장되지는 않는다.

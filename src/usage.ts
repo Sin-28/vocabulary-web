@@ -21,8 +21,9 @@ export const snapshot = z.strictObject({
   tokenLimit: count.nullable(),
 });
 export const usage = z.strictObject({
-  personal: count,
-  global: count,
+  geminiLeft: count,
+  groqLeft: count,
+  geminiLimit: count,
   canTest: z.boolean(),
   geminiCalls: count,
   reference: z

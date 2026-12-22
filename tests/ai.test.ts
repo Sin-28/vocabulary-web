@@ -165,11 +165,71 @@ it("AI03 durable quotas", async () => {
     },
     blockConcurrencyWhile: (fn) => fn(),
   });
-  for (let i = 0; i < 26; i++)
-    expect(
-      (await q.fetch(new Request("https://quota/" + Math.floor(i / 8)))).status,
-    ).toBe(i === 25 ? 429 : 200);
-  expect((await q.fetch(new Request("https://quota/0"))).status).toBe(429);
+  const send = (p: string, body?: object) =>
+    q.fetch(
+      new Request(
+        "https://quota/" + p,
+        body ? { method: "POST", body: JSON.stringify(body) } : undefined,
+      ),
+    );
+  const view = async () =>
+    (await send("internal/admin", { action: "view" })).json();
+  expect(await view()).toMatchObject({ geminiLeft: 475, groqLeft: 95 });
+  await send("internal/admin", { action: "baseline", limit: 500, used: 8 });
+  const old = storage.get("limits");
+  storage.set("limits", {
+    ...old,
+    total: 25,
+    users: { "/old": 8 },
+    groq: { requests: 94, requestLimit: 100, at: Date.now() },
+  });
+  expect(await view()).toMatchObject({ geminiLeft: 467, groqLeft: 89 });
+  for (let i = 0; i < 467; i++)
+    expect((await send("reserve/gemini")).status).toBe(200);
+  expect((await send("reserve/gemini")).status).toBe(429);
+  expect(storage.get("limits")).not.toHaveProperty("users");
+  expect(await view()).toMatchObject({ geminiLeft: 0, groqLeft: 89 });
+  for (let i = 0; i < 89; i++)
+    expect((await send("reserve/groq")).status).toBe(200);
+  expect((await send("reserve/groq")).status).toBe(429);
+  expect((await send("internal/admin", { action: "test" })).status).toBe(429);
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(Date.now() + 86401000);
+    expect(await view()).toMatchObject({
+      geminiLeft: 475,
+      groqLeft: 95,
+      reference: null,
+    });
+  } finally {
+    vi.useRealTimers();
+  }
+});
+it("AI06 skips exhausted Gemini and never calls an exhausted Groq", async () => {
+  let available = true;
+  const config = {
+    ...env,
+    LIMIT: {
+      getByName: () => ({
+        fetch: async (url: string) =>
+          new Response(null, {
+            status: url.endsWith("/groq") && available ? 200 : 429,
+          }),
+      }),
+    },
+  };
+  const f = vi.fn(async () =>
+    Response.json({
+      choices: [{ message: { content: JSON.stringify({ result }) } }],
+    }),
+  );
+  vi.stubGlobal("fetch", f);
+  expect((await generate("conspire", config, signal))?.meta.model).toBe(
+    "openai/gpt-oss-120b",
+  );
+  available = false;
+  await expect(generate("conspire", config, signal)).rejects.toThrow();
+  expect(f).toHaveBeenCalledTimes(1);
 });
 it("AI04 both provider schemas preserve the pattern property and every required key", async () => {
   const f = vi
@@ -200,7 +260,7 @@ it("AI04 both provider schemas preserve the pattern property and every required 
     expect(pattern).toEqual({ type: "string" });
   }
 });
-it("AI05 admin-only snapshots and single fixed Groq check share the service cap", async () => {
+it("AI05 admin-only snapshots and single fixed Groq check share the Groq budget", async () => {
   const store = new Map();
   const quota = new Quota({
     storage: {
@@ -283,11 +343,11 @@ it("AI05 admin-only snapshots and single fixed Groq check share the service cap"
     await post({ action: "baseline", used: 3, limit: 20 })
   ).json();
   expect(base.reference.calls).toBe(0);
-  await stub.fetch("https://quota/staff");
+  await stub.fetch("https://quota/reserve/gemini");
   const check = await (await post({ action: "test" })).json();
   expect(check).toMatchObject({
-    personal: 7,
-    global: 23,
+    geminiLeft: 15,
+    groqLeft: 93,
     geminiCalls: 1,
     canTest: false,
     test: { ok: true, lemma: "prevent", tokens: 490 },
@@ -296,7 +356,7 @@ it("AI05 admin-only snapshots and single fixed Groq check share the service cap"
   expect((await post({ action: "test" })).status).toBe(429);
   expect(await (await post({ action: "view" })).json()).toMatchObject({
     groq: { requests: 98 },
-    global: 23,
+    groqLeft: 93,
   });
   expect(
     f.mock.calls.filter(([url]) => !url.includes("firestore.googleapis.com")),

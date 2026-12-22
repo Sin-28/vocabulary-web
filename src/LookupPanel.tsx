@@ -58,7 +58,10 @@ export function Dictionary({
       if (n === seq.current)
         warn(
           e instanceof Error && e.message === "429"
-            ? t("오늘의 AI 한도를 소진했습니다.", "Daily AI limit reached.")
+            ? t(
+                "두 AI 공급자의 검색 가능 횟수를 모두 사용했습니다.",
+                "Both AI request budgets are exhausted.",
+              )
             : t(
                 "AI 조회 실패 · 직접 입력할 수 있습니다.",
                 "AI unavailable. Enter manually.",
