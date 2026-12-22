@@ -52,3 +52,9 @@
 개인 8회와 서비스 25회는 폐기됐다. 운영 관리자 화면에서 Gemini 추정 492 중 467회와 Groq 마지막 관측 94 중 89회를 확인했다. 추가 생성 호출은 하지 않았다. 모든 승인 사용자가 공유하므로 한 명이 소진할 수 있다. 기존 캐시 탭은 조회 오류가 발생할 수 있다. 앱 탭을 모두 닫고 새로 열어 최신 버전을 사용한다.
 
 격리 demo npm run check 70/70 통과. Vitest 31, 화면 18, Rules·계약 18, 로그인 3. audit 0건. 기존 제한 소진 계정, 공급자별 예약과 95% 경계, 만료 및 대체 흐름 검증. 운영 빌드 SHA256 e9f5828f1836d9feead5ced348d3ea68c9c4112b88c9eaa7509cdb9081a87225, HTTPS 9/9와 홈·계정 일치. 익명 usage 401, anchors 403. Firebase 결제 비활성, Rules 변경 없음.
+
+## AI07 · 2026-12-23 KST 메인 잔여율
+
+a99d707 · Worker f8c4a095-46fd-4469-98da-a2cd40079e42, Hosting 75f22c821af465cd. 이전 버전은 AI06 참조. 출시 SHA256 9f525c03dbcbacdcee9c12c86c6a561c9e8195b10f970d76f1098bcec793f20e. 운영 HTTPS 9/9와 홈·계정 일치, Firebase 결제 비활성, 익명 /remaining 401. 운영 승인 계정으로 홈 상단 우측 AI 잔여 97.5% 확인. 709px 화면에서 위 87px, 오른쪽 47px, 가로 넘침 없음. 추가 AI 생성 호출 없음. 기존 PWA 캐시가 남으면 앱 탭을 모두 닫고 재접속한다.
+
+격리 demo npm run check 70/70 통과. Vitest 31, 화면 18, Rules·계약 18, 로그인 3, audit 0건. 일반 사용자에게는 합산값만 제공하고 상세 조회는 관리자 권한을 유지한다. [계산 및 갱신 방식](../architecture/DICTIONARY.md).

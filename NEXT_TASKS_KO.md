@@ -1,5 +1,7 @@
 # SinVocab 다음 작업
 
+P10 후속 AI07 완료 · [운영 검증 보고](docs/reports/AI_ACCOUNT_KO.md). a99d707 홈 합산 97.5% 확인. 70/70 통과. 재개 시 scripts/knowledge.sh --check.
+
 P10 후속 AI06 완료 · [운영 검증 보고](docs/reports/AI_ACCOUNT_KO.md). 7461b48 배포, 70/70 통과. 사용자별 제한 없이 공급자별 95% 공용. 구버전 탭은 닫고 재접속한다. 재개 시 scripts/knowledge.sh --check. 아래는 이전 기록이다.
 
 새 계정 이전 절차와 작업 맥락은 [Context Summary](CONTEXT_SUMMARY_KO.md)에 기록했다. ChatGPT 대화 내보내기는 참고자료용이며 계정/Project 완전 이전이 아니다. 모든 고유 브랜치 이력을 통합한 `main`은 `e20fb56`으로 GitHub와 일치한다. 전체 검사에서 ESLint가 멈춰 미완료인 로그인 복구 후속은 격리 demo Emulator 검증과 `npm run check` 재실행이 필요하다. Firebase IAM 변경과 운영 배포는 실행하지 않는다.
