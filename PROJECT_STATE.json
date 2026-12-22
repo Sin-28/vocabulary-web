@@ -36,7 +36,7 @@
   ],
   "inProgressTasks": [],
   "pendingTasks": [],
-  "blockedTasks": ["P10 후속 Worker 배포 및 실제 모델 검증"],
+  "blockedTasks": ["P10 후속 승인 계정 AI 실호출 및 무료 사용량 검증"],
   "validationStatus": "BLOCKED",
   "knownIssues": [
     "See docs/reports/P00_KNOWN_ISSUES.md",
@@ -61,12 +61,9 @@
     "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab",
     "ADR-010 AI lookup, Firebase Auth nickname, active owned deck anchor"
   ],
-  "lastSuccessfulTest": "2026-12-23 KST sinvocab Rules match, Hosting HTTPS 9/9 + home + account, anonymous anchor 403, Spark billing disabled",
+  "lastSuccessfulTest": "2026-12-23 KST sinvocab Rules match, Hosting HTTPS 9/9 + home + account, anonymous anchor 403, Spark billing disabled; Worker POST 401/403, OPTIONS 204",
   "lastVerifiedCommit": "3098299607695ca95c821db78d54ac6af035bd20",
-  "requiredUserActions": [
-    "Cloudflare 로그인 및 AI 무료 플랜 확인",
-    "승인된 운영 사용자 로그인"
-  ],
-  "nextRecommendedAction": "npx wrangler@4 login 후 Worker 배포와 모델 실호출·사용량 검증. Firebase 운영 배포 완료. docs/reports/AI_ACCOUNT_KO.md",
-  "lastUpdated": "2026-12-22T16:18:06.184Z"
+  "requiredUserActions": ["SinVocab 승인 계정 로그인 및 공급자 무료 플랜 확인"],
+  "nextRecommendedAction": "Worker 배포 완료. 운영 승인 사용자로 went 검색, 모델 응답 및 사용량 확인. docs/reports/AI_ACCOUNT_KO.md",
+  "lastUpdated": "2026-12-22T16:21:48.707Z"
 }

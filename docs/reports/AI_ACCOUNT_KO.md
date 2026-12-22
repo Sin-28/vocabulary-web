@@ -1,6 +1,6 @@
 # P10 후속 · AI 사전, 프로필, 소유 단어장
 
-2026-12-22 · Firebase 운영 배포 완료 · Worker 인증 대기. 기준 78ecec2, codex/ai-account. 기존 P10 28개 완료 기록을 유지한다.
+2026-12-22 · Firebase와 Worker 운영 배포 완료 · 승인 계정 실호출 대기. 기준 78ecec2, codex/ai-account. 기존 P10 28개 완료 기록을 유지한다.
 
 ## 변경과 판단
 
@@ -25,4 +25,5 @@
 - 3098299의 git archive와 npm ci --offline으로 분리한 출시 후보. scripts/release-build.mjs로 sinvocab 웹 앱 구성 확인 후 9개 파일 935439 bytes, SHA256 e4d91422ce87420dc761b7cf48433a42beece870cbb844d03c6b6f843a773e39. poc/release-probe.mjs, scripts/verify-release.mjs 통과. 기존 67건 회귀는 이전 실행 결과다.
 - Firestore Rules a454b70e-4ec0-4555-bd5a-250ed4bfafe4 → da6be3fc-7619-4856-83b2-608e12f4754f. 운영 원문 일치, 익명 anchors 합성 경로 GET 403. Hosting 99474b1ff941860c → 8780301dfffec6ac. https://sinvocab.web.app 파일 9/9와 루트·/account 200 및 바이트 일치. 색인과 사용자 데이터 변경 없음. 복구 시 이전 Hosting 버전과 Rules를 함께 검토한다. 이전 Rules는 마지막 단어장 보호가 없다.
 - Cloud Billing API 기본 조회에서 배포 전후 결제 연결·활성화 모두 false. 2026-12-23 01:17 KST 무렵 Monitoring 직전 24시간 Firestore 읽기 33, 쓰기 5, 삭제 시계열 미제공. 일일 청구 기준 및 월간 전송량과 다르다.
-- Worker 익명 요청이 200과 기본 예제 응답을 반환했다. Wrangler OAuth 로그인 시도 후 whoami 미인증. ID 토큰은 전송하지 않았다. 운영 AI 조회는 아직 사용 불가하다. [배포 절차](../architecture/DICTIONARY.md)에 따라 인증과 무료 플랜 확인 후 기존 Secret을 유지해 배포하고 익명 401, 승인 계정 went → go 및 사용량을 확인한다. 운영 로그인 후 프로필과 기본 단어장 검증도 남았다. GitHub push 없음.
+- Cloudflare OAuth 완료 후 대상 ssmbest123과 기존 Secret 두 개를 확인했다. Workers 관련 유료 구독 항목은 조회되지 않았다. 기존 기본 예제 973cfa8a-91f5-4490-a81c-23cfceb82c44에서 20e649fd-0d90-4888-8085-f227e45f4353으로 --keep-vars 배포했다. SQLite Quota 바인딩 및 Secret 두 개 보존 확인. Wrangler에서 미리보기 URL 기본 활성화 안내가 있었다. 최초 Durable Object 마이그레이션으로 이전 버전 복귀 전 호환성 확인이 필요하다.
+- https://vocabulary-ai.ssmbest123.workers.dev/lookup 운영 POST 익명 401, 다른 출처 403, 허용 출처 OPTIONS 204 확인. 승인된 SinVocab 로그인 후 went 조회와 실제 공급자 무료 사용량 검증이 남았다. GitHub push 없음.
