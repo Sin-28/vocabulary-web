@@ -171,3 +171,32 @@ it("AI03 durable quotas", async () => {
     ).toBe(i === 25 ? 429 : 200);
   expect((await q.fetch(new Request("https://quota/0"))).status).toBe(429);
 });
+it("AI04 both provider schemas preserve the pattern property and every required key", async () => {
+  const f = vi
+    .fn<typeof fetch>()
+    .mockImplementation(async () => new Response(null, { status: 500 }));
+  vi.stubGlobal("fetch", f);
+  await generate("prevent", env, signal);
+  expect(f).toHaveBeenCalledTimes(2);
+  function verify(node: unknown) {
+    if (!node || typeof node !== "object") return;
+    if ("required" in node && Array.isArray(node.required)) {
+      expect(node).toHaveProperty("properties");
+      expect(
+        Object.keys((node as { properties?: object }).properties ?? {}).sort(),
+      ).toEqual([...node.required].sort());
+    }
+    Object.values(node).forEach(verify);
+  }
+  for (const [, options] of f.mock.calls) {
+    const body = JSON.parse(String(options?.body));
+    const shape =
+      body.generationConfig?.responseJsonSchema ??
+      body.response_format.json_schema.schema;
+    verify(shape);
+    const pattern =
+      shape.properties.result.anyOf[0].properties.entries.items.properties
+        .senses.items.properties.patterns.items.properties.pattern;
+    expect(pattern).toEqual({ type: "string" });
+  }
+});

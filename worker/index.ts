@@ -38,13 +38,14 @@ export class Quota {
   }
 }
 // Provider-compatible structural subset. Enforce lengths and language locally.
-function schema(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(schema);
+function schema(value: unknown, propertyMap = false): unknown {
+  if (Array.isArray(value)) return value.map((item) => schema(item));
   if (value && typeof value === "object")
     return Object.fromEntries(
       Object.entries(value)
         .filter(
           ([k]) =>
+            propertyMap ||
             ![
               "$schema",
               "pattern",
@@ -55,7 +56,7 @@ function schema(value: unknown): unknown {
               "allOf",
             ].includes(k),
         )
-        .map(([k, v]) => [k, schema(v)]),
+        .map(([k, v]) => [k, schema(v, !propertyMap && k === "properties")]),
     );
   return value;
 }
