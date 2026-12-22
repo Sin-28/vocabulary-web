@@ -61,9 +61,9 @@
     "P10 운영 배포·push·검증 후 main 병합 승인 2026-12-15 · Spark sinvocab",
     "ADR-010 AI lookup, Firebase Auth nickname, active owned deck anchor"
   ],
-  "lastSuccessfulTest": "2026-12-23 KST npm run check 69/69, Groq live fallback 200, admin allowance refresh, HTTPS 9/9, Spark billing disabled",
-  "lastVerifiedCommit": "ea1d4145377f5d3daf647592af33da7958f1b47e",
+  "lastSuccessfulTest": "2026-12-23 KST npm run check 70/70, HTTPS 9/9, admin shared Gemini 467 Groq 89, anonymous 401/403",
+  "lastVerifiedCommit": "7461b48ba935065f9ed587893fd7f8183502adf6",
   "requiredUserActions": [],
-  "nextRecommendedAction": "AI05 운영 검증 완료. Gemini 기준값은 태평양 시간 자정 이후 필요 시 관리자 프로필에서 다시 입력한다. docs/reports/AI_ACCOUNT_KO.md",
-  "lastUpdated": "2026-12-22T16:45:50.473Z"
+  "nextRecommendedAction": "AI06 95% 공용 한도 운영 확인 완료. 필요 시 관리자 프로필에서 Gemini 기준값 갱신. docs/reports/AI_ACCOUNT_KO.md",
+  "lastUpdated": "2026-12-22T16:56:46.045Z"
 }
