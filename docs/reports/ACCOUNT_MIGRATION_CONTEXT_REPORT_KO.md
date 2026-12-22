@@ -28,3 +28,12 @@
 - `npm run validate`: PASS (46개 스킬, 비밀 검사, 요구사항 25개·시나리오 60개·로컬 링크).
 - `scripts/knowledge.sh --check`: PASS (156 입력, 801 노드, 1,360 관계). `git diff --check`: PASS.
 - 2026-12-18 14:23 UTC에 실행한 `npm run check`는 validate를 통과한 뒤 `eslint .`에서 5분간 무출력 상태였다. 재현 후 수동 중단(exit 130). ESLint 판정과 format, Vitest, build, E2E, Rules/Auth/Firestore Emulator 및 audit은 미완료다. `PROJECT_STATE.json`의 `lastVerifiedCommit`은 검증된 기존 P10 스냅샷 `9914304...`를 유지한다.
+
+## 2026-12-22 브랜치 통합
+
+- 사용자 지시에 따라 로컬·원격 추적 이력을 대조했다. `codex/p01`, `codex/p03`, `codex/p04`, `codex/p05`와 각 원격 추적 브랜치는 이미 기존 `main`의 조상이었다.
+- `codex/p10-account-handoff`의 고유 커밋 `816518c`, `19fb371`을 로컬 `main`에 병합해 `69dbb45`를 만들었다. 로컬 `main`은 `origin/main`보다 3커밋 앞서며, 이 보고서 작성 시점에는 원격 push 미실행이다.
+- 통합된 후속 코드는 전체 `npm run check`에서 ESLint 무출력으로 막힌 상태다. P10의 기존 검증 결과와 구분하며 새 검증 성공으로 기록하지 않는다.
+- 통합 문서 반영 후 Graphify 최신 상태는 156 입력, 803 노드, 1,362 관계다.
+- 병합 뒤 `npm run validate`, `git diff --check`, `scripts/knowledge.sh --check`가 PASS했다. 전환 직후 validator가 6개의 빈 iCloud 복제 폴더(`* 2`)에서 실패했으나, 파일이 하나도 없는 것을 확인해 그 빈 폴더만 제거한 뒤 재검증했다.
+- 2026-12-22 10:31 UTC에 병합된 `main`에서 `npm run check`를 다시 실행했다. `validate`는 통과했으나 `eslint .`가 5분간 무출력 후 종료 코드 130으로 중단했다. format:check, Vitest, build, E2E, Security Rules, Auth/Firestore Foundation 및 audit은 실행되지 않았다.
