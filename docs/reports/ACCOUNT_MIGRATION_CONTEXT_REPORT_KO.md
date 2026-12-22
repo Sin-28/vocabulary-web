@@ -38,3 +38,5 @@
 - 병합 뒤 `npm run validate`, `git diff --check`, `scripts/knowledge.sh --check`가 PASS했다. 전환 직후 validator가 6개의 빈 iCloud 복제 폴더(`* 2`)에서 실패했으나, 파일이 하나도 없는 것을 확인해 그 빈 폴더만 제거한 뒤 재검증했다.
 - 2026-12-22 10:31 UTC에 병합된 `main`에서 `npm run check`를 다시 실행했다. `validate`는 통과했으나 `eslint .`가 5분간 무출력 후 종료 코드 130으로 중단했다. format:check, Vitest, build, E2E, Security Rules, Auth/Firestore Foundation 및 audit은 실행되지 않았다.
 - 2026-12-22 원격 `main` push는 자동 승인 검토에서 거부됐다. 사유는 이 공개 전송이 이전 문서·운영 정보와 미검증 코드까지 포함하며, `main` 통합 지시가 해당 정확한 공개 payload를 승인하기에 충분히 특정되지 않았다는 것이다. 원격 해시는 읽기 전용 재확인에서 `ca782d17` 그대로였다. 우회 시도는 하지 않았다.
+- 사용자가 해당 통합 내용을 공개 `main`에 올리도록 승인한 뒤 `git push origin main`이 성공했다. 원격 `main`은 `e20fb562a650425f5813a7230f7db440576a54a9`로 확인됐고 로컬 `main`과 일치한다. 배포는 하지 않았다.
+- 동기화 완료 기록을 반영한 현재 Graphify 상태는 156 입력, 804 노드, 1,363 관계다.
